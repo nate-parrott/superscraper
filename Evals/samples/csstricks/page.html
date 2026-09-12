@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en" id="top-of-site" class="js">
+
+<head>
+<title>Let’s Use the Emergent CSS random() Function in all the Browsers | CSS-Tricks</title>
+
+  <meta charset="utf-8">
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+
+  <meta name="viewport" content="width=device-width">
+
+  
+  
+
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ff7a18">
+
+  <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="CSS-Tricks Search">
+
+  <link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="https://css-tricks.com/feed/">
+
+  <link rel="preconnect" href="https://s3.buysellads.com">
+  <link rel="dns-prefetch" href="https://s3.buysellads.com">
+  <link rel="preconnect" href="https://srv.buysellads.com">
+  <link rel="dns-prefetch" href="https://srv.buysellads.com">
+  <link rel="preconnect" href="https://static.codepen.io">
+  <link rel="dns-prefetch" href="https://static.codepen.io">
+
+  
+  
+<!-- Search Engine Optimization by Rank Math - https://rankmath.com/ -->
+<meta name="description" content="The journey to create a polyfill for the upcoming CSS random() function that works in all browsers."/>
+<meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://css-tricks.com/css-random-function-polyfill/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Let’s Use the Emergent CSS random() Function in all the Browsers | CSS-Tricks" />
+<meta property="og:description" content="The journey to create a polyfill for the upcoming CSS random() function that works in all browsers." />
+<meta property="og:url" content="https://css-tricks.com/css-random-function-polyfill/" />
+<meta property="og:site_name" content="CSS-Tricks" />
+<meta property="article:publisher" content="https://www.facebook.com/CSSTricks" />
+<meta property="article:tag" content="CSS functions" />
+<meta property="article:tag" content="polyfill" />
+<meta property="article:tag" content="random" />
+<meta property="article:tag" content="resource" />
+<meta property="article:section" content="Articles" />
+<meta property="og:updated_time" content="2026-08-31T09:13:17-06:00" />
+<meta property="og:image" content="https://i0.wp.com/css-tricks.com/wp-content/uploads/2026/08/random-stars-shuffle.webp" />
+<meta property="og:image:secure_url" content="https://i0.wp.com/css-tricks.com/wp-content/uploads/2026/08/random-stars-shuffle.webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image:alt" content="A dark background sprinkled with randomizes glowing stars, large and small, with a large shuffle emoji overlaid on top." />
+<meta property="og:image:type" content="image/webp" />
+<meta property="article:published_time" content="2026-08-31T09:12:19-06:00" />
+<meta property="article:modified_time" content="2026-08-31T09:13:17-06:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Let’s Use the Emergent CSS random() Function in all the Browsers | CSS-Tricks" />
+<meta name="twitter:description" content="The journey to create a polyfill for the upcoming CSS random() function that works in all browsers." />
+<meta name="twitter:site" content="@CSS" />
+<meta name="twitter:creator" content="@CSS" />
+<meta name="twitter:image" content="https://i0.wp.com/css-tricks.com/wp-content/uploads/2026/08/random-stars-shuffle.webp" />
+<meta name="twitter:label1" content="Written by" />
+<meta name="twitter:data1" content="Lee Meyer" />
+<meta name="twitter:label2" content="Time to read" />
+<meta name="twitter:data2" content="19 minutes" />
+<script type="application/ld+json" class="rank-math-schema">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://css-tricks.com/#organization","name":"CSS-Tricks","url":"https://css-tricks.com","sameAs":["https://www.facebook.com/CSSTricks","https://twitter.com/CSS","https://bsky.app/profile/css-tricks.com","https://mastodon.social/csstricks"],"email":"geoff@css-tricks.com","logo":{"@type":"ImageObject","@id":"https://css-tricks.com/#logo","url":"https://css-tricks.com/wp-content/uploads/2026/07/css-tricks-star-logo.svg","contentUrl":"https://css-tricks.com/wp-content/uploads/2026/07/css-tricks-star-logo.svg","caption":"CSS-Tricks","inLanguage":"en-US","width":"116","height":"124"},"description":"A learning community for front-end design and development"},{"@type":"WebSite","@id":"https://css-tricks.com/#website","url":"https://css-tricks.com","name":"CSS-Tricks","publisher":{"@id":"https://css-tricks.com/#organization"},"inLanguage":"en-US"},{"@type":"ImageObject","@id":"https://i0.wp.com/css-tricks.com/wp-content/uploads/2026/08/random-stars-shuffle.webp?fit=1200%2C600&amp;ssl=1","url":"https://i0.wp.com/css-tricks.com/wp-content/uploads/2026/08/random-stars-shuffle.webp?fit=1200%2C600&amp;ssl=1","width":"1200","height":"600","caption":"A dark background sprinkled with randomizes glowing stars, large and small, with a large shuffle emoji overlaid on top.","inLanguage":"en-US"},{"@type":"WebPage","@id":"https://css-tricks.com/css-random-function-polyfill/#webpage","url":"https://css-tricks.com/css-random-function-polyfill/","name":"Let\u2019s Use the Emergent CSS random() Function in all the Browsers | CSS-Tricks","datePublished":"2026-08-31T09:12:19-06:00","dateModified":"2026-08-31T09:13:17-06:00","isPartOf":{"@id":"https://css-tricks.com/#website"},"primaryImageOfPage":{"@id":"https://i0.wp.com/css-tricks.com/wp-content/uploads/2026/08/random-stars-shuffle.webp?fit=1200%2C600&amp;ssl=1"},"inLanguage":"en-US"},{"@type":"Person","@id":"https://css-tricks.com/author/leemeyer/","name":"Lee Meyer","url":"https://css-tricks.com/author/leemeyer/","image":{"@type":"ImageObject","@id":"https://secure.gravatar.com/avatar/6bc7516fbadd709999aadcac03fbf567e721c035d53e9c14a33e62db1c16f8be?s=96&amp;d=retro&amp;r=pg","url":"https://secure.gravatar.com/avatar/6bc7516fbadd709999aadcac03fbf567e721c035d53e9c14a33e62db1c16f8be?s=96&amp;d=retro&amp;r=pg","caption":"Lee Meyer","inLanguage":"en-US"},"worksFor":{"@id":"https://css-tricks.com/#organization"}},{"@type":"BlogPosting","headline":"Let\u2019s Use the Emergent CSS random() Function in all the Browsers | CSS-Tricks","datePublished":"2026-08-31T09:12:19-06:00","dateModified":"2026-08-31T09:13:17-06:00","articleSection":"Articles","author":{"@id":"https://css-tricks.com/author/leemeyer/","name":"Lee Meyer"},"publisher":{"@id":"https://css-tricks.com/#organization"},"description":"The journey to create a polyfill for the upcoming CSS random() function that works in all browsers.","name":"Let\u2019s Use the Emergent CSS random() Function in all the Browsers | CSS-Tricks","@id":"https://css-tricks.com/css-random-function-polyfill/#richSnippet","isPartOf":{"@id":"https://css-tricks.com/css-random-function-polyfill/#webpage"},"image":{"@id":"https://i0.wp.com/css-tricks.com/wp-content/uploads/2026/08/random-stars-shuffle.webp?fit=1200%2C600&amp;ssl=1"},"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://css-tricks.com/css-random-function-polyfill/#webpage"}}]}</script>
+<!-- /Rank Math WordPress SEO plugin -->
+
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel='preconnect' href='//i0.wp.com' />
+<link rel='preconnect' href='//c0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="CSS-Tricks &raquo; Let’s Use the Emergent CSS random() Function in all the Browsers Comments Feed" href="https://css-tricks.com/css-random-function-polyfill/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://css-tricks.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcss-tricks.com%2Fcss-random-function-polyfill%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://css-tricks.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcss-tricks.com%2Fcss-random-function-polyfill%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='learndash_quiz_front_css-css' href='//css-tricks.com/wp-content/plugins/sfwd-lms/themes/legacy/templates/learndash_quiz_front.min.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='dashicons-css' href='https://c0.wp.com/c/7.1/wp-includes/css/dashicons.min.css' media='all' />
+<link rel='stylesheet' id='learndash-css' href='//css-tricks.com/wp-content/plugins/sfwd-lms/src/assets/dist/css/styles.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='jquery-dropdown-css-css' href='//css-tricks.com/wp-content/plugins/sfwd-lms/assets/css/jquery.dropdown.min.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='learndash_lesson_video-css' href='//css-tricks.com/wp-content/plugins/sfwd-lms/themes/legacy/templates/learndash_lesson_video.min.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='learndash-admin-bar-css' href='https://css-tricks.com/wp-content/plugins/sfwd-lms/src/assets/dist/css/admin-bar/styles.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='jetpack-instant-search-css' href='https://css-tricks.com/wp-content/plugins/jetpack-search/jetpack_vendor/automattic/jetpack-search/build/instant-search/jp-search.chunk-main-payload.css?minify=false&#038;ver=6e92c957d89396c25583' media='all' />
+<link rel='stylesheet' id='learndash-course-grid-skin-grid-css' href='https://css-tricks.com/wp-content/plugins/sfwd-lms/includes/course-grid/templates/skins/grid/style.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='learndash-course-grid-pagination-css' href='https://css-tricks.com/wp-content/plugins/sfwd-lms/includes/course-grid/templates/pagination/style.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='learndash-course-grid-filter-css' href='https://css-tricks.com/wp-content/plugins/sfwd-lms/includes/course-grid/templates/filter/style.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='learndash-course-grid-card-grid-1-css' href='https://css-tricks.com/wp-content/plugins/sfwd-lms/includes/course-grid/templates/cards/grid-1/style.css?ver=5.1.9' media='all' />
+<link rel='stylesheet' id='css-tricks-style-css' href='https://css-tricks.com/wp-content/themes/CSS-Tricks-19/style.css?ver=17360904070026' media='all' />
+<link rel='stylesheet' id='learndash-front-css' href='//css-tricks.com/wp-content/plugins/sfwd-lms/themes/ld30/assets/css/learndash.min.css?ver=5.1.9' media='all' />
+<style id="learndash-front-inline-css">
+		.learndash-wrapper .ld-item-list .ld-item-list-item.ld-is-next,
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_questionListItem label:focus-within {
+			border-color: #ff7a18;
+		}
+
+		/*
+		.learndash-wrapper a:not(.ld-button):not(#quiz_continue_link):not(.ld-focus-menu-link):not(.btn-blue):not(#quiz_continue_link):not(.ld-js-register-account):not(#ld-focus-mode-course-heading):not(#btn-join):not(.ld-item-name):not(.ld-table-list-item-preview):not(.ld-lesson-item-preview-heading),
+		 */
+
+		.learndash-wrapper .ld-breadcrumbs a,
+		.learndash-wrapper .ld-lesson-item.ld-is-current-lesson .ld-lesson-item-preview-heading,
+		.learndash-wrapper .ld-lesson-item.ld-is-current-lesson .ld-lesson-title,
+		.learndash-wrapper .ld-primary-color-hover:hover,
+		.learndash-wrapper .ld-primary-color,
+		.learndash-wrapper .ld-primary-color-hover:hover,
+		.learndash-wrapper .ld-primary-color,
+		.learndash-wrapper .ld-tabs .ld-tabs-navigation .ld-tab.ld-active,
+		.learndash-wrapper .ld-button.ld-button-transparent,
+		.learndash-wrapper .ld-button.ld-button-reverse,
+		.learndash-wrapper .ld-icon-certificate,
+		.learndash-wrapper .ld-login-modal .ld-login-modal-login .ld-modal-heading,
+		#wpProQuiz_user_content a,
+		.learndash-wrapper .ld-item-list .ld-item-list-item a.ld-item-name:hover,
+		.learndash-wrapper .ld-focus-comments__heading-actions .ld-expand-button,
+		.learndash-wrapper .ld-focus-comments__heading a,
+		.learndash-wrapper .ld-focus-comments .comment-respond a,
+		.learndash-wrapper .ld-focus-comment .ld-comment-reply a.comment-reply-link:hover,
+		.learndash-wrapper .ld-expand-button.ld-button-alternate {
+			color: #ff7a18 !important;
+		}
+
+		.learndash-wrapper .ld-focus-comment.bypostauthor>.ld-comment-wrapper,
+		.learndash-wrapper .ld-focus-comment.role-group_leader>.ld-comment-wrapper,
+		.learndash-wrapper .ld-focus-comment.role-administrator>.ld-comment-wrapper {
+			background-color:rgba(255, 122, 24, 0.03) !important;
+		}
+
+
+		.learndash-wrapper .ld-primary-background,
+		.learndash-wrapper .ld-tabs .ld-tabs-navigation .ld-tab.ld-active:after {
+			background: #ff7a18 !important;
+		}
+
+
+
+		.learndash-wrapper .ld-course-navigation .ld-lesson-item.ld-is-current-lesson .ld-status-incomplete,
+		.learndash-wrapper .ld-focus-comment.bypostauthor:not(.ptype-sfwd-assignment) >.ld-comment-wrapper>.ld-comment-avatar img,
+		.learndash-wrapper .ld-focus-comment.role-group_leader>.ld-comment-wrapper>.ld-comment-avatar img,
+		.learndash-wrapper .ld-focus-comment.role-administrator>.ld-comment-wrapper>.ld-comment-avatar img {
+			border-color: #ff7a18 !important;
+		}
+
+
+
+		.learndash-wrapper .ld-loading::before {
+			border-top:3px solid #ff7a18 !important;
+		}
+
+		.learndash-wrapper .ld-button:hover:not([disabled]):not(.ld-button-transparent):not(.ld--ignore-inline-css),
+		#learndash-tooltips .ld-tooltip:after,
+		#learndash-tooltips .ld-tooltip,
+		.ld-tooltip:not(.ld-tooltip--modern) [role="tooltip"],
+		.learndash-wrapper .ld-primary-background,
+		.learndash-wrapper .btn-join:not(.ld--ignore-inline-css),
+		.learndash-wrapper #btn-join:not(.ld--ignore-inline-css),
+		.learndash-wrapper .ld-button:not([disabled]):not(.ld-button-reverse):not(.ld-button-transparent):not(.ld--ignore-inline-css),
+		.learndash-wrapper .ld-expand-button:not([disabled]),
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button:not([disabled]):not(.wpProQuiz_button_reShowQuestion):not(.wpProQuiz_button_restartQuiz),
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button2:not([disabled]),
+		.learndash-wrapper .ld-focus .ld-focus-sidebar .ld-course-navigation-heading,
+		.learndash-wrapper .ld-focus-comments .form-submit #submit,
+		.learndash-wrapper .ld-login-modal input[type='submit']:not([disabled]),
+		.learndash-wrapper .ld-login-modal .ld-login-modal-register:not([disabled]),
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_certificate a.btn-blue:not([disabled]),
+		.learndash-wrapper .ld-focus .ld-focus-header .ld-user-menu .ld-user-menu-items a:not([disabled]),
+		#wpProQuiz_user_content table.wp-list-table thead th,
+		#wpProQuiz_overlay_close:not([disabled]),
+		.learndash-wrapper .ld-expand-button.ld-button-alternate:not([disabled]) .ld-icon {
+			background-color: #ff7a18 !important;
+			color: #000000;
+		}
+
+		.learndash-wrapper .ld-focus .ld-focus-sidebar .ld-focus-sidebar-trigger:not([disabled]):not(:hover):not(:focus) .ld-icon {
+			background-color: #ff7a18;
+		}
+
+		.learndash-wrapper .ld-focus .ld-focus-sidebar .ld-focus-sidebar-trigger:hover .ld-icon,
+		.learndash-wrapper .ld-focus .ld-focus-sidebar .ld-focus-sidebar-trigger:focus .ld-icon {
+			border-color: #ff7a18;
+			color: #ff7a18;
+		}
+
+		.learndash-wrapper .ld-button:focus:not(.ld-button-transparent):not(.ld--ignore-inline-css),
+		.learndash-wrapper .btn-join:focus:not(.ld--ignore-inline-css),
+		.learndash-wrapper #btn-join:focus:not(.ld--ignore-inline-css),
+		.learndash-wrapper .ld-expand-button:focus,
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button:not(.wpProQuiz_button_reShowQuestion):focus:not(.wpProQuiz_button_restartQuiz),
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button2:focus,
+		.learndash-wrapper .ld-focus-comments .form-submit #submit,
+		.learndash-wrapper .ld-login-modal input[type='submit']:focus,
+		.learndash-wrapper .ld-login-modal .ld-login-modal-register:focus,
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_certificate a.btn-blue:focus {
+			opacity: 0.75; /* Replicates the hover/focus states pre-4.21.3. */
+			outline-color: #ff7a18;
+		}
+
+		.learndash-wrapper .ld-button:hover:not(.ld-button-transparent):not(.ld--ignore-inline-css),
+		.learndash-wrapper .btn-join:hover:not(.ld--ignore-inline-css),
+		.learndash-wrapper #btn-join:hover:not(.ld--ignore-inline-css),
+		.learndash-wrapper .ld-expand-button:hover,
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button:not(.wpProQuiz_button_reShowQuestion):hover:not(.wpProQuiz_button_restartQuiz),
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button2:hover,
+		.learndash-wrapper .ld-focus-comments .form-submit #submit,
+		.learndash-wrapper .ld-login-modal input[type='submit']:hover,
+		.learndash-wrapper .ld-login-modal .ld-login-modal-register:hover,
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_certificate a.btn-blue:hover {
+			background-color: #ff7a18; /* Replicates the hover/focus states pre-4.21.3. */
+			opacity: 0.85; /* Replicates the hover/focus states pre-4.21.3. */
+		}
+
+		.learndash-wrapper .ld-item-list .ld-item-search .ld-closer:focus {
+			border-color: #ff7a18;
+		}
+
+		.learndash-wrapper .ld-focus .ld-focus-header .ld-user-menu .ld-user-menu-items:before {
+			border-bottom-color: #ff7a18 !important;
+		}
+
+		.learndash-wrapper .ld-button.ld-button-transparent:hover {
+			background: transparent !important;
+		}
+
+		.learndash-wrapper .ld-button.ld-button-transparent:focus {
+			outline-color: #ff7a18;
+		}
+
+		.learndash-wrapper .ld-focus .ld-focus-header .sfwd-mark-complete .learndash_mark_complete_button:not(.ld--ignore-inline-css),
+		.learndash-wrapper .ld-focus .ld-focus-header #sfwd-mark-complete #learndash_mark_complete_button,
+		.learndash-wrapper .ld-button.ld-button-transparent,
+		.learndash-wrapper .ld-button.ld-button-alternate,
+		.learndash-wrapper .ld-expand-button.ld-button-alternate {
+			background-color:transparent !important;
+		}
+
+		.learndash-wrapper .ld-focus-header .ld-user-menu .ld-user-menu-items a,
+		.learndash-wrapper .ld-button.ld-button-reverse:hover,
+		.learndash-wrapper .ld-alert-success .ld-alert-icon.ld-icon-certificate,
+		.learndash-wrapper .ld-alert-warning .ld-button,
+		.learndash-wrapper .ld-primary-background.ld-status {
+			color:white !important;
+		}
+
+		.learndash-wrapper .ld-status.ld-status-unlocked {
+			background-color: rgba(255,122,24,0.2) !important;
+			color: #ff7a18 !important;
+		}
+
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_addToplist {
+			background-color: rgba(255,122,24,0.1) !important;
+			border: 1px solid #ff7a18 !important;
+		}
+
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_toplistTable th {
+			background: #ff7a18 !important;
+		}
+
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_toplistTrOdd {
+			background-color: rgba(255,122,24,0.1) !important;
+		}
+
+
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_time_limit .wpProQuiz_progress {
+			background-color: #ff7a18 !important;
+		}
+		
+		.learndash-wrapper #quiz_continue_link,
+		.learndash-wrapper .ld-secondary-background,
+		.learndash-wrapper .learndash_mark_complete_button:not(.ld--ignore-inline-css),
+		.learndash-wrapper #learndash_mark_complete_button,
+		.learndash-wrapper .ld-status-complete,
+		.learndash-wrapper .ld-alert-success .ld-button,
+		.learndash-wrapper .ld-alert-success .ld-alert-icon {
+			background-color: #e52e71 !important;
+		}
+
+		.learndash-wrapper #quiz_continue_link:focus,
+		.learndash-wrapper .learndash_mark_complete_button:focus:not(.ld--ignore-inline-css),
+		.learndash-wrapper #learndash_mark_complete_button:focus,
+		.learndash-wrapper .ld-alert-success .ld-button:focus {
+			outline-color: #e52e71;
+		}
+
+		.learndash-wrapper .wpProQuiz_content a#quiz_continue_link {
+			background-color: #e52e71 !important;
+		}
+
+		.learndash-wrapper .wpProQuiz_content a#quiz_continue_link:focus {
+			outline-color: #e52e71;
+		}
+
+		.learndash-wrapper .course_progress .sending_progress_bar {
+			background: #e52e71 !important;
+		}
+
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button_reShowQuestion:hover, .learndash-wrapper .wpProQuiz_content .wpProQuiz_button_restartQuiz:hover {
+			background-color: #e52e71 !important;
+			opacity: 0.75;
+		}
+
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button_reShowQuestion:focus,
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_button_restartQuiz:focus {
+			outline-color: #e52e71;
+		}
+
+		.learndash-wrapper .ld-secondary-color-hover:hover,
+		.learndash-wrapper .ld-secondary-color,
+		.learndash-wrapper .ld-focus .ld-focus-header .sfwd-mark-complete .learndash_mark_complete_button:not(.ld--ignore-inline-css),
+		.learndash-wrapper .ld-focus .ld-focus-header #sfwd-mark-complete #learndash_mark_complete_button,
+		.learndash-wrapper .ld-focus .ld-focus-header .sfwd-mark-complete:after {
+			color: #e52e71 !important;
+		}
+
+		.learndash-wrapper .ld-secondary-in-progress-icon {
+			border-left-color: #e52e71 !important;
+			border-top-color: #e52e71 !important;
+		}
+
+		.learndash-wrapper .ld-alert-success {
+			border-color: #e52e71;
+			background-color: transparent !important;
+			color: #e52e71;
+		}
+
+		
+		.learndash-wrapper .ld-alert-warning {
+			background-color:transparent;
+		}
+
+		.learndash-wrapper .ld-status-waiting,
+		.learndash-wrapper .ld-alert-warning .ld-alert-icon {
+			background-color: #000000 !important;
+		}
+
+		.learndash-wrapper .ld-tertiary-color-hover:hover,
+		.learndash-wrapper .ld-tertiary-color,
+		.learndash-wrapper .ld-alert-warning {
+			color: #000000 !important;
+		}
+
+		.learndash-wrapper .ld-tertiary-background {
+			background-color: #000000 !important;
+		}
+
+		.learndash-wrapper .ld-alert-warning {
+			border-color: #000000 !important;
+		}
+
+		.learndash-wrapper .ld-tertiary-background,
+		.learndash-wrapper .ld-alert-warning .ld-alert-icon {
+			color:white !important;
+		}
+
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_reviewQuestion li.wpProQuiz_reviewQuestionReview,
+		.learndash-wrapper .wpProQuiz_content .wpProQuiz_box li.wpProQuiz_reviewQuestionReview {
+			background-color: #000000 !important;
+		}
+
+		
+/*# sourceURL=learndash-front-inline-css */
+</style>
+<script id="jetpack_related-posts-js-extra">
+var related_posts_js_options = {"post_heading":"h4"};
+//# sourceURL=jetpack_related-posts-js-extra
+</script>
+<script id="jetpack_related-posts-js" src="https://c0.wp.com/p/jetpack/16.1.3/_inc/build/related-posts/related-posts.min.js"></script>
+<script id="breeze-prefetch-js-extra">
+var breeze_prefetch = {"local_url":"https://css-tricks.com","ignore_remote_prefetch":"1","ignore_list":["wp-admin","wp-login.php"]};
+//# sourceURL=breeze-prefetch-js-extra
+</script>
+<script id="breeze-prefetch-js" src="https://css-tricks.com/wp-content/plugins/breeze/assets/js/js-front-end/breeze-prefetch-links.min.js?ver=2.5.13"></script>
+
+<!-- Google tag (gtag.js) snippet added by Site Kit -->
+<!-- Google Analytics snippet added by Site Kit -->
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=GT-TNFZ2NG5" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["css-tricks.com"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "GT-TNFZ2NG5", {"googlesitekit_post_type":"post"});
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit" } ); }; 
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="https://css-tricks.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://css-tricks.com/wp-json/wp/v2/posts/396630" /><link rel='shortlink' href='https://css-tricks.com/?p=396630' />
+<!-- Better Art Direction Styles -->
+
+
+<meta name="generator" content="Site Kit by Google 1.186.0" />	<style>img#wpstats{display:none}</style>
+		<link rel="site.standard.document" href="at://did:plc:ffm3o4vz473f6q7idxz4pmz7/site.standard.document/3muf6ylmdov67" />
+<link rel="site.standard.publication" href="at://did:plc:ffm3o4vz473f6q7idxz4pmz7/site.standard.publication/3moisllyxvlob" />
+<link rel="icon" href="https://i0.wp.com/css-tricks.com/wp-content/uploads/2021/07/star.png?fit=32%2C32&#038;ssl=1" sizes="32x32" />
+<link rel="icon" href="https://i0.wp.com/css-tricks.com/wp-content/uploads/2021/07/star.png?fit=180%2C180&#038;ssl=1" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://i0.wp.com/css-tricks.com/wp-content/uploads/2021/07/star.png?fit=180%2C180&#038;ssl=1" />
+<meta name="msapplication-TileImage" content="https://i0.wp.com/css-tricks.com/wp-content/uploads/2021/07/star.png?fit=180%2C180&#038;ssl=1" />
+
+<style id="wp-block-button-inline-css">
+.wp-block-button__link{align-content:center;box-sizing:border-box;cursor:pointer;display:inline-block;height:100%;text-align:center;word-break:break-word}.wp-block-button__link.aligncenter{text-align:center}.wp-block-button__link.alignright{text-align:right}:where(.wp-block-button__link){border-radius:9999px;box-shadow:none;padding:calc(.667em + 2px) calc(1.333em + 2px);text-decoration:none}.wp-block-button[style*=text-decoration] .wp-block-button__link{text-decoration:inherit}.wp-block-buttons>.wp-block-button.has-custom-width{max-width:none}.wp-block-buttons>.wp-block-button.has-custom-width .wp-block-button__link{width:100%}.wp-block-buttons>.wp-block-button.has-custom-font-size .wp-block-button__link{font-size:inherit}.wp-block-buttons>.wp-block-button[class*=wp-block-button__width]{width:calc(var(--wp--block-button--width)*1% - var(--wp--style--block-gap, .5em)*(1 - var(--wp--block-button--width)/100))}.wp-block-buttons>.wp-block-button.wp-block-button__width-25{width:calc(25% - var(--wp--style--block-gap, .5em)*.75)}.wp-block-buttons>.wp-block-button.wp-block-button__width-50{width:calc(50% - var(--wp--style--block-gap, .5em)*.5)}.wp-block-buttons>.wp-block-button.wp-block-button__width-75{width:calc(75% - var(--wp--style--block-gap, .5em)*.25)}.wp-block-buttons>.wp-block-button.wp-block-button__width-100{flex-basis:100%;width:100%}.wp-block-buttons.is-vertical>.wp-block-button[class*=wp-block-button__width]{width:calc(var(--wp--block-button--width)*1%)}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-25{width:25%}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-50{width:50%}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-75{width:75%}.wp-block-button.is-style-squared,.wp-block-button__link.wp-block-button.is-style-squared{border-radius:0}.wp-block-button.no-border-radius,.wp-block-button__link.no-border-radius{border-radius:0!important}:root :where(.wp-block-button .wp-block-button__link.is-style-outline),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link){border:2px solid;padding:.667em 1.333em}:root :where(.wp-block-button .wp-block-button__link.is-style-outline:not(.has-text-color)),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link:not(.has-text-color)){color:currentColor}:root :where(.wp-block-button .wp-block-button__link.is-style-outline:not(.has-background)),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link:not(.has-background)){background-color:transparent;background-image:none}
+/*# sourceURL=https://c0.wp.com/c/7.1/wp-includes/blocks/button/style.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:1.25em 2.375em}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://c0.wp.com/c/7.1/wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-list-inline-css">
+ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:1.25em 2.375em}
+/*# sourceURL=https://c0.wp.com/c/7.1/wp-includes/blocks/list/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://c0.wp.com/c/7.1/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-buttons-inline-css">
+.wp-block-buttons{box-sizing:border-box}.wp-block-buttons.is-vertical{flex-direction:column}.wp-block-buttons.is-vertical>.wp-block-button:last-child{margin-bottom:0}.wp-block-buttons>.wp-block-button{display:inline-block;margin:0}.wp-block-buttons.is-content-justification-left{justify-content:flex-start}.wp-block-buttons.is-content-justification-left.is-vertical{align-items:flex-start}.wp-block-buttons.is-content-justification-center{justify-content:center}.wp-block-buttons.is-content-justification-center.is-vertical{align-items:center}.wp-block-buttons.is-content-justification-right{justify-content:flex-end}.wp-block-buttons.is-content-justification-right.is-vertical{align-items:flex-end}.wp-block-buttons.is-content-justification-space-between{justify-content:space-between}.wp-block-buttons.aligncenter{text-align:center}.wp-block-buttons:not(.is-content-justification-space-between,.is-content-justification-right,.is-content-justification-left,.is-content-justification-center) .wp-block-button.aligncenter{margin-left:auto;margin-right:auto;width:100%}.wp-block-buttons[style*=text-decoration] .wp-block-button,.wp-block-buttons[style*=text-decoration] .wp-block-button__link{text-decoration:inherit}.wp-block-buttons.has-custom-font-size .wp-block-button__link{font-size:inherit}.wp-block-buttons .wp-block-button__link{width:100%}.wp-block-button.aligncenter{text-align:center}
+/*# sourceURL=https://c0.wp.com/c/7.1/wp-includes/blocks/buttons/style.min.css */
+</style>
+<link rel='stylesheet' id='student-notes-style-css' href='https://css-tricks.com/wp-content/plugins/learndash-notes/dist/css/styles.css?ver=2.0.1' media='all' />
+<link rel='stylesheet' id='jquery-ui-smoothness-css' href='https://ajax.googleapis.com/ajax/libs/jqueryui//themes/smoothness/jquery-ui.min.css' media='all' />
+<link rel='stylesheet' id='font-awesome-css' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css?ver=4.7.0' media='all' />
+<link rel='stylesheet' id='gravity_forms_theme_reset-css' href='https://css-tricks.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-reset.min.css?ver=3.1.1' media='all' />
+<link rel='stylesheet' id='gravity_forms_theme_foundation-css' href='https://css-tricks.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-foundation.min.css?ver=3.1.1' media='all' />
+<link rel='stylesheet' id='gravity_forms_theme_framework-css' href='https://css-tricks.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-framework.min.css?ver=3.1.1' media='all' />
+<link rel='stylesheet' id='gravity_forms_orbital_theme-css' href='https://css-tricks.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-orbital-theme.min.css?ver=3.1.1' media='all' />
+
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-396630 single-format-standard wp-theme-CSS-Tricks-19 jps-theme-CSS-Tricks-19 category-articles">
+
+  <div id="top-of-site-pixel-anchor"></div>
+
+  <header class="site-header" id="site-header">
+
+  <a id="skip-nav" class="skip-nav screen-reader-text" href="#maincontent">Skip to main content</a> 
+
+  <div class="logo">
+    <a href="/">
+      <div class="screen-reader-text">CSS-Tricks</div>
+
+      <svg class="icon-logo-star" width="35px" height="35px" viewBox="0 0 362.62 388.52" data-spin-me="false">
+  <path d="M156.58,239l-88.3,64.75c-10.59,7.06-18.84,11.77-29.43,11.77-21.19,0-38.85-18.84-38.85-40C0,257.83,14.13,244.88,27.08,239l103.6-44.74L27.08,148.34C13,142.46,0,129.51,0,111.85,0,90.66,18.84,73,40,73c10.6,0,17.66,3.53,28.25,11.77l88.3,64.75L144.81,44.74C141.28,20,157.76,0,181.31,0s40,18.84,36.5,43.56L206,149.52l88.3-64.75C304.93,76.53,313.17,73,323.77,73a39.2,39.2,0,0,1,38.85,38.85c0,18.84-12.95,30.61-27.08,36.5L231.93,194.26,335.54,239c14.13,5.88,27.08,18.83,27.08,37.67,0,21.19-18.84,38.85-40,38.85-9.42,0-17.66-4.71-28.26-11.77L206,239l11.77,104.78c3.53,24.72-12.95,44.74-36.5,44.74s-40-18.84-36.5-43.56Z" />
+</svg>
+            <svg id="Layer_1" class="icon-logo-text" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 974.89 117.95"><g id="CSS-Tricks" style="isolation:isolate"><g style="isolation:isolate"><path d="M66.18,66.2v-.33c0-32.42,24.27-59,58.81-59,17.6,0,29.16,5.21,39.1,12.87a10,10,0,0,1,3.91,8,10,10,0,0,1-16,7.82c-7.82-6.35-16.29-10.26-27.21-10.26-21.67,0-37.63,17.92-37.63,40.24v.33c0,22.32,15.8,40.4,37.63,40.4,12.06,0,20.2-3.91,28.51-10.92a9.12,9.12,0,0,1,6-2.28,9.53,9.53,0,0,1,9.45,9.29,9.63,9.63,0,0,1-3.26,7.17c-10.75,9.45-23,15.31-41.38,15.31C90.94,124.85,66.18,98.95,66.18,66.2Z" transform="translate(-66.18 -6.9)" /><path d="M188.53,110.19a9.34,9.34,0,0,1,5.54-16.94A9.29,9.29,0,0,1,199.93,95c9.45,7.49,19.55,11.73,31.93,11.73s20.2-5.87,20.2-14.34V92.1c0-8.15-4.56-12.54-25.74-17.43-24.27-5.87-38-13-38-34V40.3c0-19.55,16.29-33.07,38.94-33.07,14.34,0,25.9,3.75,36.17,10.59a9,9,0,0,1,4.4,8,9.32,9.32,0,0,1-9.45,9.29,9.69,9.69,0,0,1-5.21-1.47C244.41,27.91,235.94,25,227,25c-11.73,0-18.57,6-18.57,13.52v.33c0,8.8,5.21,12.71,27.21,17.92,24.11,5.86,36.49,14.5,36.49,33.4v.33c0,21.34-16.78,34.05-40.73,34.05A71,71,0,0,1,188.53,110.19Z" transform="translate(-66.18 -6.9)" /><path d="M291.17,110.19a9.34,9.34,0,0,1,5.54-16.94A9.29,9.29,0,0,1,302.57,95c9.45,7.49,19.55,11.73,31.93,11.73s20.2-5.87,20.2-14.34V92.1c0-8.15-4.56-12.54-25.74-17.43-24.27-5.87-38-13-38-34V40.3c0-19.55,16.29-33.07,38.94-33.07,14.34,0,25.9,3.75,36.17,10.59a9,9,0,0,1,4.4,8,9.32,9.32,0,0,1-9.45,9.29,9.69,9.69,0,0,1-5.21-1.47C347,27.91,338.57,25,329.61,25,317.88,25,311,31,311,38.5v.33c0,8.8,5.21,12.71,27.21,17.92,24.11,5.86,36.49,14.5,36.49,33.4v.33c0,21.34-16.78,34.05-40.73,34.05A71,71,0,0,1,291.17,110.19Z" transform="translate(-66.18 -6.9)" /><path d="M392,73a9.77,9.77,0,0,1,9.61-9.77h30.63a9.69,9.69,0,0,1,0,19.39H401.62A9.74,9.74,0,0,1,392,73Z" transform="translate(-66.18 -6.9)" /><path d="M478.19,27.43H450.5a9.29,9.29,0,0,1,0-18.57h75.76a9.29,9.29,0,0,1,0,18.57H498.4v86.35a10.1,10.1,0,0,1-20.2,0Z" transform="translate(-66.18 -6.9)" /><path d="M555.74,19a10,10,0,0,1,10.1-10.1h40.73c14.34,0,25.58,4.24,32.91,11.4,6,6.19,9.45,14.66,9.45,24.6v.33c0,18.25-10.59,29.33-25.9,34.05l21.83,27.53c2,2.44,3.26,4.56,3.26,7.66a9.45,9.45,0,0,1-9.61,9.29c-4.56,0-7.49-2.12-9.77-5.21L601,83.14H575.78v30.63a10,10,0,0,1-20,0Zm49.36,46.43c14.34,0,23.46-7.49,23.46-19.06V46c0-12.22-8.8-18.9-23.62-18.9H575.78V65.39Z" transform="translate(-66.18 -6.9)" /><path d="M674.67,18a10,10,0,0,1,20,0v95.8a10,10,0,0,1-20,0Z" transform="translate(-66.18 -6.9)" /><path d="M720.12,66.2v-.33c0-32.42,24.27-59,58.81-59,17.59,0,29.16,5.21,39.1,12.87a10,10,0,0,1,3.91,8,10,10,0,0,1-16,7.82c-7.82-6.35-16.29-10.26-27.21-10.26-21.67,0-37.63,17.92-37.63,40.24v.33c0,22.32,15.8,40.4,37.63,40.4,12.06,0,20.2-3.91,28.51-10.92a9.12,9.12,0,0,1,6-2.28,9.53,9.53,0,0,1,9.45,9.29,9.63,9.63,0,0,1-3.26,7.17c-10.75,9.45-23,15.31-41.38,15.31C744.89,124.85,720.12,98.95,720.12,66.2Z" transform="translate(-66.18 -6.9)" /><path d="M845.41,18a10,10,0,0,1,20,0V66.2l54.09-54.42A10.54,10.54,0,0,1,927.84,8a9.18,9.18,0,0,1,9.29,9.29,9.74,9.74,0,0,1-3.58,7.49L898,59l38.45,47.74a10.85,10.85,0,0,1,2.77,7.17,9.78,9.78,0,0,1-10.1,9.78c-3.91,0-6.35-2-8.47-4.72L884,72.23,865.44,90.15v23.62a10,10,0,0,1-20,0Z" transform="translate(-66.18 -6.9)" /><path d="M957.49,110.19A9.34,9.34,0,0,1,963,93.25,9.29,9.29,0,0,1,968.9,95c9.45,7.49,19.55,11.73,31.93,11.73s20.2-5.87,20.2-14.34V92.1c0-8.15-4.56-12.54-25.74-17.43-24.28-5.87-38-13-38-34V40.3c0-19.55,16.29-33.07,38.94-33.07,14.34,0,25.9,3.75,36.17,10.59a9,9,0,0,1,4.4,8,9.32,9.32,0,0,1-9.45,9.29,9.69,9.69,0,0,1-5.21-1.47c-8.8-5.7-17.27-8.63-26.23-8.63-11.73,0-18.57,6-18.57,13.52v.33c0,8.8,5.21,12.71,27.21,17.92,24.11,5.86,36.49,14.5,36.49,33.4v.33c0,21.34-16.78,34.05-40.73,34.05A71,71,0,0,1,957.49,110.19Z" transform="translate(-66.18 -6.9)" /></g></g></svg>    </a>
+
+    <span>Since 2007</span>
+  </div>
+
+  <div class="header-middle-area">
+
+    <nav id="main-nav" class="main-nav" role="navigation">
+	<ul id="menu-primary" class="menu"><li id="menu-item-379211" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-379211"><a href="https://css-tricks.com/category/articles/"><span>Articles</span></a></li>
+<li id="menu-item-377808" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-377808"><a href="/guides"><span>Guides</span></a></li>
+<li id="menu-item-377809" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-377809"><a href="/almanac"><span>Almanac</span></a></li>
+<li id="menu-item-379154" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-379154"><a href="https://css-tricks.com/category/links/"><span>Links</span></a></li>
+<li id="menu-item-382690" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-382690"><a href="https://css-tricks.com/picks/"><span>Picks</span></a></li>
+<li id="menu-item-394345" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-394345"><a href="https://css-tricks.com/newsletters/"><span>Newsletter</span></a></li>
+<li class="search-item"><a href="https://www.google.com/search?q=site:css-tricks.com%20layout" class="jetpack-search-filter__link"><span class="screen-reader-text">Search</span><svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.0726 10.4326C12.4801 10.4326 10.4 12.5451 10.4 15.1053C10.4 17.6978 12.5125 19.7779 15.0726 19.7779C17.6651 19.7779 19.7453 17.6654 19.7453 15.1053C19.744 12.544 17.664 10.4326 15.0726 10.4326Z" fill="white"/>
+<path d="M16.0327 0.447479C7.42401 0.447479 0.447693 7.4238 0.447693 16.0324C0.447693 24.6398 7.42401 31.6161 16.0314 31.6161C24.64 31.6161 31.6163 24.6398 31.6163 16.0324C31.6163 7.4238 24.64 0.447479 16.0327 0.447479ZM23.6163 24.0324C23.3926 24.2562 23.0401 24.385 22.6563 24.385C22.2726 24.385 21.9526 24.2575 21.6963 24.0324L18.7526 21.0887L18.4651 21.2487C17.4088 21.825 16.2576 22.145 15.0724 22.145C11.1998 22.145 8.06509 19.0087 8.06509 15.1376C8.06509 11.265 11.2013 8.13023 15.0724 8.13023C18.9451 8.13023 22.0798 11.2665 22.0798 15.1376C22.0798 16.5138 21.6961 17.8251 20.9273 18.9776L20.7348 19.2976L23.6473 22.2101C23.8711 22.4664 24.0311 22.7864 24.0311 23.1376C23.9998 23.4563 23.8723 23.7763 23.616 24.0326L23.6163 24.0324Z" fill="white"/>
+</svg>
+</a></li></ul></nav>
+  </div>
+  
+</header>
+
+  <div class="page-wrap">
+<div class="articles-and-sidebar ">
+
+  <main id="post-396630">
+
+    <article>
+
+      <header class="mega-header">
+
+    <style>
+    html {
+      --featured-img: url(https://css-tricks.com/wp-content/uploads/2026/08/random-stars-shuffle.webp);
+      --bg-blend-mode: multiply;
+      background-size: 120% 2000px, 100% auto;
+    }
+  </style>
+  
+    <div class="tags">
+    <a href="https://css-tricks.com/tag/css-functions/" rel="tag">CSS functions</a> <a href="https://css-tricks.com/tag/polyfill/" rel="tag">polyfill</a> <a href="https://css-tricks.com/tag/random/" rel="tag">random</a> <a href="https://css-tricks.com/tag/resource/" rel="tag">resource</a>  </div>
+
+  <h1 class="article-title">
+          Let’s Use the Emergent CSS random() Function in all the&nbsp;Browsers      </h1>
+
+      <div class="author-row">
+
+    
+          <img style="border-radius: 50%;" src="https://secure.gravatar.com/avatar/6bc7516fbadd709999aadcac03fbf567e721c035d53e9c14a33e62db1c16f8be?s=80&d=retro&r=pg"/>
+    
+    <div>
+      
+              
+        <a class="author-name" href="https://css-tricks.com/author/leemeyer/">
+          Lee Meyer        </a>
+      
+        on
+              <time datetime="">
+          Aug 31, 2026        </time> 
+
+    </div>
+
+  
+</div>
+  
+</header>
+        <div class="article-sponsor">
+
+  
+      <div id="bsa-custom-01"></div>
+<script src="//m.servedby-buysellads.com/monetization.custom.js" type="text/javascript"
+></script>
+
+<script>
+	(function () {
+		if (typeof _bsa !== 'undefined' && _bsa) {
+			_bsa.init(
+				'custom',
+				'CWBD6277',
+				'placement:css-tricks.com',
+				{
+					target: '#bsa-custom-01',
+					template: `
+            <div class="bsaNativeResponsive">
+              <a
+                href="##statlink##"
+                class="bsaNativeResponsiveChild"
+                rel="sponsored noopener"
+                target="_blank"
+                title="##company## — ##tagline##"
+              >
+                <div
+                  class="bsaNativeResponsiveLogoWrap"
+                  style="background: ##backgroundColor##; padding: 5px 10px; border-radius: 8px; corner-shape: squircle;"
+                >
+                  <img
+                    class="bsaNativeResponsiveLogo"
+                    width="125"
+                    src="##logo##"
+                    alt="##company## logo"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="bsaNativeResponsiveText" />
+                  <div class="bsaNativeResponsiveDetails">
+                    <span class="bsaNativeResponsiveDescription">
+                      ##description##
+                    </span>
+                  </div>
+                </div>
+                <div class="bsaNativeResponsiveButton">
+                  Ad
+                </div>
+              </a>
+            </div>
+          `,
+				}
+			);
+		}
+	})();
+</script>
+    
+</div>
+        <div class="article-content">
+
+          
+          
+<p class="wp-block-paragraph">The creator of the TV show&nbsp;<em><a href="https://www.theguardian.com/tv-and-radio/2018/jan/30/the-good-place-how-a-sitcom-made-philosophy-seem-cool" rel="nofollow noopener">The Good Place</a></em>&nbsp;wrote&nbsp;<a href="https://en.wikipedia.org/wiki/How_to_Be_Perfect" rel="nofollow noopener">a tie-in book about moral philosophy</a>&nbsp;which includes a chapter called “The Luck of the Draw,” discussing how the&nbsp;<a href="https://en.wikipedia.org/wiki/Myth_of_meritocracy" rel="nofollow noopener">myth of meritocracy</a>&nbsp;leads people to “underestimate the role that luck has played in their lives.” Given how&nbsp;<a href="https://archive.org/details/doesgodplaydicet00stew/mode/2up" rel="nofollow noopener">God seems to play dice with the universe</a>, there is something compelling in the way&nbsp;<a href="https://hdsr.mitpress.mit.edu/pub/x5yq8vmk/release/1" rel="nofollow noopener">art imitates life</a> when websites embrace&nbsp;<a href="https://www.smashingmagazine.com/2026/06/designing-uncertainty-how-ai-supercharges-probabilistic-thinking/" rel="nofollow noopener">controlled chaos in their designs</a>. The jury is out on whether extreme versions of this nondeterminism such as&nbsp;<a href="https://css-tricks.com/generative-ui-notes/">generative UI</a>&nbsp;are a helpful usage of unpredictable UX. Indeed, when I see the YouTube comments reacting to&nbsp;<a href="https://www.youtube.com/shorts/7l7U-6Qk0Jk" rel="nofollow noopener">Google’s upcoming usage of GenUI in search</a>, maybe it’s taking the idea too far down a bad path. But there is still something about the idea of a webpage that exists in a state of subtle flux each time you land on it, the same way&nbsp;<a href="https://en.wikipedia.org/wiki/Heraclitus#You_cannot_step_into_the_same_river_twice" rel="nofollow noopener">you can’t step into the same river twice</a>.</p>
+
+
+
+<span id="more-396630"></span>
+
+
+
+<h2 id="realworld-use-cases-for-randomness" class="wp-block-heading"><a href="#real-world-use-cases-for-randomness" aria-hidden="true" class="aal_anchor" id="real-world-use-cases-for-randomness"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Real-world use cases for randomness</h2>
+
+
+
+<p class="wp-block-paragraph">I’m a consultant who often works on short-term, greenfield projects, which provide me with a window into the zeitgeist and the trends companies think are the future. It’s no coincidence that the idea of randomness permeated one of my recent projects. That’s epitomized by a burst of confetti to give the user a sense of excitement when they run a&nbsp;<a href="https://www.plexus.co/random-draw-software" rel="nofollow noopener">random draw</a>&nbsp;they configured. And like many a UI feature in the corporate world, the simple idea of confetti was subject to several revisions to make every randomized particle align with the client’s brand.</p>
+
+
+
+<p class="wp-block-paragraph">In fact, the requirements became custom enough that we ended up ditching the JavaScript plugin we were using and rolled our own confetti implementation! This illustrates the tension between the conflicting needs for chaos and control in UX, even in a fun feature like random confetti.</p>
+
+
+
+<p class="wp-block-paragraph">Wouldn’t it be nice if we could wield controlled presentational randomness in the presentation layer without leaving CSS?</p>
+
+
+
+<h2 id="the-cssnbsprandomnbspfunction-emerges" class="wp-block-heading"><a href="#the-css-random-function-emerges" aria-hidden="true" class="aal_anchor" id="the-css-random-function-emerges"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>The CSS <code>random()</code> function emerges</h2>
+
+
+
+<p class="wp-block-paragraph">If unpredictable user experiences are having a moment, it follows that CSS will do its part to make randomized layouts easy to implement.&nbsp;<a href="https://youtu.be/EEJBJGNmzkI?si=Nd0WevnLo1c5fZ-D" rel="nofollow noopener">The creators of CSS have always been on a mission to harvest common UI patterns into declarative CSS standards</a>. In keeping with that spirit, we see that in late 2025,&nbsp;<a href="https://webkit.org/blog/17640/webkit-features-for-safari-26-2/#css" rel="nofollow noopener">Safari became the first browser to support the CSS&nbsp;<code>random()</code>&nbsp;spec</a>, as part of an update that emphasized “letting you solve common use cases with HTML and CSS alone,&nbsp;<a href="https://www.w3.org/TR/html-design-principles/#pave-the-cowpaths" rel="nofollow noopener">paving the cowpaths</a>, and reducing the need for JavaScript or third-party frameworks.”</p>
+
+
+
+<p class="wp-block-paragraph">Since then, cool demos and discussions of&nbsp;<code>random()</code>&nbsp;keep popping up. For instance, Schalk Neethling showed us how CSS&nbsp;<code>random()</code>&nbsp;<a href="https://css-confetti.schalkneethling.com/" rel="nofollow noopener">can give us fine-grained control over the infamous confetti effect</a>, and&nbsp;<a href="https://css-tricks.com/the-importance-of-native-randomness-in-css/">Alvaro Montoro made a strong argument</a>&nbsp;that CSS turns out to be the most suitable language for such tasks. He points out this approach is in line with the&nbsp;<a href="https://www.w3.org/2001/tag/doc/leastPower.html" rel="nofollow noopener">Rule of Least Power</a>, which encourages “solving a problem using the least powerful language capable of expressing and solving it.”</p>
+
+
+
+<p class="wp-block-paragraph">Now the bad news: half a year after Safari introduced CSS&nbsp;<code>random()</code>, there isn’t clarity on when it will land in the other browsers. At time of writing, there are signs of life that both&nbsp;<a href="https://issues.chromium.org/issues/413385732" rel="nofollow noopener">Chrome</a>&nbsp;and&nbsp;<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1836588#a100336653_329583" rel="nofollow noopener">Firefox</a>&nbsp;have been working on it, but no guarantees about when we will be able to use it outside of the Apple world, even behind a browser flag.</p>
+
+
+
+<p class="wp-block-paragraph">So, it seems currently I can only try the online demos of CSS&nbsp;<code>random()</code>&nbsp;on my work MacBook and not on my PC where I do my personal projects. I am tempted to write my own implementation, but the&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random" rel="nofollow noopener">syntax is surprisingly intricate</a>, mostly because of elaborate random caching and keying semantics, combined with the options for base values and intervals. Even if I could manage to get all those details correct, CSS&nbsp;<code>random()</code>&nbsp;is part of&nbsp;<a href="https://drafts.csswg.org/css-values-5/" rel="nofollow noopener">an editor’s draft spec</a>&nbsp;that’s in the “early exploration phase” and “major breaking changes are expected.”</p>
+
+
+
+<p class="wp-block-paragraph">On top of that, from&nbsp;<a href="https://css-tricks.com/using-nonexistent-nth-letter-selector-now/#how-to-write-an-impossible-polyfill">my dive into CSS polyfills in my article on&nbsp;<code>::nth-letter</code></a>, we know the whole idea of a CSS polyfill can be a minefield.</p>
+
+
+
+<p class="wp-block-paragraph">With all these obstacles in mind, a person would have to be a special breed of crazy to attempt to polyfill CSS&nbsp;<code>random()</code>.</p>
+
+
+
+<h2 id="lets-polyfill-cssnbsprandom" class="wp-block-heading"><a href="#lets-polyfill-css-random" aria-hidden="true" class="aal_anchor" id="lets-polyfill-css-random"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Let’s polyfill CSS <code>random()</code></h2>
+
+
+
+<p class="wp-block-paragraph">One of the commenters on a neat&nbsp;<a href="https://youtu.be/Uy3xsfAD8s0?si=R8wzF6v5FS7mOLdU" rel="nofollow noopener">YouTube demo</a>&nbsp;of the feature marvelled that it’s a “feature that works ONLY IN SAFARI?!? Did the Earth get flipped upside down?” Indeed, I am more accustomed to getting my first opportunity to experience emergent features in Chrome, which&nbsp;<a href="https://assets.publishing.service.gov.uk/media/667d2f0caec8650b100900c0/WP2_-_The_requirement_for_browsers_operating_on_iOS_devices_to_use_Apple_s_WebKit_browser_engine_1.pdf" rel="nofollow noopener">means my friends on iPhones often can’t run my experiments</a>.</p>
+
+
+
+<p class="wp-block-paragraph">And yet, in the case of&nbsp;<code>random()</code>, it’s darkly poetic that a feature based on chance appears in an unexpected place where many of us can’t use it. In fact, even Safari users may benefit from my&nbsp;<a href="https://www.npmjs.com/package/css-random-polyfill" rel="nofollow noopener"><code>css-random-polyfill</code>&nbsp;package</a>, because&nbsp;<a href="https://support.apple.com/en-au/102665" rel="nofollow noopener">Safari updates are tied to the OS</a>, meaning not everyone can upgrade to the latest version of the browser. Besides, we know how much Apple loves it when you&nbsp;<a href="https://www.youtube.com/watch?v=WXqVV8_GORE" rel="nofollow noopener">hack their stuff to improve compatibility</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Jokes aside, Apple seems serious about the&nbsp;<a href="https://opensource.apple.com/projects/webkit/" rel="nofollow noopener">“hackability” and transparency of everything about the open source WebKit engine that powers Safari</a>, and most of the demos I’ve used to test my polyfill are forks of demos from the WebKit blog, in which&nbsp;<a href="https://webkit.org/blog/17285/rolling-the-dice-with-css-random/" rel="nofollow noopener">the Apple Safari team showed off the possibilities for CSS&nbsp;<code>random()</code>&nbsp;back when it was in Safari preview</a>.</p>
+
+
+
+<h2 id="demo-random-starfield" class="wp-block-heading"><a href="#demo-random-starfield" aria-hidden="true" class="aal_anchor" id="demo-random-starfield"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Demo: Random starfield</h2>
+
+
+
+<p class="wp-block-paragraph">Here’s my cross-browser version of the first demo from the Safari team’s article. It’s a randomly scattered field of stars fading in and out at random intervals. The larger, four-pointed stars all tilt at the same randomly selected angle. All stars have subtle, randomly hued shadows around them.</p>
+
+
+
+<div class="wp-block-cp-codepen-gutenberg-embed-block cp_embed_wrapper"><iframe id="cp_embed_01a01bf2-923c-750e-9fc5-b239d20e7e1a" src="//codepen.io/anon/embed/01a01bf2-923c-750e-9fc5-b239d20e7e1a?height=450&amp;theme-id=1&amp;slug-hash=01a01bf2-923c-750e-9fc5-b239d20e7e1a&amp;default-tab=result" height="450" scrolling="no" frameborder="0" allowfullscreen allowpaymentrequest name="CodePen Embed 01a01bf2-923c-750e-9fc5-b239d20e7e1a" title="CodePen Embed 01a01bf2-923c-750e-9fc5-b239d20e7e1a" class="cp_embed_iframe" style="width:100%;overflow:hidden">CodePen Embed Fallback</iframe></div>
+
+
+
+<p class="wp-block-paragraph">To migrate&nbsp;<a href="https://codepen.io/jdatapple/pen/YPyELeV" rel="nofollow noopener">the Safari-only original</a>&nbsp;to a version that works in Chrome and Firefox, we need to change the HTML to reference my polyfill script and add the&nbsp;<code>randomized</code>&nbsp;marker class to all elements that we want to polyfill.</p>
+
+
+
+<pre rel="HTML" class="wp-block-csstricks-code-block language-markup" data-line=""><code markup="tt">&lt;!-- the script processes usages of css random on page load -->
+&lt;script src="https://unpkg.com/css-random-polyfill@latest/dist/css-random-polyfill.js">&lt;/script>
+
+&lt;!-- 200 star divs, we add the "randomized" marker class so css-random-polyfill knows which elements to target  -->
+&lt;div class="randomized star">&lt;/div>
+&lt;div class="randomized star">&lt;/div>
+&lt;!-- etc. -->
+&lt;div class="randomized star fourpointed">&lt;/div>
+&lt;div class="randomized star fourpointed">&lt;/div>
+&lt;div class="randomized star fourpointed">&lt;/div>
+&lt;div class="randomized star fourpointed">&lt;/div>
+&lt;div class="randomized star fourpointed">&lt;/div></code></pre>
+
+
+
+<p class="wp-block-paragraph">As for the CSS, unlike my&nbsp;<a href="https://www.npmjs.com/package/@leemeyer/nth-letter" rel="nofollow noopener"><code>:nth-letter</code>&nbsp;polyfill</a>&nbsp;which uses a nonstandard selector that has to be&nbsp;<a href="https://css-tricks.com/using-nonexistent-nth-letter-selector-now/#translating-nth-letter-into-valid-css">translated into valid CSS at runtime</a>&nbsp;— and introduces&nbsp;<a href="https://css-tricks.com/using-nonexistent-nth-letter-selector-now/#the-actual-ending">drawbacks in the process</a>&nbsp;— this time we need to support a new&nbsp;<em>function</em>&nbsp;in CSS instead of a new&nbsp;<em>selector</em>. It turns out the CSS we can use in this situation is technically valid, even in browsers that have never heard of CSS&nbsp;<code>random()</code>. More later on why it is valid, but for now, just notice that anywhere we want a random value, we store it in an intermediate custom property, and we always have to follow the convention that the property name starts with the prefix&nbsp;<code>--random</code>.</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">.star {
+  --random-star-size: random(1px, 7px, 1px);
+  background-color: white;
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  width: var(--random-star-size);
+  position: fixed;
+
+  --random-top: random(0%, 100%);
+  --random-left: random(0%, 100%);
+  top: var(--random-top);
+  left: var(--random-left);
+
+  --random-hue: random(0, 360);
+  filter: drop-shadow(0px 0px calc(var(--random-star-size) * 0.7) oklch(0.7 0.2 var(--random-hue)))
+    drop-shadow(0px 0px calc(var(--random-star-size) * 3) white);
+  mix-blend-mode: hard-light;
+
+  --random-speed: random(2s, 5s);
+  animation: fade-in var(--random-speed);
+  animation-iteration-count: infinite;
+
+  --random-delay: random(2s, 5s);
+  animation-delay: var(--random-delay);
+  animation-direction: normal;
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph">This starfield demo showcases a few different variations of the supported&nbsp;<code>random()</code>&nbsp;syntax, such as <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random#calc-sum" rel="nofollow noopener">the optional third argument for specifying a step interval</a>&nbsp;which, in this case, is used to randomly select only whole number values within the range:</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">--random-star-size: random(1px, 7px, 1px);</code></pre>
+
+
+
+<p class="wp-block-paragraph">…and the&nbsp;<code>element-shared</code>&nbsp;base value, which we use here to tilt every four-pointed star by the same randomly selected angle.</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">.star.fourpointed {
+  --random-rotation: random(element-shared, -45deg, 45deg);
+  rotate: var(--random-rotation);
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph"><strong>Note:</strong>&nbsp;In the original starfield demo, most of the random values were used inline, which is admittedly more elegant. The spec that includes&nbsp;<code>random()</code> <a href="https://drafts.csswg.org/css-values-5/#resolve-property" rel="nofollow noopener">makes it clear</a>&nbsp;that this kind of function “can be used in place of any part of any property’s value,” just like&nbsp;<code>calc()</code>&nbsp;or&nbsp;<code>min()</code>. So, by requiring extra ceremony and conventions, the polyfill is supporting a subset of what we will get with native&nbsp;<code>random()</code>. To see the glass half-full, it means the CSS stays compatible with the native implementation: we could delete the script reference to the polyfill once native support goes baseline and our code will still work, like it does today when it detects native support in Safari. in this case the polyfill does not process&nbsp;<code>random()</code>&nbsp;calls at all and it lets Safari do all the work. This is a compromise I can live with, especially if the alternative is to press our noses against the glass of Safari-only demos on YouTube and make&nbsp;<a href="https://www.youtube.com/watch?v=Uy3xsfAD8s0&amp;lc=UgwPfwR1vktdRWN_Y2R4AaABAg" rel="nofollow noopener">comments</a>&nbsp;such as one viewer did: “Can&#8217;t wait to use this in prod in 4 years.”</p>
+
+
+
+<h2 id="demo-random-colored-grid-cells" class="wp-block-heading"><a href="#demo-random-colored-grid-cells" aria-hidden="true" class="aal_anchor" id="demo-random-colored-grid-cells"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Demo: Random Colored Grid Cells</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://master.dev/blog/very-early-playing-with-random-in-css/" rel="nofollow noopener">Chris Coyier said</a>&nbsp;of the original starfield demo from Apple that he found it “pretty darn compelling!” I agree, and when I was testing my polyfill, that demo was fun to watch randomly twinkling, refresh and see the stars scatter differently using an emergent, declarative CSS standard. By contrast, I can’t say I have ever sat around wishing I could create a 100&#215;100 CSS grid with randomly multicolored cells, so this example from the Safari team feels a bit like a contrived excuse to randomize something. However, it did help me test the polyfill support of a few different variations of the syntax.</p>
+
+
+
+<div class="wp-block-cp-codepen-gutenberg-embed-block cp_embed_wrapper"><iframe id="cp_embed_01a01bf2-d843-766a-a1a3-095d59e6de20" src="//codepen.io/anon/embed/01a01bf2-d843-766a-a1a3-095d59e6de20?height=450&amp;theme-id=1&amp;slug-hash=01a01bf2-d843-766a-a1a3-095d59e6de20&amp;default-tab=result" height="450" scrolling="no" frameborder="0" allowfullscreen allowpaymentrequest name="CodePen Embed 01a01bf2-d843-766a-a1a3-095d59e6de20" title="CodePen Embed 01a01bf2-d843-766a-a1a3-095d59e6de20" class="cp_embed_iframe" style="width:100%;overflow:hidden">CodePen Embed Fallback</iframe></div>
+
+
+
+<p class="wp-block-paragraph">The polyfill allows for some flexible syntax. You can see that references to custom properties passed to the&nbsp;<code>random()</code>&nbsp;function get substituted as expected, and you can see that inlining multiple&nbsp;<code>random()</code>&nbsp;calls in the same value works. For example, we can create a&nbsp;<a href="https://css-tricks.com/almanac/properties/g/grid-area/"><code>grid-area</code>&nbsp;shorthand property</a>&nbsp;value with randomized&nbsp;<code>row-start</code>&nbsp;and&nbsp;<code>column-start</code>&nbsp;values.</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">.rectangle {
+  --random-grid-area: random(1, var(--rows), 1) / random(1, var(--columns), 1);
+  grid-area: var(--random-grid-area);
+}</code></pre>
+
+
+
+<h2 id="demo-wheel-of-fortune" class="wp-block-heading"><a href="#demo-wheel-of-fortune" aria-hidden="true" class="aal_anchor" id="demo-wheel-of-fortune"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Demo: Wheel of fortune</h2>
+
+
+
+<p class="wp-block-paragraph">This example is from&nbsp;<a href="https://conffab.com/presenter/tim-nguyen/" rel="nofollow noopener">Tim Nguyen from the Safari team</a>. To continue the themes of chance and synchronicity, I’ll mention that I had the good fortune to meet Tim last year when I spoke at&nbsp;<a href="https://css-tricks.com/postcard-from-web-directions-dev-summit-2025/">Web Directions 2025</a>.&nbsp;<a href="https://conffab.com/presentation/supercharged-scrolling-with-css/" rel="nofollow noopener">My talk</a>&nbsp;came right after&nbsp;<a href="https://conffab.com/presentation/form-control-styling-2/" rel="nofollow noopener">his talk</a>, and now that I’m forking his CSS&nbsp;<code>random()</code>&nbsp;demo to create a cross-browser version, he is once again a tough act to follow.</p>
+
+
+
+<div class="wp-block-cp-codepen-gutenberg-embed-block cp_embed_wrapper"><iframe id="cp_embed_01a01bf3-2b7e-70bf-99a3-ebd01969fa18" src="//codepen.io/anon/embed/01a01bf3-2b7e-70bf-99a3-ebd01969fa18?height=550&amp;theme-id=1&amp;slug-hash=01a01bf3-2b7e-70bf-99a3-ebd01969fa18&amp;default-tab=result" height="550" scrolling="no" frameborder="0" allowfullscreen allowpaymentrequest name="CodePen Embed 01a01bf3-2b7e-70bf-99a3-ebd01969fa18" title="CodePen Embed 01a01bf3-2b7e-70bf-99a3-ebd01969fa18" class="cp_embed_iframe" style="width:100%;overflow:hidden">CodePen Embed Fallback</iframe></div>
+
+
+
+<p class="wp-block-paragraph">You can see in this example that the final random position of the wheel uses a different unit for its step interval parameter than for the minimum and maximum parameters.</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">@keyframes spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: var(--random-rotation);
+  }
+}
+
+#wheel {
+  --random-rotation: random(2turn, 10turn, 20deg);
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph">The mix of types is supported because&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random#calc-sum_calc-sum" rel="nofollow noopener">the specs say</a>&nbsp;the values must be “resolvable to the same data type,” so we are able to mix units as long as they are in the same “overall data type,” such as&nbsp;<code>turn</code>&nbsp;and&nbsp;<code>deg</code>, familiar from the way CSS&nbsp;<code>calc()</code>&nbsp;adds values with different units when it makes sense, using&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units/Using_typed_arithmetic" rel="nofollow noopener">CSS typed arithmetic</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Note:</strong>&nbsp;To make the demo work with the polyfill, I had to define the variable in a CSS class that will be applied when the polyfill first loads, in contrast to Tim’s original demo which uses the&nbsp;<code>random()</code>&nbsp;function inside a keyframes animation that was applied based on a checkbox hack. That’s because, for now, the polyfill only processes the computed styles that are applied to elements when the page first loads. Since all my tests pass with this implementation, I am leaving it like that for now in the interest of&nbsp;<a href="https://shinesolutions.com/2018/12/21/doing-the-simplest-thing-that-can-possibly-work-if-youre-not-sure-what-to-do-next/" rel="nofollow noopener">doing the simplest thing that could possibly work</a>. There are ways we could explore to make the polyfill react to dynamic changes to the&nbsp;<a href="https://observe.style/" rel="nofollow noopener">computed styles</a>&nbsp;and/or the&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver" rel="nofollow noopener">DOM</a>.</p>
+
+
+
+<h2 id="demo-random-squares" class="wp-block-heading"><a href="#demo-random-squares" aria-hidden="true" class="aal_anchor" id="demo-random-squares"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Demo: Random squares</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://chriscoyier.net/" rel="nofollow noopener">Chris Coyier</a>&nbsp;has a knack for writing code that’s either as tricky or as simple as needed to get his point across, and his&nbsp;<a href="https://codepen.io/chriscoyier/pen/ZYbjYLB" rel="nofollow noopener">CodePen “Very basic random() in CSS”</a> is maybe the simplest demo of CSS&nbsp;<code>random()</code>&nbsp;possible, showing three randomly positioned squares with random colors. Below is my cross-browser version, which I also modified to randomize the size of the squares, as a test that my polyfill supports&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random#random-value-sharing" rel="nofollow noopener">random value sharing using custom keys</a>.</p>
+
+
+
+<div class="wp-block-cp-codepen-gutenberg-embed-block cp_embed_wrapper"><iframe id="cp_embed_01a01bf1-e81f-724e-bb6e-d574ac0c5bd6" src="//codepen.io/anon/embed/01a01bf1-e81f-724e-bb6e-d574ac0c5bd6?height=450&amp;theme-id=1&amp;slug-hash=01a01bf1-e81f-724e-bb6e-d574ac0c5bd6&amp;default-tab=result" height="450" scrolling="no" frameborder="0" allowfullscreen allowpaymentrequest name="CodePen Embed 01a01bf1-e81f-724e-bb6e-d574ac0c5bd6" title="CodePen Embed 01a01bf1-e81f-724e-bb6e-d574ac0c5bd6" class="cp_embed_iframe" style="width:100%;overflow:hidden">CodePen Embed Fallback</iframe></div>
+
+
+
+<p class="wp-block-paragraph">Here is the code I added to make each square have a random height that is equal to its random width:</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">--random-height: random(--side, 40px, 100px);
+--random-width: random(--side, 40px, 100px);
+
+width: var(--random-height);
+height: var(--random-width);</code></pre>
+
+
+
+<p class="wp-block-paragraph">This reassures that we are supporting the correct syntax. Admittedly, custom keys will be more useful in the real native version, which won’t need the intermediate variables. Since we are using intermediate custom properties, we could just have used one custom property named&nbsp;<code>--side</code>&nbsp;and referenced that for both the&nbsp;<code>height</code>&nbsp;and&nbsp;<code>width</code>&nbsp;values.</p>
+
+
+
+<h2 id="chromiumonly-bonus-demo-simulatenbsprandomitemnbspusing-a-custom-css-function" class="wp-block-heading"><a href="#chromium-only-bonus-demo-simulate-random-item-using-a-custom-css-function" aria-hidden="true" class="aal_anchor" id="chromium-only-bonus-demo-simulate-random-item-using-a-custom-css-function"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Chromium-only bonus demo: Simulate <code>random-item</code> using a custom CSS function</h2>
+
+
+
+<p class="wp-block-paragraph">Many of the above demos include random colors. That’s achieved by passing random numeric values into CSS color functions such as <a href="https://css-tricks.com/almanac/functions/r/rgb/"><code>rgb()</code></a> or <a href="https://css-tricks.com/almanac/functions/l/lch/"><code>lch()</code></a>. But if we had a list of specific colors we wanted to randomly choose from, we can’t do that easily, which is why the spec for the CSS values and units module mentions the <a href="https://drafts.csswg.org/css-values-5/#random-item" rel="nofollow noopener"><code>random-item()</code> function</a>, although no browser currently implements it (except for experimental <a href="https://webkit.org/blog/18194/release-notes-for-safari-technology-preview-251/?via=dailydev" target="_blank" rel="noopener nofollow">support</a> in safari preview). If we had this function, we could select a random color or anything else from an arbitrary list of values:</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">random-item(element-shared, red, blue, green);</code></pre>
+
+
+
+<p class="wp-block-paragraph">The&nbsp;<code>random-item</code>&nbsp;function takes a mandatory first argument of the type&nbsp;<a href="https://www.w3.org/TR/css-values-5/#typedef-random-caching-options" rel="nofollow noopener"><code>random-caching-options</code></a>, the same as CSS&nbsp;<code>random()</code>, but then it takes a variable length list of arguments to randomly select from, rather than a minimum and maximum value.</p>
+
+
+
+<p class="wp-block-paragraph">I don’t feel like complicating the polyfill to support a CSS syntax that isn’t implemented in any browser — evidently I only give myself permission to do that&nbsp;<a href="https://css-tricks.com/using-nonexistent-nth-letter-selector-now/">once a year</a>. But now that we have a version of CSS&nbsp;<code>random()</code>&nbsp;in Chromium which also supports&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Custom_functions_and_mixins/Using_custom_functions" rel="nofollow noopener">CSS custom functions</a>&nbsp;and&nbsp;<a href="https://developer.chrome.com/blog/if-article" rel="nofollow noopener">inline conditionals</a>, it’s hard to resist seeing what happens if we combine all these weird and wonderful things into one experiment. It turns out these features together can get us pretty darn close to the functionality we’d get from&nbsp;<code>random-item()</code>.</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">--random-index: random(element-shared, 1, 5, 1);
+--random-color: --item(var(--random-index), aqua, purple, pink, grey, green);</code></pre>
+
+
+
+<p class="wp-block-paragraph">If you’re using a Chromium-based browser, you can see the code in action in this version of the squares demo which sets all three elements to the same color randomly selected from the list.</p>
+
+
+
+<div class="wp-block-cp-codepen-gutenberg-embed-block cp_embed_wrapper"><iframe id="cp_embed_01a01bf2-265f-717f-b460-6d85281229f3" src="//codepen.io/anon/embed/01a01bf2-265f-717f-b460-6d85281229f3?height=450&amp;theme-id=1&amp;slug-hash=01a01bf2-265f-717f-b460-6d85281229f3&amp;default-tab=result" height="450" scrolling="no" frameborder="0" allowfullscreen allowpaymentrequest name="CodePen Embed 01a01bf2-265f-717f-b460-6d85281229f3" title="CodePen Embed 01a01bf2-265f-717f-b460-6d85281229f3" class="cp_embed_iframe" style="width:100%;overflow:hidden">CodePen Embed Fallback</iframe></div>
+
+
+
+<p class="wp-block-paragraph">The implementation of my generic&nbsp;<code>--item</code>&nbsp;custom CSS function takes an&nbsp;<code>--index</code>&nbsp;argument followed by 10 optional arguments. These could be increased to any number of arguments you think will be the realistic maximum size of a collection you would need. Each of the optional arguments is made optional by&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function#specifying_default_values" rel="nofollow noopener">defaulting</a>&nbsp;it to an&nbsp;<a href="https://www.w3.org/TR/css-variables-1/?utm_source=chatgpt.com#guaranteed-invalid" rel="nofollow noopener">empty value</a>, so the caller of the function only needs to pass in the arguments it needs to index. Lastly, the function maps the&nbsp;<code>--index</code>&nbsp;to the argument at that index, because CSS custom functions do not&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters" rel="nofollow noopener">support variable length collections of arguments the way JavaScript functions do</a>.</p>
+
+
+
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">@function --item(--index,
+  --arg-1: ,
+  --arg-2: ,
+  --arg-3: ,
+  --arg-4: ,
+  --arg-5: ,
+  --arg-6: ,
+  --arg-7: ,
+  --arg-8: ,
+  --arg-9: ,
+  --arg-10: ) {
+
+  result: if(
+    style(--index: 1): var(--arg-1);
+    style(--index: 2): var(--arg-2);
+    style(--index: 3): var(--arg-3);
+    style(--index: 4): var(--arg-4);
+    style(--index: 5): var(--arg-5);
+    style(--index: 6): var(--arg-6);
+    style(--index: 7): var(--arg-7);
+    style(--index: 8): var(--arg-8);
+    style(--index: 9): var(--arg-9);
+    else: var(--arg-10);
+  );
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph"><strong>Sidenote:</strong>&nbsp;This generic helper function is interesting, because&nbsp;<a href="https://css-tricks.com/author/afiftemani/">Temani Afif</a>&nbsp;has&nbsp;<a href="https://www.smashingmagazine.com/2023/07/define-array-colors-css/" rel="nofollow noopener">demonstrated cool use cases</a>&nbsp;for being able to choose from a list of colors using an&nbsp;<code>--index</code>&nbsp;variable, but the solution he created was specific to the color data type and he&nbsp;<a href="https://www.smashingmagazine.com/2023/07/define-array-colors-css/#what-are-the-limitations" rel="nofollow noopener">freely admits</a>&nbsp;it’s “more of a hack than a CSS feature. So, use it cautiously.” By contrast, the custom function approach will work with a list of any data type, and I wouldn’t describe it as a hack because it’s using CSS standards as intended, albeit emergent standards that aren’t available in all browsers just yet.</p>
+
+
+
+<h2 id="how-the-polyfill-works" class="wp-block-heading"><a href="#how-the-polyfill-works" aria-hidden="true" class="aal_anchor" id="how-the-polyfill-works"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>How the polyfill works</h2>
+
+
+
+<p class="wp-block-paragraph">Now we have gained confidence in our&nbsp;<code>random()</code>&nbsp;polyfill, you might be curious how it works. Is this a good time to level with you and say I don’t fully know? That’s&nbsp;<a href="https://gruhn.me/blog/2026-08-03/" rel="nofollow noopener">a very 2026 predicament</a>, but thankfully it&#8217;s not because of AI.</p>
+
+
+
+<p class="wp-block-paragraph">As I hinted at the start, my level of eagerness to use new CSS syntax before it’s supported is matched only by my level of laziness to implement and maintain my own version of&nbsp;<code>random()</code>, so I went hunting for an open source JavaScript implementation and was pleasantly surprised it exists!</p>
+
+
+
+<p class="wp-block-paragraph">As you might expect, it’s not designed for the exact purpose I want it for. it’s in an implementation that’s designed to be used at build-time rather than on the client, as a&nbsp;<a href="https://www.npmjs.com/package/@csstools/postcss-random-function" rel="nofollow noopener">PostCSS plugin</a>. Digging through the source we see that this plugin wraps the MIT-licensed&nbsp;<code>@csstools/css-calc</code>&nbsp;which has no dependencies and isn’t coupled to PostCSS. The&nbsp;<a href="https://www.npmjs.com/package/@csstools/css-calc" rel="nofollow noopener">Readme</a>&nbsp;for this package says it only implements the older&nbsp;<a href="https://drafts.csswg.org/css-values-4/" rel="nofollow noopener">CSS Values and Units Module Level 4</a>, but we see from the&nbsp;<a href="https://github.com/csstools/postcss-plugins/pull/1873" rel="nofollow noopener">commit history</a>&nbsp;that it’s recently had an “update to latest spec” of&nbsp;<code>random()</code>&nbsp;and we see it&nbsp;<a href="https://github.com/csstools/postcss-plugins/pull/1873/changes#diff-d97a85e10702c8fccbcbbb644230067ac27dc6f5e63c62154a39a8be71a2799f" rel="nofollow noopener">passing automated tests</a>&nbsp;for the kind of random goodness we have been enjoying in this article.</p>
+
+
+
+<p class="wp-block-paragraph">My main question is how on earth we are going to hook it up to client-side CSS, but it turns out not to be too much custom code:</p>
+
+
+
+<pre rel="JavaScript" class="wp-block-csstricks-code-block language-javascript" data-line=""><code markup="tt">import { calc } from "@csstools/css-calc";
+const calcFn = calc;
+
+if (!CSS.supports("width", "random(0px, 100px)")) {
+  const styleTag = document.createElement("style");
+  styleTag.textContent = ".randomized { display: none; }";
+  document.head.appendChild(styleTag);
+  const elementIDs = new WeakMap();
+  const documentID = crypto.randomUUID();
+
+  document.querySelectorAll(".randomized").forEach((element) => {
+    const styles = getComputedStyle(element);
+    [...styles]
+      .filter((property) => property.startsWith("--random"))
+      .forEach((propertyName) => {
+        const css = styles.getPropertyValue(propertyName);
+        const value = resolveRandom(css, {
+          element,
+          propertyName,
+          documentID,
+          elementIDs,
+          calcFn,
+          crypto,
+        });
+      element.style.setProperty(propertyName, value);
+    });
+  });
+  if (styleTag.parentNode) {
+    styleTag.parentNode.removeChild(styleTag);
+  }
+}
+
+function resolveRandom(css, { element, propertyName, documentID, elementIDs, calcFn, crypto }) {
+  const patchedCss = css.replace(
+    /random\(\s*(?!(?:[^,]*\b(?:shared|scoped)\b|fixed\b|--))([^,]+),/gi,
+    (_, expression) => `random(fixed ${Math.random()}, ${expression},`
+  );
+
+  return calcFn(patchedCss, {
+    precision: 5,
+    toCanonicalUnits: true,
+    randomCaching: {
+      documentID,
+      elementID: elementIDs.getOrInsert(element, `element-${crypto.randomUUID()}`),
+      propertyName,
+    },
+  });
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph">Let’s translate this code into natural language steps:</p>
+
+
+
+<ol class="wp-block-list">
+<li>If we detect that the browser supports native CSS&nbsp;<code>random()</code>, then the polyfill will do nothing and let the browser handle any calls in CSS to&nbsp;<code>random()</code>.</li>
+
+
+
+<li>If it doesn’t support the feature, we temporarily hide all elements marked as&nbsp;<code>.randomized</code>&nbsp;to prevent a flicker.</li>
+
+
+
+<li>We loop through all the&nbsp;<code>--random</code>&nbsp;prefixed properties in any element that has the&nbsp;&nbsp;<code>.randomized</code>&nbsp;CSS class.</li>
+
+
+
+<li>For each&nbsp;<code>--random</code>&nbsp;custom property, we take advantage of the&nbsp;<a href="https://www.w3.org/TR/css-variables-1/#syntax" rel="nofollow noopener">fact</a> that the “allowed syntax for&nbsp;<a href="https://www.w3.org/TR/css-variables-1/#custom-property" rel="nofollow noopener">custom properties</a>&nbsp;is extremely permissive,” which means that even if the CSS parser does not understand an expression used in the value for a property such as&nbsp;<code>--random-grid-area: random(1, var(--rows), 1) / random(1, var(--columns), 1)</code>, the value will be parsed into a string which can “be read and acted on by JavaScript.” The browser will also resolve any calls to&nbsp;<code>var()</code>&nbsp;and substitute those into the computed value, regardless of any surrounding gibberish it can’t interpret.</li>
+
+
+
+<li>We generate unique surrogate identifiers for the document and each randomized element we pass to&nbsp;<code>@csstools/css-calc</code>&nbsp;together with the expression string that contains each usage of&nbsp;<code>random()</code>. This allows CSS Tools to respect the random caching rules such as&nbsp;<code>element-shared</code>.</li>
+
+
+
+<li>If no base is specified in a usage of&nbsp;<code>random()</code>, the library doesn’t seem to generate evenly distributed values (for example, the stars in the first test kept ending up in weird clusters), so we break out the proverbial&nbsp;<a href="https://www.joelonsoftware.com/2009/09/23/the-duct-tape-programmer/" rel="nofollow noopener">duct tape</a>&nbsp;and patch the problem by injecting a fixed randomly generated base value if the user didn’t provide one.</li>
+
+
+
+<li>Using the value we get back from&nbsp;<code>@csstools/css-calc</code>&nbsp;interpreting the <code>random()</code> call, we set the property to that value with an inline style on the randomized element.</li>
+
+
+
+<li>We remove the class declaration we injected to hide the randomized elements while we were resolving them.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Point 4 is a big deal. Interpreting arbitrary custom property values using CSS is the closest we have in present day CSS to an honest-to-goodness documented extension point for the language. Since arbitrary expressions in custom variable values are valid and can be read by JavaScript via the computed styles, this approach has the potential to avoid many of the&nbsp;<a href="https://philipwalton.com/articles/the-dark-side-of-polyfilling-css/" rel="nofollow noopener">known downsides of polyfilling CSS</a>&nbsp;such as refetching and rewriting stylesheets, doing our own parsing of CSS, and other fun but dangerous pastimes.</p>
+
+
+
+<h2 id="random-parting-thoughts" class="wp-block-heading"><a href="#random-parting-thoughts" aria-hidden="true" class="aal_anchor" id="random-parting-thoughts"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Random parting thoughts</h2>
+
+
+
+<p class="wp-block-paragraph">Fittingly, it’s only by good luck that an open source project has already done most of the work we need to be able to run CSS&nbsp;<code>random()</code>&nbsp;in any browser while we wait for native support. A lot of people claim they can’t wait for this feature to be available in more browsers, so it will be interesting to see whether people choose to wait now that a polyfill exists. Seeing Chris Coyier’s&nbsp;<a href="https://www.youtube.com/live/agjJMAxPajQ?si=-ro_5sUyXh9Xl6kc&amp;t=707" rel="nofollow noopener">reaction</a> to the starfield demo, his enthusiasm was contagious! I had a similar moment when I first got the demo working in other browsers. Let me know if having this polyfill available sparks creativity for your own projects. I definitely have ideas for some more advanced use cases for it, which is what prompted me to polyfill it.</p>
+
+
+
+<p class="wp-block-paragraph">Till next time, happy randomizing from your friendly neighbourhood random guy.</p>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.npmjs.com/package/css-random-polyfill" rel="nofollow noopener">Get Polyfill</a></div>
+
+
+
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://codepen.io/collection/WQdYLw" rel="nofollow noopener">CodePen Demos</a></div>
+</div>
+
+          
+        </div>
+
+    </article>
+
+  </main>
+
+      <div class="entry-unrelated sidebar">
+
+    <div id="scroll-ad-position"></div>
+
+      
+
+  <div id="sticky-sidebar-container">
+          <div class="toc">
+            <details class="toc-details">
+      <summary class="toc-summary" role="button" aria-expanded="false">
+        <h2 class="toc-heading h3" aria-label="Table of Contents">
+          <svg viewBox="0 0 175 35" aria-hidden="true">
+            <text fill="#fff" x="0" y="30">TOC</text>
+          </svg>
+        </h2>
+      </summary>
+      <ol class="toc-list">
+                  <li class="toc-link">
+            <a href="#real-world-use-cases-for-randomness">Real-world use cases for randomness</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#the-cssrandomfunction-emerges">The CSS&nbsp;random()&nbsp;function emerges</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#let%e2%80%99s-polyfill-cssrandom">Let’s polyfill CSS&nbsp;random()</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#demo-random-starfield">Demo: Random starfield</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#demo-random-colored-grid-cells">Demo: Random Colored Grid Cells</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#demo-wheel-of-fortune">Demo: Wheel of fortune</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#demo-random-squares">Demo: Random squares</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#chromium-only-bonus-demo-simulaterandom-itemusing-a-custom-css-function">Chromium-only bonus demo: Simulate&nbsp;random-item&nbsp;using a custom CSS function</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#how-the-polyfill-works">How the polyfill works</a>
+          </li>
+                  <li class="toc-link">
+            <a href="#random-parting-thoughts">Random parting thoughts</a>
+          </li>
+              </ol>
+    </details>
+        </div>
+        <div id="all-modules">
+      <div id="sticky-sidebar-stuff"></div>
+      <div id="carbon-placement"></div>
+    </div>
+  </div>
+
+</div>  
+</div>
+
+<div class="related-ads-comments-wrap">
+  <div class="related-ads-comments">
+    <div class="articles-and-sidebar">
+  <div class="after-article-note article-sponsor">
+		<div id="bsa-custom-02"></div>
+    <script src="//m.servedby-buysellads.com/monetization.custom.js" type="text/javascript"
+></script>
+
+    <script>
+      (function () {
+        if (typeof _bsa !== 'undefined' && _bsa) {
+          _bsa.init(
+            'custom',
+            'CWBD6277',
+            'placement:css-tricks.com',
+            {
+              target: '#bsa-custom-02',
+              template: `
+                <div class="bsaNativeResponsive">
+                  <a
+                    href="##statlink##"
+                    class="bsaNativeResponsiveChild"
+                    rel="sponsored noopener"
+                    target="_blank"
+                    title="##company## — ##tagline##"
+                  >
+                    <div
+                      class="bsaNativeResponsiveLogoWrap"
+                      style="background: ##backgroundColor##; padding: 5px 10px; border-radius: 8px; corner-shape: squircle;"
+                    >
+                      <img
+                        class="bsaNativeResponsiveLogo"
+                        width="125"
+                        src="##logo##"
+                        alt="##company## logo"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="bsaNativeResponsiveText" />
+                      <div class="bsaNativeResponsiveDetails">
+                        <span class="bsaNativeResponsiveDescription">
+                          ##description##
+                        </span>
+                      </div>
+                    </div>
+                    <div class="bsaNativeResponsiveButton">
+                      Ad
+                    </div>
+                  </a>
+                </div>
+              `,
+            }
+          );
+        }
+      })();
+    </script>
+  </div>
+</div>
+
+<section class="respond-area">
+
+  
+  
+    <div class="respond">
+
+      
+        <div class="comment-form-form-area">
+
+          	<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="/css-random-function-polyfill/#respond" style="display:none;">Cancel reply</a></small></h3><form action="" method="post" id="commentform" class="comment-form"><p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> <span class="required-field-message">Required fields are marked <span class="required">*</span></span></p><p class="comment-form-comment"><label for="comment">Comment <span class="required">*</span></label> <textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" maxlength="245" autocomplete="name" required="required" /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="email" value="" size="30" maxlength="100" aria-describedby="email-notes" required="required"></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="text" value="" size="30" maxlength="200" autocomplete="url" /></p>
+<p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" /> <label for="wp-comment-cookies-consent">Save my name, email, and website in this browser for the next time I comment.</label></p>
+<p class="comment-subscription-form"><input type="checkbox" name="subscribe_comments" id="subscribe_comments" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-label" for="subscribe_comments">Notify me of follow-up comments by email.</label></p><p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='396630' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="6650d53074" /></p>		<p class="antispam-group antispam-group-q" style="clear: both;">
+			<label>Copy and paste this code: <strong class="antspmpro-input-a">micuno</strong> <span class="required">*</span></label>
+			<input type="hidden" name="antspmpro-a" class="antispam-control antispam-control-a" value="micuno" />
+			<input type="text" name="antspmpro-q-luwele" class="antispam-control antispam-control-q" value="4.1" />
+		</p>
+		<p class="antispam-group antispam-group-e" style="display: none;">
+			<label>Leave this field empty</label>
+			<input type="text" name="antspmpro-e-email-url-website-luwele" class="antispam-control antispam-control-e" value="" />
+		</p>
+<p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="46"/><script>
+document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>	</div><!-- #respond -->
+	
+        </div>
+
+      
+    </div>
+  
+</section>          <div class="related-posts">
+  <div id='jp-relatedposts' class='jp-relatedposts' >
+	
+</div></div>      </div>
+</div>
+
+  </div>
+
+  <footer class="site-footer">
+
+    <svg class="icon-logo-star" width="35px" height="35px" viewBox="0 0 362.62 388.52" data-spin-me="false">
+  <path d="M156.58,239l-88.3,64.75c-10.59,7.06-18.84,11.77-29.43,11.77-21.19,0-38.85-18.84-38.85-40C0,257.83,14.13,244.88,27.08,239l103.6-44.74L27.08,148.34C13,142.46,0,129.51,0,111.85,0,90.66,18.84,73,40,73c10.6,0,17.66,3.53,28.25,11.77l88.3,64.75L144.81,44.74C141.28,20,157.76,0,181.31,0s40,18.84,36.5,43.56L206,149.52l88.3-64.75C304.93,76.53,313.17,73,323.77,73a39.2,39.2,0,0,1,38.85,38.85c0,18.84-12.95,30.61-27.08,36.5L231.93,194.26,335.54,239c14.13,5.88,27.08,18.83,27.08,37.67,0,21.19-18.84,38.85-40,38.85-9.42,0-17.66-4.71-28.26-11.77L206,239l11.77,104.78c3.53,24.72-12.95,44.74-36.5,44.74s-40-18.84-36.5-43.56Z" />
+</svg>
+    <div class="footer-inside">
+
+      <div class="footer-message-and-form">
+        <p class="colophon">
+          CSS-Tricks is powered by <a href="https://www.digitalocean.com/?utm_source=css-tricks.com&utm_medium=cta&utm_campaign=website_link">DigitalOcean</a>.
+        </p>
+
+        <div class="newsletter-form-wrap footer-form-wrap">
+  <div class="newsletter-form-content">
+    <h4>Get Curated Front-End Roundups Right in Your Inbox</h4>
+    <p>Coming back really, really soon! <a href="/newsletters">See past issues →</a></p>
+  </div>
+
+  <div id="newsletter-form" class="newsletter-form-footer">
+    <!--<form
+      action="https://buttondown.com/api/emails/embed-subscribe/css-tricks"
+      method="post"
+      class="embeddable-buttondown-form"
+    >
+      <label class="newsletter-form-label" for="bd-email">Enter your email</label>
+      <input class="newsletter-form-field" type="email" name="email" id="bd-email" placeholder="email@example.com" />
+      <input class="button button-small" type="submit" value="Subscribe" />
+    </form>-->
+
+    
+                <div class='gf_browser_chrome gform_wrapper gform-theme gform-theme--foundation gform-theme--framework gform-theme--orbital' data-form-theme='orbital' data-form-index='0' id='gform_wrapper_3' ><style>#gform_wrapper_3[data-form-index="0"].gform-theme{--gf-color-primary: #204ce5;--gf-color-primary-rgb: 32, 76, 229;--gf-color-primary-contrast: #fff;--gf-color-primary-contrast-rgb: 255, 255, 255;--gf-color-primary-darker: #001AB3;--gf-color-primary-lighter: #527EFF;--gf-color-secondary: #fff;--gf-color-secondary-rgb: 255, 255, 255;--gf-color-secondary-contrast: #112337;--gf-color-secondary-contrast-rgb: 17, 35, 55;--gf-color-secondary-darker: #F5F5F5;--gf-color-secondary-lighter: #FFFFFF;--gf-color-out-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-out-ctrl-light-rgb: 17, 35, 55;--gf-color-out-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-out-ctrl-light-lighter: #F5F5F5;--gf-color-out-ctrl-dark: #585e6a;--gf-color-out-ctrl-dark-rgb: 88, 94, 106;--gf-color-out-ctrl-dark-darker: #112337;--gf-color-out-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-color-in-ctrl: #fff;--gf-color-in-ctrl-rgb: 255, 255, 255;--gf-color-in-ctrl-contrast: #112337;--gf-color-in-ctrl-contrast-rgb: 17, 35, 55;--gf-color-in-ctrl-darker: #F5F5F5;--gf-color-in-ctrl-lighter: #FFFFFF;--gf-color-in-ctrl-primary: #204ce5;--gf-color-in-ctrl-primary-rgb: 32, 76, 229;--gf-color-in-ctrl-primary-contrast: #fff;--gf-color-in-ctrl-primary-contrast-rgb: 255, 255, 255;--gf-color-in-ctrl-primary-darker: #001AB3;--gf-color-in-ctrl-primary-lighter: #527EFF;--gf-color-in-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-in-ctrl-light-rgb: 17, 35, 55;--gf-color-in-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-in-ctrl-light-lighter: #F5F5F5;--gf-color-in-ctrl-dark: #585e6a;--gf-color-in-ctrl-dark-rgb: 88, 94, 106;--gf-color-in-ctrl-dark-darker: #112337;--gf-color-in-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-radius: 3px;--gf-font-size-secondary: 14px;--gf-font-size-tertiary: 13px;--gf-icon-ctrl-number: url("data:image/svg+xml,%3Csvg width='8' height='14' viewBox='0 0 8 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4 0C4.26522 5.96046e-08 4.51957 0.105357 4.70711 0.292893L7.70711 3.29289C8.09763 3.68342 8.09763 4.31658 7.70711 4.70711C7.31658 5.09763 6.68342 5.09763 6.29289 4.70711L4 2.41421L1.70711 4.70711C1.31658 5.09763 0.683417 5.09763 0.292893 4.70711C-0.0976311 4.31658 -0.097631 3.68342 0.292893 3.29289L3.29289 0.292893C3.48043 0.105357 3.73478 0 4 0ZM0.292893 9.29289C0.683417 8.90237 1.31658 8.90237 1.70711 9.29289L4 11.5858L6.29289 9.29289C6.68342 8.90237 7.31658 8.90237 7.70711 9.29289C8.09763 9.68342 8.09763 10.3166 7.70711 10.7071L4.70711 13.7071C4.31658 14.0976 3.68342 14.0976 3.29289 13.7071L0.292893 10.7071C-0.0976311 10.3166 -0.0976311 9.68342 0.292893 9.29289Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-select: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.292893 0.292893C0.683417 -0.097631 1.31658 -0.097631 1.70711 0.292893L5 3.58579L8.29289 0.292893C8.68342 -0.0976311 9.31658 -0.0976311 9.70711 0.292893C10.0976 0.683417 10.0976 1.31658 9.70711 1.70711L5.70711 5.70711C5.31658 6.09763 4.68342 6.09763 4.29289 5.70711L0.292893 1.70711C-0.0976311 1.31658 -0.0976311 0.683418 0.292893 0.292893Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-search: url("data:image/svg+xml,%3Csvg width='640' height='640' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M256 128c-70.692 0-128 57.308-128 128 0 70.691 57.308 128 128 128 70.691 0 128-57.309 128-128 0-70.692-57.309-128-128-128zM64 256c0-106.039 85.961-192 192-192s192 85.961 192 192c0 41.466-13.146 79.863-35.498 111.248l154.125 154.125c12.496 12.496 12.496 32.758 0 45.254s-32.758 12.496-45.254 0L367.248 412.502C335.862 434.854 297.467 448 256 448c-106.039 0-192-85.962-192-192z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-label-space-y-secondary: var(--gf-label-space-y-md-secondary);--gf-ctrl-border-color: #686e77;--gf-ctrl-size: var(--gf-ctrl-size-md);--gf-ctrl-label-color-primary: #112337;--gf-ctrl-label-color-secondary: #112337;--gf-ctrl-choice-size: var(--gf-ctrl-choice-size-md);--gf-ctrl-checkbox-check-size: var(--gf-ctrl-checkbox-check-size-md);--gf-ctrl-radio-check-size: var(--gf-ctrl-radio-check-size-md);--gf-ctrl-btn-font-size: var(--gf-ctrl-btn-font-size-md);--gf-ctrl-btn-padding-x: var(--gf-ctrl-btn-padding-x-md);--gf-ctrl-btn-size: var(--gf-ctrl-btn-size-md);--gf-ctrl-btn-border-color-secondary: #686e77;--gf-ctrl-btn-bg-color-hover-tertiary: #EBEBEB;--gf-field-img-choice-size: var(--gf-field-img-choice-size-md);--gf-field-img-choice-card-space: var(--gf-field-img-choice-card-space-md);--gf-field-img-choice-check-ind-size: var(--gf-field-img-choice-check-ind-size-md);--gf-field-img-choice-check-ind-icon-size: var(--gf-field-img-choice-check-ind-icon-size-md);--gf-field-pg-steps-number-color: rgba(17, 35, 55, 0.8);}</style><div id='gf_3' class='gform_anchor' tabindex='-1'></div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_3' id='gform_3'  action='/css-random-function-polyfill/#gf_3' data-formid='3' novalidate>
+                        <div class='gform-body gform_body'><div id='gform_fields_3' class='gform_fields top_label form_sublabel_below description_below validation_below'><div id="field_3_2" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_3_2'><span class='gform-field-label__text'>Email</span></label><div class='ginput_container'><input name='input_2' id='input_3_2' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_3_2'>This field is for validation purposes and should be left unchanged.</div></div><div id="field_3_1" class="gfield gfield--type-email gfield--input-type-email field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_3_1'><span class='gform-field-label__text'>Email</span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_1' id='input_3_1' type='email' value='' class='large' tabindex='1'  placeholder='email@example.com'  aria-invalid="false"  />
+                        </div></div></div></div>
+        <div class='gform-footer gform_footer top_label'> <button type='submit' id='gform_submit_button_3' class='gform_button button' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' tabindex='2'>Subscribe</button> <input type='hidden' name='gform_ajax' value='form_id=3&amp;title=&amp;description=&amp;tabindex=1&amp;theme=orbital&amp;hash=db2252dcb5375128529e9f37d8a911c7' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_3' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_3' id='gform_theme_3' value='orbital' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_3' id='gform_style_settings_3' value='' />
+            <input type='hidden' class='gform_hidden' name='is_submit_3' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='3' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='o8LpQW0iZrMDUZ94ttFkO/t+9BWNQEOIjh1AE8InSiow3JsTKFT5zvW6UImTfN7nyWqL/2ozlHUEjkvTnL2CCjdBViIdOy9ZoJc3EDbldwIn/mM=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_3' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjdkZDEyZTE0NmFkODdhNmQ3OThhNTVjODk3Mjk2YTUyXCIsXCI4NGQ5OGFjYjRkZGJhY2ZhMjU5MzQwYTExYTE4NGUxNlwiLFwiNmIzYTgxZDYxYmMzZmE5Nzk3YjQ3YzEzNmUxNWEzZGJcIl0sXCJnZm9ybV90aGVtZVwiOlwiMjA4NDRiNDkzZDZhYjJmNTMyMWYzOGI1MzIyNGY0M2VcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJmMmM3NjYwNWNlM2I5NDQwNzY4Y2M0MzlmYmVkOTU1ZlwiLFwiZm9ybV9pZFwiOlwiODVlZjc1ZmNiYzNjMzU0NzY2ZDYyYTg5YjNjN2I0NzNcIixcInVybFwiOlwiM2UzZjVmNWY3NTY1MWQwMmQyYTk2YWU3MWQyMDRjNDJcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiOGM4OWEwOGJiZjYzYzkwYzI3MDM0NGNjNDM5YTVjYjVcIn0iLCIzMmFmNjkxMjI3NTgwNDUxNDRkMWIxNGQ1NDg3NmRjNCIsMTc4ODYwNzM4NF0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_3' id='gform_target_page_number_3' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_3' id='gform_source_page_number_3' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        <p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_2" name="ak_js" value="216"/><script>
+document.getElementById( "ak_js_2" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_3' id='gform_ajax_frame_3' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
+		                <script>
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_3').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_3');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_3').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_3').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_3').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_3').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */ jQuery(document).scrollTop(jQuery('#gform_wrapper_3').offset().top - mt); }, 50 );var current_page = jQuery('#gform_source_page_number_3').val();jQuery(document).trigger('gform_page_loaded', [3, current_page]);window['gf_submitting_3'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_3').replaceWith(confirmation_content);jQuery(document).scrollTop(jQuery('#gf_3').offset().top - mt);jQuery(document).trigger('gform_confirmation_loaded', [3]);window['gf_submitting_3'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_3').text());}else{jQuery('#gform_3').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "3", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_3" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_3";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_3" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 3, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script>
+  </div>
+</div>      </div>
+
+      <div class="link-grid">
+
+        <div>
+          <div>
+            <h5>CSS-Tricks</h5>
+            <nav id="footer-nav-csstricks" class="footer-nav" role="navigation">
+              <ul id="menu-css-tricks" class="menu"><li id="menu-item-396077" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-396077"><a href="https://css-tricks.com/about/">About the site</a></li>
+<li id="menu-item-383182" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-383182"><a href="https://css-tricks.com/contact/">Contact us</a></li>
+<li id="menu-item-383181" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-383181"><a href="https://css-tricks.com/guest-writing/">Write for CSS-Tricks!</a></li>
+<li id="menu-item-396416" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-396416"><a href="https://css-tricks.com/advertising/">Advertising</a></li>
+<li id="menu-item-396076" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-396076"><a href="https://css-tricks.com/rss-feeds/">RSS Feeds</a></li>
+</ul>              </nav>
+          </div>
+        </div>
+
+        <div>
+          <div>
+            <h5>Social</h5>
+            <nav id="footer-nav-social" class="footer-nav" role="navigation">
+              <ul id="menu-social" class="menu"><li id="menu-item-382192" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-382192"><a href="https://bsky.app/profile/css-tricks.com">Bluesky</a></li>
+<li id="menu-item-377813" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-377813"><a href="https://mastodon.social/@csstricks">Mastodon</a></li>
+<li id="menu-item-377816" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-377816"><a href="https://codepen.io/team/css-tricks">CodePen</a></li>
+<li id="menu-item-396079" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-396079"><a href="https://x.com/css">X / Twitter</a></li>
+<li id="menu-item-396265" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-396265"><a href="https://linkedin.com/company/css-tricks-dot-com/">LinkedIn</a></li>
+</ul>              </nav>
+          </div>
+        </div>
+
+        <div>
+          <div>
+            <h5>Legalese</h5>
+            <nav id="footer-nav-legalese" class="footer-nav" role="navigation">
+              <ul id="menu-legalese" class="menu"><li id="menu-item-396080" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-396080"><a href="https://css-tricks.com/license/">CSS-Tricks License</a></li>
+<li id="menu-item-396081" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-396081"><a href="https://css-tricks.com/ai/">AI Statement</a></li>
+</ul>            </nav>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <a href="#top-of-site" class="top-of-site-link" data-visible="false">
+      <span class="screen-reader-text">Back to Top</span>
+      <svg width="32" height="32" viewBox="0 0 100 100">
+  <path fill="white" d="m50 0c-13.262 0-25.98 5.2695-35.355 14.645s-14.645 22.094-14.645 35.355 5.2695 25.98 14.645 35.355 22.094 14.645 35.355 14.645 25.98-5.2695 35.355-14.645 14.645-22.094 14.645-35.355-5.2695-25.98-14.645-35.355-22.094-14.645-35.355-14.645zm20.832 62.5-20.832-22.457-20.625 22.457c-1.207 0.74219-2.7656 0.57812-3.7891-0.39844-1.0273-0.98047-1.2695-2.5273-0.58594-3.7695l22.918-25c0.60156-0.61328 1.4297-0.96094 2.2891-0.96094 0.86328 0 1.6914 0.34766 2.293 0.96094l22.918 25c0.88672 1.2891 0.6875 3.0352-0.47266 4.0898-1.1562 1.0508-2.9141 1.0859-4.1133 0.078125z"/>
+</svg>
+    </a>
+
+    <div id="consent-banner"></div>
+    <div id="teconsent">
+      <script async="async" src="//consent.trustarc.com/notice?domain=css-tricks.com&c=teconsent&js=nj&noticeType=bb&text=true&gtm=1" crossorigin></script>
+    </div>
+    <script>
+      var style = document.createElement('style');
+      style.innerHTML = '#teconsent {position: fixed; z-index: 1000; bottom: 0px; right: 0; font-size: 0px; height: 33px;}';
+      document.head.appendChild(style);
+    </script>
+    
+  </footer>
+
+  <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/CSS-Tricks-19/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+<script type="text/javascript" id="bbp-swap-no-js-body-class">
+	document.body.className = document.body.className.replace( 'bbp-no-js', 'bbp-js' );
+</script>
+
+		<div class="jetpack-instant-search__widget-area" style="display: none">
+							<div id="jetpack-search-filters-8" class="widget jetpack-filters widget_search">			<div id="jetpack-search-filters-8-wrapper" class="jetpack-instant-search-wrapper">
+		</div></div>					</div>
+		<script type="module" src="https://css-tricks.com/wp-content/plugins/baseline-status/baseline-status.min.js?ver=1.0.8"></script><script id="jquery-js" src="https://css-tricks.com/wp-content/themes/CSS-Tricks-19/js/min/jquery-3.5.1.min.js"></script>
+<script id="antispampro-script-js-extra">
+var antispampro_vars = {"code":"micuno","input_name_suffix":"luwele"};
+//# sourceURL=antispampro-script-js-extra
+</script>
+<script id="antispampro-script-js" src="https://css-tricks.com/wp-content/plugins/anti-spam-pro/js/anti-spam-pro-4.1.js"></script>
+<script id="wp-hooks-js" src="https://c0.wp.com/c/7.1/wp-includes/js/dist/hooks.min.js"></script>
+<script id="wp-i18n-js" src="https://c0.wp.com/c/7.1/wp-includes/js/dist/i18n.min.js"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-jp-i18n-loader-js" src="https://css-tricks.com/wp-content/plugins/jetpack-search/jetpack_vendor/automattic/jetpack-assets/build/i18n-loader.js?minify=true&#038;ver=5ba5dddc04be2306aaf0"></script>
+<script id="wp-jp-i18n-loader-js-after">
+wp.jpI18nLoader.state = {"baseUrl":"https://css-tricks.com/wp-content/languages/","locale":"en_US","domainMap":{"jetpack-activity-log":"plugins/jetpack-search","jetpack-admin-ui":"plugins/jetpack-search","jetpack-agents-manager":"plugins/jetpack-search","jetpack-assets":"plugins/jetpack-search","jetpack-boost-core":"plugins/jetpack-search","jetpack-boost-speed-score":"plugins/jetpack-search","jetpack-config":"plugins/jetpack-search","jetpack-connection":"plugins/jetpack-search","jetpack-explat":"plugins/jetpack-search","jetpack-ip":"plugins/jetpack-search","jetpack-jitm":"plugins/jetpack-search","jetpack-licensing":"plugins/jetpack-search","jetpack-menu-badges":"plugins/jetpack-search","jetpack-my-jetpack":"plugins/jetpack-search","jetpack-password-checker":"plugins/jetpack-search","jetpack-plugins-installer":"plugins/jetpack-search","jetpack-protect-models":"plugins/jetpack-search","jetpack-protect-status":"plugins/jetpack-search","jetpack-search-pkg":"plugins/jetpack-search","jetpack-stats-pkg":"plugins/jetpack-search","jetpack-sync":"plugins/jetpack-search","jetpack-wp-abilities":"plugins/jetpack-search","jetpack-wp-build-polyfills":"plugins/jetpack-search","jetpack-account-protection":"plugins/jetpack","jetpack-backup-pkg":"plugins/jetpack","jetpack-blaze":"plugins/jetpack","jetpack-block-delimiter":"plugins/jetpack","jetpack-classic-theme-helper":"plugins/jetpack","jetpack-compat":"plugins/jetpack","jetpack-external-connections":"plugins/jetpack","jetpack-external-media":"plugins/jetpack","jetpack-forms":"plugins/jetpack","jetpack-image-cdn":"plugins/jetpack","jetpack-import":"plugins/jetpack","jetpack-jwt":"plugins/jetpack","jetpack-masterbar":"plugins/jetpack","jetpack-newsletter":"plugins/jetpack","jetpack-paypal-payments":"plugins/jetpack","jetpack-podcast":"plugins/jetpack","jetpack-post-list":"plugins/jetpack","jetpack-post-media":"plugins/jetpack","jetpack-premium-analytics-pkg":"plugins/jetpack","jetpack-publicize-pkg":"plugins/jetpack","jetpack-scan-page":"plugins/jetpack","jetpack-seo":"plugins/jetpack","jetpack-stats-admin":"plugins/jetpack","jetpack-videopress-pkg":"plugins/jetpack","jetpack-waf":"plugins/jetpack"},"domainPaths":{"jetpack-activity-log":"jetpack_vendor/automattic/jetpack-activity-log/","jetpack-admin-ui":"jetpack_vendor/automattic/jetpack-admin-ui/","jetpack-agents-manager":"jetpack_vendor/automattic/jetpack-agents-manager/","jetpack-assets":"jetpack_vendor/automattic/jetpack-assets/","jetpack-boost-core":"jetpack_vendor/automattic/jetpack-boost-core/","jetpack-boost-speed-score":"jetpack_vendor/automattic/jetpack-boost-speed-score/","jetpack-config":"jetpack_vendor/automattic/jetpack-config/","jetpack-connection":"jetpack_vendor/automattic/jetpack-connection/","jetpack-explat":"jetpack_vendor/automattic/jetpack-explat/","jetpack-ip":"jetpack_vendor/automattic/jetpack-ip/","jetpack-jitm":"jetpack_vendor/automattic/jetpack-jitm/","jetpack-licensing":"jetpack_vendor/automattic/jetpack-licensing/","jetpack-menu-badges":"jetpack_vendor/automattic/jetpack-menu-badges/","jetpack-my-jetpack":"jetpack_vendor/automattic/jetpack-my-jetpack/","jetpack-password-checker":"jetpack_vendor/automattic/jetpack-password-checker/","jetpack-plugins-installer":"jetpack_vendor/automattic/jetpack-plugins-installer/","jetpack-protect-models":"jetpack_vendor/automattic/jetpack-protect-models/","jetpack-protect-status":"jetpack_vendor/automattic/jetpack-protect-status/","jetpack-search-pkg":"jetpack_vendor/automattic/jetpack-search/","jetpack-stats-pkg":"jetpack_vendor/automattic/jetpack-stats/","jetpack-sync":"jetpack_vendor/automattic/jetpack-sync/","jetpack-wp-abilities":"jetpack_vendor/automattic/jetpack-wp-abilities/","jetpack-wp-build-polyfills":"jetpack_vendor/automattic/jetpack-wp-build-polyfills/","jetpack-account-protection":"jetpack_vendor/automattic/jetpack-account-protection/","jetpack-backup-pkg":"jetpack_vendor/automattic/jetpack-backup/","jetpack-blaze":"jetpack_vendor/automattic/jetpack-blaze/","jetpack-block-delimiter":"jetpack_vendor/automattic/block-delimiter/","jetpack-classic-theme-helper":"jetpack_vendor/automattic/jetpack-classic-theme-helper/","jetpack-compat":"jetpack_vendor/automattic/jetpack-compat/","jetpack-external-connections":"jetpack_vendor/automattic/jetpack-external-connections/","jetpack-external-media":"jetpack_vendor/automattic/jetpack-external-media/","jetpack-forms":"jetpack_vendor/automattic/jetpack-forms/","jetpack-image-cdn":"jetpack_vendor/automattic/jetpack-image-cdn/","jetpack-import":"jetpack_vendor/automattic/jetpack-import/","jetpack-jwt":"jetpack_vendor/automattic/jetpack-jwt/","jetpack-masterbar":"jetpack_vendor/automattic/jetpack-masterbar/","jetpack-newsletter":"jetpack_vendor/automattic/jetpack-newsletter/","jetpack-paypal-payments":"jetpack_vendor/automattic/jetpack-paypal-payments/","jetpack-podcast":"jetpack_vendor/automattic/jetpack-podcast/","jetpack-post-list":"jetpack_vendor/automattic/jetpack-post-list/","jetpack-post-media":"jetpack_vendor/automattic/jetpack-post-media/","jetpack-premium-analytics-pkg":"jetpack_vendor/automattic/jetpack-premium-analytics/","jetpack-publicize-pkg":"jetpack_vendor/automattic/jetpack-publicize/","jetpack-scan-page":"jetpack_vendor/automattic/jetpack-scan-page/","jetpack-seo":"jetpack_vendor/automattic/jetpack-seo/","jetpack-stats-admin":"jetpack_vendor/automattic/jetpack-stats-admin/","jetpack-videopress-pkg":"jetpack_vendor/automattic/jetpack-videopress/","jetpack-waf":"jetpack_vendor/automattic/jetpack-waf/"}};
+//# sourceURL=wp-jp-i18n-loader-js-after
+</script>
+<script id="wp-polyfill-js" src="https://c0.wp.com/c/7.1/wp-includes/js/dist/vendor/wp-polyfill.min.js"></script>
+<script id="wp-url-js" src="https://c0.wp.com/c/7.1/wp-includes/js/dist/url.min.js"></script>
+<script id="jetpack-instant-search-js-before">
+var JetpackInstantSearchOptions={"overlayOptions":{"colorTheme":"dark","enableInfScroll":false,"enableFilteringOpensOverlay":true,"enablePostDate":true,"enableProductPrice":true,"enableSort":true,"highlightColor":"#f4af38","overlayTrigger":"immediate","resultFormat":"expanded","showPoweredBy":true,"defaultSort":"relevance","excludedPostTypes":["attachment"],"fallbackImageUrl":"","enableFallbackImage":false},"homeUrl":"https://css-tricks.com","locale":"en-US","postsPerPage":10,"siteId":45537868,"searchSuggestionsEnabled":false,"postTypes":{"post":{"singular_name":"Post","name":"Posts"},"page":{"singular_name":"Page","name":"Pages"},"attachment":{"singular_name":"Media","name":"Media"},"sfwd-lessons":{"singular_name":"Module","name":"Modules"},"groups":{"singular_name":"Group","name":"Groups"},"guides":{"singular_name":"Guide","name":"Guides"},"newsletters":{"singular_name":"Newsletter","name":"Newsletters"},"chapters":{"singular_name":"Chapter","name":"Chapters"},"rm_content_editor":{"singular_name":"RM Content Editor","name":"RM Content Editor"}},"webpackPublicPath":"https://css-tricks.com/wp-content/plugins/jetpack-search/jetpack_vendor/automattic/jetpack-search/build/instant-search/","isPhotonEnabled":true,"isFreePlan":false,"apiRoot":"https://css-tricks.com/wp-json/","apiNonce":"089218d58d","isPrivateSite":false,"isWpcom":false,"hasOverlayWidgets":true,"widgets":[{"filters":[{"name":"Post Types","type":"post_type","count":5,"widget_id":"jetpack-search-filters-8","filter_id":"post_type_0"},{"name":"Topic Tags","type":"taxonomy","taxonomy":"topic-tag","count":5,"widget_id":"jetpack-search-filters-8","filter_id":"taxonomy_1"},{"name":"Gallery Tags","type":"taxonomy","taxonomy":"gallerytags","count":5,"widget_id":"jetpack-search-filters-8","filter_id":"taxonomy_2"},{"name":"Categories","type":"taxonomy","taxonomy":"category","count":5,"widget_id":"jetpack-search-filters-8","filter_id":"taxonomy_3"},{"name":"Tags","type":"taxonomy","taxonomy":"post_tag","count":5,"widget_id":"jetpack-search-filters-8","filter_id":"taxonomy_4"},{"name":"Year","type":"date_histogram","count":5,"field":"post_date","interval":"year","widget_id":"jetpack-search-filters-8","filter_id":"date_histogram_5"}],"widget_id":"jetpack-search-filters-8"}],"widgetsOutsideOverlay":[],"hasNonSearchWidgets":false,"preventTrackingCookiesReset":false,"disableTracking":false,"aiAnswersEnabled":false,"adminQueryFilter":{"bool":{"should":[{"term":{"post_type":"post"}},{"term":{"post_type":"page"}},{"term":{"post_type":"newsletters"}},{"term":{"post_type":"chapters"}}]}}};
+//# sourceURL=jetpack-instant-search-js-before
+</script>
+<script id="jetpack-instant-search-js" src="https://css-tricks.com/wp-content/plugins/jetpack-search/jetpack_vendor/automattic/jetpack-search/build/instant-search/jp-search.js?minify=false&#038;ver=6e92c957d89396c25583"></script>
+<script id="jp-tracks-js" src="//stats.wp.com/w.js?ver=202636"></script>
+<script id="learndash-course-grid-skin-grid-js" src="https://css-tricks.com/wp-content/plugins/sfwd-lms/includes/course-grid/templates/skins/grid/script.js?ver=5.1.9"></script>
+<script id="learndash-js-extra">
+var LearnDash_Course_Grid = {"ajaxurl":"https://css-tricks.com/wp-admin/admin-ajax.php","nonce":{"load_posts":"ecda38b493"}};
+//# sourceURL=learndash-js-extra
+</script>
+<script id="learndash-js" src="https://css-tricks.com/wp-content/plugins/sfwd-lms/includes/course-grid/assets/js/script.js?ver=5.1.9"></script>
+<script id="jetpack-live-comment-markdown-js-extra">
+var markdownify = {"ajax_url":"/wp-admin/admin-ajax.php","nonce":"6692307d68"};
+//# sourceURL=jetpack-live-comment-markdown-js-extra
+</script>
+<script id="jetpack-live-comment-markdown-js" src="https://css-tricks.com/wp-content/plugins/jetpack-markdown-live-preview-comments/js/markdownify.js?ver=1"></script>
+<script id="my-comment-reply-js" src="https://css-tricks.com/wp-content/themes/CSS-Tricks-19/js/min/comment-reply.min.js?ver=1.1"></script>
+<script id="learndash-main-ns-extra">
+window.learndash = window.learndash || {};
+window.learndash.global = Object.assign(window.learndash.global || {}, {"ajaxurl":"https:\/\/css-tricks.com\/wp-admin\/admin-ajax.php","scrollOffset":0});
+</script><script id="learndash-main-js" src="https://css-tricks.com/wp-content/plugins/sfwd-lms/src/assets/dist/js/main.js?ver=5.1.9"></script>
+<script id="learndash-breakpoints-ns-extra">
+window.learndash = window.learndash || {};
+window.learndash.views = window.learndash.views || {};
+window.learndash.views.breakpoints = Object.assign(window.learndash.views.breakpoints || {}, {"list":{"mobile":375,"tablet":420,"extra-small":600,"small":720,"medium":960,"large":1240,"wide":1440}});
+</script><script id="learndash-breakpoints-js" src="https://css-tricks.com/wp-content/plugins/sfwd-lms/src/assets/dist/js/breakpoints.js?ver=5.1.9"></script>
+<script id="learndash-front-js-extra">
+var ldVars = {"postID":"396630","videoReqMsg":"You must watch the video before accessing this content","ajaxurl":"https://css-tricks.com/wp-admin/admin-ajax.php"};
+//# sourceURL=learndash-front-js-extra
+</script>
+<script id="learndash-front-js" src="//css-tricks.com/wp-content/plugins/sfwd-lms/themes/ld30/assets/js/learndash.js?ver=5.1.9"></script>
+<script id="googlesitekit-events-provider-content-events-js-before">
+window._googlesitekit = window._googlesitekit || {};
+window._googlesitekit.contentEvents = {"postID":396630,"isSinglePost":true};
+//# sourceURL=googlesitekit-events-provider-content-events-js-before
+</script>
+<script id="googlesitekit-events-provider-content-events-js" src="https://css-tricks.com/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-33078016c5e1e9f07c35.js" defer></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"45537868","post":"396630","tz":"-6","srv":"css-tricks.com","j":"1:16.1.3"} ]);
+_stq.push([ "clickTrackerInit", "45537868", "396630" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202636.js"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://c0.wp.com/c/7.1/wp-includes/js/jquery/ui/core.min.js"></script>
+<script id="jquery-ui-accordion-js" src="https://c0.wp.com/c/7.1/wp-includes/js/jquery/ui/accordion.min.js"></script>
+<script id="jquery-effects-core-js" src="https://c0.wp.com/c/7.1/wp-includes/js/jquery/ui/effect.min.js"></script>
+<script id="jquery-effects-shake-js" src="https://c0.wp.com/c/7.1/wp-includes/js/jquery/ui/effect-shake.min.js"></script>
+<script id="jquery-ui-mouse-js" src="https://c0.wp.com/c/7.1/wp-includes/js/jquery/ui/mouse.min.js"></script>
+<script id="jquery-touch-punch-js" src="https://c0.wp.com/c/7.1/wp-includes/js/jquery/jquery.ui.touch-punch.js"></script>
+<script id="LEARNDASH_NOTES_URL_js_j-js" src="https://css-tricks.com/wp-content/plugins/learndash-notes/dist/js/scripts.js?ver=2.0.1"></script>
+<script id="LEARNDASH_NOTES_ajax_js-js-extra">
+var sn_object = {"ajax_url":"https://css-tricks.com/wp-admin/admin-ajax.php"};
+//# sourceURL=LEARNDASH_NOTES_ajax_js-js-extra
+</script>
+<script id="LEARNDASH_NOTES_ajax_js-js" src="https://css-tricks.com/wp-content/plugins/learndash-notes/dist/js/scripts-ajax.js?ver=2.0.1"></script>
+<script defer id="akismet-frontend-js" src="https://css-tricks.com/wp-content/plugins/akismet/_inc/akismet-frontend.js?ver=1787839304"></script>
+<script id="wp-dom-ready-js" src="https://c0.wp.com/c/7.1/wp-includes/js/dist/dom-ready.min.js"></script>
+<script id="wp-a11y-js" src="https://c0.wp.com/c/7.1/wp-includes/js/dist/a11y.min.js"></script>
+<script id="gform_json-js" defer='defer' src="https://css-tricks.com/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.1.1"></script>
+<script id="gform_gravityforms-js-extra">
+var gform_i18n = {"datepicker":{"wdOffset":0,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
+var gf_legacy_multi = [];
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://css-tricks.com/wp-content/plugins/gravityforms/images"}};
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://css-tricks.com/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"8e0daacc983324bc5052578ae878bb7e","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script id="gform_gravityforms-js" defer='defer' src="https://css-tricks.com/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.1.1"></script>
+<script id="gform_placeholder-js" defer='defer' src="https://css-tricks.com/wp-content/plugins/gravityforms/js/placeholders.jquery.min.js?ver=3.1.1"></script>
+<script id="gform_gravityforms_utils-js" defer='defer' src="https://css-tricks.com/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=69a9db57304a9f86c3d1a0bea5fd2cf9"></script>
+<script id="gform_gravityforms_theme_vendors-js" defer='defer' src="https://css-tricks.com/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=0c901cb641ce64b99c20ea1a4d208cc9"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"8e0daacc983324bc5052578ae878bb7e"},"ajax":{"ajaxurl":"https://css-tricks.com/wp-admin/admin-ajax.php","ajax_submission_nonce":"7fe5d19bbe","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"hmr_dev":"","public_path":"https://css-tricks.com/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"9587ae322a"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script id="gform_gravityforms_theme-js" defer='defer' src="https://css-tricks.com/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=e27d9712159624c99129c8c208f022ad"></script>
+<script type="application/json" fncls="fnparams-dede7cc5-15fd-4c75-a9f4-36c430ee3a99">
+	{"f":"e1e7e3f15f8346f9a26a8390f11b8916","s":"_396630","sandbox":false}</script>
+
+<script>let commentForm = document.querySelector("#commentform, #ast-commentform, #fl-comment-form, #ht-commentform");document.onscroll = function () {commentForm.action = "/wp-comments-post.php?6a7cbfef58e82ba39ae75385078a86d5";};</script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 3) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "3", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_3" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_3";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_3" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 3, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+
+  
+<script src="https://css-tricks.com/wp-content/themes/CSS-Tricks-19/js/min/global-concat.min.js?cache_bust=1788188577187"></script>
+
+<script>document.body.dataset.syntaxTheme = "vscode-plus";</script>
+<script type="module" src="https://css-tricks.com/wp-content/themes/CSS-Tricks-19/js/libs/microlighter/microlighter.min.js?cache_bust=1788188577187"></script>
+
+
+
+
+
+
+  <script async src="https://static.codepen.io/assets/embed/ei.js"></script>
+
+
+  <script src="//instant.page/5.1.0" type="module" integrity="sha384-by67kQnR+pyfy8yWP4kPO12fHKRLHZPfEsiSXR8u2IKcTdxD805MGUXBzVPnkLHw"></script>
+
+  <svg width="0" height="0" class="screen-reader">
+    <defs>
+
+      <linearGradient id="orange-to-pink" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#ff7a18" />
+        <stop offset="40%" stop-color="#af002d" />
+        <stop offset="100%" stop-color="#319197" />
+      </linearGradient>
+
+      <filter id="duotone_orange_pink">
+        <feColorMatrix type="matrix" result="grayscale" values="1 0 0 0 0
+                  1 0 0 0 0
+                  1 0 0 0 0
+                  0 0 0 1 0">
+        </feColorMatrix>
+        <feComponentTransfer color-interpolation-filters="sRGB" result="duotone">
+          <feFuncR type="table" tableValues="0.7411764706 0.9882352941"></feFuncR>
+          <feFuncG type="table" tableValues="0.0431372549 0.7333333333"></feFuncG>
+          <feFuncB type="table" tableValues="0.568627451 0.05098039216"></feFuncB>
+          <feFuncA type="table" tableValues="0 1"></feFuncA>
+        </feComponentTransfer>
+      </filter>
+
+    </defs>
+  </svg>
+
+  </body>
+
+  </html>
+<!-- Cache served by breeze CACHE (Desktop) - Last modified: Sat, 05 Sep 2026 11:23:04 GMT -->

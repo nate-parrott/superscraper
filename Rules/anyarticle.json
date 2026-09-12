@@ -1,0 +1,11 @@
+{
+  "notes": "Heuristic article extractor used when no site rule matches an `article` target. Static HTML only. No per-site carve-outs — write a site rule instead.",
+  "rules": [
+    {
+      "urlRegex": "^https?://",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractorFile": "anyarticle.js"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+import Foundation
+import WebKit
+
+public enum SignInState: String, Sendable, Codable { case unknown, signedIn = "signed_in", signedOut = "signed_out" }
+
+public struct EngineOptions: Sendable {
+    public var poolSize: Int = 1
+    public var fetchTimeout: TimeInterval = 20
+    public var staticExtractTimeout: TimeInterval = 10
+    public var webviewTimeout: TimeInterval = 25
+    public var pollInterval: TimeInterval = 0.7
+    public var verbose: Bool = false
+    public init() {}
+}
+
+/// The Superscraper engine. Create one per process; it owns a pool of headless webviews.
+///
+///     let engine = SuperscraperEngine(rulesDirectory: rulesDir)
+///     let result = await engine.scrape(url: url, target: .article)
+public final class SuperscraperEngine: @unchecked Sendable {
+    public let rules: RuleStore
+    public let fetcher: Fetcher
+    public let options: EngineOptions
+    public let updater: BundleUpdater?
+    @MainActor public let pool: WebViewPool
+    public static let runtimeJS: String = {
+        let url = Bundle.module.url(forResource: "runtime", withExtension: "js")!
+        return try! String(contentsOf: url, encoding: .utf8)
+    }()
+
+    /// Rules loaded straight from a directory (the repo's Rules/ folder, or an extracted bundle).
+    @MainActor
+    public init(rulesDirectory: URL, options: EngineOptions = EngineOptions()) {
+        self.rules = RuleStore(directory: rulesDirectory)
+        self.fetcher = Fetcher(timeout: options.fetchTimeout)
+        self.options = options
+        self.updater = nil
+        self.pool = WebViewPool(maxSize: options.poolSize, runtimeJS: Self.runtimeJS)
+    }
+
+    /// Rules fetched from the released bundle into `cacheDirectory` (refreshed daily with ETags).
+    /// `seedRulesDirectory` (e.g. a copy of Rules/ inside the app bundle) is used until the first download succeeds.
+    @MainActor
+    public init(cacheDirectory: URL, bundleURL: URL = BundleUpdater.defaultBundleURL, seedRulesDirectory: URL? = nil, options: EngineOptions = EngineOptions()) {
+        let u = BundleUpdater(bundleURL: bundleURL, cacheDirectory: cacheDirectory)
+        self.updater = u
+        self.rules = RuleStore(directory: u.hasRules ? u.rulesDirectory : (seedRulesDirectory ?? u.rulesDirectory))
+        self.fetcher = Fetcher(timeout: options.fetchTimeout)
+        self.options = options
+        self.pool = WebViewPool(maxSize: options.poolSize, runtimeJS: Self.runtimeJS)
+    }
+
+    /// Check for a new rules bundle (no-op unless a day has passed, or `force`).
+    @discardableResult
+    public func refreshRules(force: Bool = false) async throws -> Bool {
+        guard let updater else { return false }
+        let updated = try await updater.updateIfNeeded(force: force)
+        if updated || rules.directory != updater.rulesDirectory, updater.hasRules { rules.setDirectory(updater.rulesDirectory) }
+        return updated
+    }
+
+    // MARK: - Scraping
+
+    public func scrape(url: URL, target: Target? = nil) async -> ScrapeResult {
+        let start = Date()
+        let candidates = rules.rules(for: url, target: target)
+        if candidates.isEmpty {
+            return ScrapeResult(outcome: .noMatchingRule, rule: nil, ruleSource: nil, fetchedUrl: url, durationMs: ms(since: start), logs: [])
+        }
+        var last: ScrapeResult?
+        var logs: [String] = []
+        for c in candidates {
+            var r = await scrape(url: url, using: c)
+            logs += r.logs
+            r.logs = logs
+            switch r.outcome {
+            case .success, .needsSignIn: return r
+            case .failure(let why):
+                logs.append("[\(c.source)] failed: \(why)")
+                last = r
+            case .noMatchingRule: last = r
+            }
+        }
+        return last ?? ScrapeResult(outcome: .noMatchingRule, rule: nil, ruleSource: nil, fetchedUrl: url, durationMs: ms(since: start), logs: logs)
+    }
+
+    public func scrape(url: URL, using loaded: LoadedRule) async -> ScrapeResult {
+        let start = Date()
+        let rule = loaded.rule
+        var logs: [String] = []
+        func done(_ o: ScrapeResult.Outcome, fetched: URL? = nil) -> ScrapeResult {
+            ScrapeResult(outcome: o, rule: rule, ruleSource: loaded.source, fetchedUrl: fetched ?? url, durationMs: ms(since: start), logs: logs)
+        }
+        do {
+            let out: ExtractOutput
+            var fetched = url
+            if let rss = rule.rssUrlScheme {
+                let groups = Regex.firstMatch(rss.captureRegex ?? rule.urlRegex, in: url.absoluteString) ?? [url.absoluteString]
+                guard let feedURL = URL(string: Regex.splice(template: rss.urlTemplate, groups: groups)) else { throw SuperscraperError.invalidRule("bad rss url template") }
+                fetched = feedURL
+                logs.append("fetching feed \(feedURL)")
+                let resp = try await fetcher.fetch(feedURL, headers: rule.fetch?.headers ?? [:], accept: "application/rss+xml, application/atom+xml, application/feed+json, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8")
+                let siteNames = url.host.map { [$0.replacingOccurrences(of: "www.", with: "")] } ?? []
+                let body = """
+                const feed = SS.parseFeed(text, url);
+                const listing = SS.feedToListing(feed, {isFullText: isFullText, siteNames: siteNames});
+                return SS.success([listing]);
+                """
+                out = try await runStatic(body: body, extra: ["text": resp.text, "isFullText": rss.isFullText, "siteNames": siteNames], url: url, html: "", timeout: options.staticExtractTimeout)
+            } else {
+                switch rule.effectiveMode {
+                case .staticHTML:
+                    guard let src = rule.staticExtractor else { throw SuperscraperError.invalidRule("static_html rule without staticExtractor") }
+                    if let t = rule.fetch?.urlTemplate {
+                        let groups = Regex.firstMatch(rule.urlRegex, in: url.absoluteString) ?? [url.absoluteString]
+                        guard let u = URL(string: Regex.splice(template: t, groups: groups)) else { throw SuperscraperError.invalidRule("bad fetch url template") }
+                        fetched = u
+                    }
+                    logs.append("fetching \(fetched)")
+                    let resp = try await fetcher.fetch(fetched, headers: rule.fetch?.headers ?? [:])
+                    logs.append("fetched \(resp.data.count) bytes (\(resp.contentType ?? "?")) final=\(resp.finalURL)")
+                    out = try await runStatic(body: Self.wrapExtractor(src), extra: [:], url: url.absoluteString, html: resp.text, timeout: options.staticExtractTimeout, finalUrl: resp.finalURL.absoluteString)
+                case .webview:
+                    guard let src = rule.dynamicExtractor else { throw SuperscraperError.invalidRule("webview rule without dynamicExtractor") }
+                    out = try await runDynamic(url: url, rule: rule, src: src, logs: &logs)
+                }
+            }
+            logs += out.debug.map { [$0] } ?? []
+            switch out.state {
+            case .success:
+                let items = out.items ?? []
+                if items.isEmpty { return done(.failure("extractor returned success with no items"), fetched: fetched) }
+                return done(.success(items), fetched: fetched)
+            case .needsSignIn:
+                if let s = rule.signIn { return done(.needsSignIn(s), fetched: fetched) }
+                return done(.failure("extractor reported needs_sign_in but rule has no signIn spec"), fetched: fetched)
+            case .failure: return done(.failure(out.error ?? "extractor failure"), fetched: fetched)
+            case .loadingOrUnknown: return done(.failure("still loading at timeout"), fetched: fetched)
+            }
+        } catch {
+            return done(.failure("\(error)"))
+        }
+    }
+
+    // MARK: - Sign-in
+
+    /// Load the sign-in page in a persistent-cookie headless webview and evaluate the rule's checker.
+    public func checkSignInState(_ spec: SignInSpec) async -> SignInState {
+        guard let url = URL(string: spec.loginPageUrl) else { return .unknown }
+        let view = await pool.lease(policy: .persistent)
+        defer { Task { @MainActor in self.pool.release(view) } }
+        do {
+            try await view.load(url, timeout: options.webviewTimeout)
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            return try await Self.evaluateSignInChecker(spec, in: view)
+        } catch { return .unknown }
+    }
+
+    /// Evaluate a sign-in checker in any WKWebView (e.g. the visible one the host app uses for login).
+    @MainActor
+    public static func evaluateSignInChecker(_ spec: SignInSpec, in webView: WKWebView) async throws -> SignInState {
+        let js = "(async () => { \(wrapExtractor(spec.signInStateChecker, argNames: "{url}")) })().then(r => JSON.stringify(r))"
+        let v = try await webView.evaluateJavaScript(js)
+        return decodeSignInState(v)
+    }
+
+    @MainActor
+    static func evaluateSignInChecker(_ spec: SignInSpec, in view: HeadlessWebView) async throws -> SignInState {
+        let body = "\(wrapExtractor(spec.signInStateChecker, argNames: "{url}"))\n"
+        let js = "const url = location.href; const __r = await (async () => { \(body) })(); return JSON.stringify(__r);"
+        let v = try await view.callAsync(js, timeout: 5)
+        return decodeSignInState(v)
+    }
+
+    static func decodeSignInState(_ v: Any?) -> SignInState {
+        guard let s = v as? String, let d = s.data(using: .utf8), let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let st = o["state"] as? String else { return .unknown }
+        return SignInState(rawValue: st) ?? .unknown
+    }
+
+    // MARK: - Low-level helpers (also used by the CLI)
+
+    /// Run a static rule against HTML you already have (cached samples, evals, offline debugging).
+    public func scrape(url: URL, html: String, using loaded: LoadedRule) async -> ScrapeResult {
+        let start = Date()
+        guard let src = loaded.rule.staticExtractor else { return ScrapeResult(outcome: .failure("rule has no staticExtractor"), rule: loaded.rule, ruleSource: loaded.source, fetchedUrl: url) }
+        do {
+            let out = try await runStatic(body: Self.wrapExtractor(src), extra: [:], url: url.absoluteString, html: html, timeout: options.staticExtractTimeout * 2)
+            let o: ScrapeResult.Outcome
+            switch out.state {
+            case .success: o = (out.items ?? []).isEmpty ? .failure("extractor returned success with no items") : .success(out.items!)
+            case .needsSignIn: o = loaded.rule.signIn.map { .needsSignIn($0) } ?? .failure("needs_sign_in without signIn spec")
+            case .failure: o = .failure(out.error ?? "extractor failure")
+            case .loadingOrUnknown: o = .failure("loading_or_unknown from static extractor")
+            }
+            return ScrapeResult(outcome: o, rule: loaded.rule, ruleSource: loaded.source, fetchedUrl: url, durationMs: Int(Date().timeIntervalSince(start) * 1000), logs: out.debug.map { [$0] } ?? [])
+        } catch {
+            return ScrapeResult(outcome: .failure("\(error)"), rule: loaded.rule, ruleSource: loaded.source, fetchedUrl: url, durationMs: Int(Date().timeIntervalSince(start) * 1000))
+        }
+    }
+
+    /// Fetch a URL's text with the engine's fetcher.
+    public func fetchText(_ url: URL) async throws -> FetchResponse { try await fetcher.fetch(url) }
+
+    /// Run arbitrary JS (async function body; `dom`, `url`, `html`, `SS` in scope) against fetched HTML in a blank webview.
+    public func runStaticJS(url: URL, html: String, body: String, timeout: TimeInterval? = nil) async throws -> Any? {
+        let view = await pool.lease(policy: .ephemeral)
+        defer { Task { @MainActor in self.pool.release(view) } }
+        try await view.loadBlank()
+        let js = """
+        const dom = SS.parseHTML(html, url); SS.__baseUrl = url; SS.__logs = [];
+        const __r = await (async () => { \(body) })();
+        return __r === undefined ? null : (typeof __r === 'string' ? __r : JSON.stringify(__r));
+        """
+        return try await view.callAsync(js, arguments: ["html": html, "url": url.absoluteString], timeout: timeout ?? options.staticExtractTimeout)
+    }
+
+    /// Load a page live and run arbitrary JS (async function body; `url`, `SS`, `document` in scope).
+    public func runLiveJS(url: URL, body: String, cookiePolicy: CookiePolicy = .persistent, delay: TimeInterval = 1.5, timeout: TimeInterval? = nil) async throws -> Any? {
+        let view = await pool.lease(policy: cookiePolicy)
+        defer { Task { @MainActor in self.pool.release(view) } }
+        try await view.load(url, timeout: timeout ?? options.webviewTimeout)
+        try await Task.sleep(nanoseconds: UInt64(delay * 1e9))
+        let js = """
+        const url = location.href; SS.__baseUrl = url; SS.__logs = [];
+        const __r = await (async () => { \(body) })();
+        return __r === undefined ? null : (typeof __r === 'string' ? __r : JSON.stringify(__r));
+        """
+        return try await view.callAsync(js, timeout: timeout ?? options.webviewTimeout)
+    }
+
+    // MARK: - Internals
+
+    /// Wrap extractor source so it can be a function body (contains `return`), an expression, or a function expression.
+    static func wrapExtractor(_ src: String, argNames: String = "{dom, url, html}") -> String {
+        let trimmed = src.trimmingCharacters(in: .whitespacesAndNewlines)
+        let looksLikeFunction = trimmed.hasPrefix("function") || trimmed.hasPrefix("async function") || trimmed.hasPrefix("(") && (trimmed.contains("=>") || trimmed.contains("function")) || trimmed.range(of: #"^(async\s*)?\(?[\w{},\s]*\)?\s*=>"#, options: .regularExpression) != nil
+        let hasReturn = trimmed.range(of: #"(^|[\s;{}])return\b"#, options: .regularExpression) != nil
+        if looksLikeFunction && !(hasReturn && !trimmed.hasPrefix("(") && !trimmed.hasPrefix("async") && !trimmed.hasPrefix("function")) {
+            return "const __fn = (\n\(src)\n); let __v = await __fn(__ctx); if (typeof __v === 'function') __v = await __v(__ctx); return __v;"
+        }
+        if hasReturn {
+            return "const \(argNames) = __ctx;\n\(src)\n"
+        }
+        return "const \(argNames) = __ctx;\nreturn (\n\(src)\n);"
+    }
+
+    func runStatic(body: String, extra: [String: Any], url: Any, html: String, timeout: TimeInterval, finalUrl: String? = nil) async throws -> ExtractOutput {
+        let view = await pool.lease(policy: .ephemeral)
+        defer { Task { @MainActor in self.pool.release(view) } }
+        try await view.loadBlank()
+        let urlString = (url as? URL)?.absoluteString ?? (url as? String) ?? ""
+        let js = """
+        const dom = html ? SS.parseHTML(html, url) : null; SS.__baseUrl = url; SS.__logs = [];
+        const __ctx = {dom, url, html, finalUrl};
+        \(extra.keys.map { "const \($0) = __ctx.\($0) = __extra.\($0);" }.joined(separator: "\n"))
+        let __out;
+        try { __out = await (async () => { \(body) })(); }
+        catch (e) { __out = {state: 'failure', error: 'extractor threw: ' + (e && e.stack || e)}; }
+        if (!__out || typeof __out !== 'object') __out = {state: 'failure', error: 'extractor returned ' + typeof __out};
+        __out.debug = SS.__logs.join('\\n') || undefined;
+        return JSON.stringify(__out);
+        """
+        let v = try await view.callAsync(js, arguments: ["html": html, "url": urlString, "finalUrl": finalUrl ?? urlString, "__extra": extra], timeout: timeout)
+        return try Self.decodeOutput(v)
+    }
+
+    func runDynamic(url: URL, rule: Rule, src: String, logs: inout [String]) async throws -> ExtractOutput {
+        let policy = rule.cookiePolicy ?? .persistent
+        let view = await pool.lease(policy: policy)
+        defer { Task { @MainActor in self.pool.release(view) } }
+        let total = TimeInterval(rule.timeoutMs ?? Int(options.webviewTimeout * 1000)) / 1000
+        let deadline = Date().addingTimeInterval(total)
+        logs.append("loading \(url) in webview (\(policy.rawValue) cookies, timeout \(total)s)")
+        do { try await view.load(url, timeout: total) } catch SuperscraperError.timeout {
+            logs.append("page load timed out; trying extraction anyway")
+        }
+        let delay = TimeInterval(rule.initialDelayMs ?? 500) / 1000
+        try? await Task.sleep(nanoseconds: UInt64(delay * 1e9))
+        let js = """
+        const url = location.href; SS.__baseUrl = url; SS.__logs = [];
+        const __ctx = {url, dom: document, html: null};
+        let __out;
+        try { __out = await (async () => { \(Self.wrapExtractor(src, argNames: "{url, dom}")) })(); }
+        catch (e) { __out = {state: 'failure', error: 'extractor threw: ' + (e && e.stack || e)}; }
+        if (!__out || typeof __out !== 'object') __out = {state: 'failure', error: 'extractor returned ' + typeof __out};
+        __out.debug = SS.__logs.join('\\n') || undefined;
+        return JSON.stringify(__out);
+        """
+        var attempt = 0
+        var lastOut = ExtractOutput(state: .loadingOrUnknown, items: nil, error: nil, debug: nil)
+        while Date() < deadline {
+            attempt += 1
+            let remaining = deadline.timeIntervalSinceNow
+            let v: Any?
+            do { v = try await view.callAsync(js, timeout: max(1, min(remaining, 10))) }
+            catch SuperscraperError.js(let m) {
+                // The page may have navigated mid-evaluation; retry until the deadline.
+                logs.append("attempt \(attempt): js error \(m)")
+                try? await Task.sleep(nanoseconds: UInt64(options.pollInterval * 1e9)); continue
+            }
+            lastOut = try Self.decodeOutput(v)
+            if lastOut.state != .loadingOrUnknown { logs.append("settled after \(attempt) attempt(s)"); return lastOut }
+            try? await Task.sleep(nanoseconds: UInt64(options.pollInterval * 1e9))
+        }
+        logs.append("gave up after \(attempt) attempt(s)")
+        return lastOut
+    }
+
+    static func decodeOutput(_ v: Any?) throws -> ExtractOutput {
+        guard let s = v as? String, let d = s.data(using: .utf8) else { throw SuperscraperError.js("extractor produced no JSON") }
+        do { return try JSONDecoder().decode(ExtractOutput.self, from: d) }
+        catch {
+            throw SuperscraperError.js("could not decode extractor output: \(error) — \(s.prefix(300))")
+        }
+    }
+
+    private func ms(since d: Date) -> Int { Int(Date().timeIntervalSince(d) * 1000) }
+}
