@@ -1,0 +1,13 @@
+{
+  "notes": "Daring Fireball: full-text feed.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?daringfireball\\.net/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://daringfireball.net/feeds/main",
+        "isFullText": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "notes": "Wired.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?wired\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.wired.com/feed/rss",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?wired\\.com/(?:category|tag)/([\\w-]+)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.wired.com/feed/category/$1/latest/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

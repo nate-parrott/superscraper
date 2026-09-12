@@ -1,0 +1,13 @@
+{
+  "notes": "Pluralistic (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?pluralistic\\.net/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://pluralistic.net/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

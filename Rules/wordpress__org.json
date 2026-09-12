@@ -1,0 +1,13 @@
+{
+  "notes": "WordPress.org news.",
+  "rules": [
+    {
+      "urlRegex": "^https?://wordpress\\.org/news/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://wordpress.org/news/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

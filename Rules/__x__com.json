@@ -1,0 +1,45 @@
+{
+  "notes": "X / Twitter. Anonymous pages show no posts, so all rules require sign-in (persistent cookies). Timelines and threads are read from article[data-testid=tweet] in a webview; scroll a little to load more.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/([A-Za-z0-9_]{1,15})(?:/(?:with_replies|media|highlights))?/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 1500,
+      "timeoutMs": 30000,
+      "signIn": { "loginPageUrl": "https://x.com/login", "required": true, "signInStateChecker": "@file:__x__com.signin.js" },
+      "dynamicExtractorFile": "__x__com.timeline.js"
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/(?:home|i/lists/\\d+|search\\?.*)",
+      "target": "stories_list",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 1500,
+      "timeoutMs": 30000,
+      "signIn": { "loginPageUrl": "https://x.com/login", "required": true, "signInStateChecker": "@file:__x__com.signin.js" },
+      "dynamicExtractorFile": "__x__com.timeline.js"
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/[A-Za-z0-9_]+/status/(\\d+)",
+      "target": "comments_list",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 1500,
+      "timeoutMs": 30000,
+      "signIn": { "loginPageUrl": "https://x.com/login", "required": true, "signInStateChecker": "@file:__x__com.signin.js" },
+      "dynamicExtractorFile": "__x__com.thread.js"
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/[A-Za-z0-9_]+/status/(\\d+)",
+      "target": "article",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 1500,
+      "timeoutMs": 30000,
+      "signIn": { "loginPageUrl": "https://x.com/login", "required": true, "signInStateChecker": "@file:__x__com.signin.js" },
+      "dynamicExtractorFile": "__x__com.post.js"
+    }
+  ]
+}

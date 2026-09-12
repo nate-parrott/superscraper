@@ -1,0 +1,13 @@
+{
+  "notes": "xkcd (feed includes the comic image).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?xkcd\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://xkcd.com/atom.xml",
+        "isFullText": true
+      }
+    }
+  ]
+}

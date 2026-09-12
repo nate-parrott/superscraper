@@ -1,0 +1,149 @@
+{
+  "notes": "NPR: feeds use numeric ids (mapped for common sections). Articles via anyarticle.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1001/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/news/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1001/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/world/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1004/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/national/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1003/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/politics/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1014/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/business/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1006/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/technology/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1019/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/science/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1007/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/health/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1128/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/climate/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1167/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/race/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1015/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/education/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1013/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/books/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1032/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/movies/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1045/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/music/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1039/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/food/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1053/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/arts/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1008/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?npr\\.org/sections/sports/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.npr.org/1055/rss.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

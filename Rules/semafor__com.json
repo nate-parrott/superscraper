@@ -1,0 +1,13 @@
+{
+  "notes": "Semafor.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?semafor\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.semafor.com/rss.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

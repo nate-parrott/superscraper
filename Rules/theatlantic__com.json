@@ -1,0 +1,21 @@
+{
+  "notes": "The Atlantic.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?theatlantic\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.theatlantic.com/feed/all/",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?theatlantic\\.com/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.theatlantic.com/feed/channel/$1/",
+        "isFullText": false
+      }
+    }
+  ]
+}

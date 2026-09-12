@@ -1,0 +1,37 @@
+{
+  "notes": "GitHub: release, tag and commit Atom feeds; repo pages default to releases.",
+  "rules": [
+    {
+      "urlRegex": "^https?://github\\.com/([\\w.-]+)/([\\w.-]+)/releases/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://github.com/$1/$2/releases.atom",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://github\\.com/([\\w.-]+)/([\\w.-]+)/tags/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://github.com/$1/$2/tags.atom",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://github\\.com/([\\w.-]+)/([\\w.-]+)/commits/([\\w.-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://github.com/$1/$2/commits/$3.atom",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://github\\.com/([\\w.-]+)/([\\w.-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://github.com/$1/$2/releases.atom",
+        "isFullText": true
+      }
+    }
+  ]
+}

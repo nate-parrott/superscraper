@@ -1,0 +1,26 @@
+{
+  "notes": "Lobsters exposes JSON for every listing (/hottest.json, /newest.json, /t/tag.json) and story page (/s/id.json). Comments come from the story JSON.",
+  "rules": [
+    {
+      "urlRegex": "^https?://lobste\\.rs/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "extractMode": "static_html",
+      "fetch": { "urlTemplate": "https://lobste.rs/hottest.json" },
+      "staticExtractorFile": "lobste__rs.stories.js"
+    },
+    {
+      "urlRegex": "^https?://lobste\\.rs/(newest|recent|active|hottest|t/[\\w,-]+|domains?/[\\w.-]+|~[\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "extractMode": "static_html",
+      "fetch": { "urlTemplate": "https://lobste.rs/$1.json" },
+      "staticExtractorFile": "lobste__rs.stories.js"
+    },
+    {
+      "urlRegex": "^https?://lobste\\.rs/s/(\\w+)",
+      "target": "comments_list",
+      "extractMode": "static_html",
+      "fetch": { "urlTemplate": "https://lobste.rs/s/$1.json" },
+      "staticExtractorFile": "lobste__rs.comments.js"
+    }
+  ]
+}

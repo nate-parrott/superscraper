@@ -1,0 +1,13 @@
+{
+  "notes": "Cloudflare blog (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://blog\\.cloudflare\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://blog.cloudflare.com/rss/",
+        "isFullText": true
+      }
+    }
+  ]
+}

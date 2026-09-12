@@ -115,6 +115,7 @@ struct Scrape: AsyncParsableCommand {
             if json { printJSON(items) } else { print(render(items, full: full)) }
         case .needsSignIn(let s): fail("NEEDS SIGN IN: \(s.loginPageUrl) (required=\(s.required))")
         case .noMatchingRule: fail("no matching rule")
+        case .follow(let u): fail("follow -> \(u) (unresolved)")
         case .failure(let why):
             result.logs.forEach { eprint("  \($0)") }
             fail("FAILED: \(why)")

@@ -1,0 +1,13 @@
+{
+  "notes": "NASA news.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?nasa\\.gov/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.nasa.gov/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

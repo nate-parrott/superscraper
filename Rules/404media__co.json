@@ -1,0 +1,13 @@
+{
+  "notes": "404 Media (Ghost).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?404media\\.co/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.404media.co/rss/",
+        "isFullText": true
+      }
+    }
+  ]
+}

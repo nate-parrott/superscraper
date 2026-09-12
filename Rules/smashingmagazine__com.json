@@ -1,0 +1,13 @@
+{
+  "notes": "Smashing Magazine.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?smashingmagazine\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.smashingmagazine.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

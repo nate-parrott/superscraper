@@ -1,0 +1,13 @@
+{
+  "notes": "Wait But Why.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?waitbutwhy\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://waitbutwhy.com/feed",
+        "isFullText": false
+      }
+    }
+  ]
+}

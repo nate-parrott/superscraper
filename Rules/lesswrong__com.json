@@ -1,0 +1,13 @@
+{
+  "notes": "LessWrong (full text feed).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?lesswrong\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.lesswrong.com/feed.xml?view=frontpage-rss&karmaThreshold=30",
+        "isFullText": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "Kottke (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?kottke\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.kottke.org/main",
+        "isFullText": true
+      }
+    }
+  ]
+}

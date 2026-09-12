@@ -1,0 +1,61 @@
+{
+  "notes": "WSJ section feeds (summaries; articles paywalled).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?wsj\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.a.dj.com/rss/RSSWorldNews.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?wsj\\.com/(?:news/)?(?:world|politics)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.a.dj.com/rss/RSSWorldNews.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?wsj\\.com/(?:news/)?(?:business)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?wsj\\.com/(?:news/)?(?:tech(?:nology)?)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.a.dj.com/rss/RSSWSJD.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?wsj\\.com/(?:news/)?(?:markets|finance)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?wsj\\.com/(?:news/)?(?:opinion)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.a.dj.com/rss/RSSOpinion.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?wsj\\.com/(?:news/)?(?:lifestyle|life-arts|arts)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.a.dj.com/rss/RSSLifestyle.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

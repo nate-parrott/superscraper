@@ -1,0 +1,37 @@
+{
+  "notes": "BBC News sections.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?bbc\\.(?:com|co\\.uk)/news/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.bbci.co.uk/news/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?bbc\\.(?:com|co\\.uk)/news/([\\w/-]+?)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.bbci.co.uk/news/$1/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?bbc\\.(?:com|co\\.uk)/sport/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.bbci.co.uk/sport/rss.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?bbc\\.(?:com|co\\.uk)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.bbci.co.uk/news/rss.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

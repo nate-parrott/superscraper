@@ -1,0 +1,13 @@
+{
+  "notes": "Blogger blogs: full-text Atom feed.",
+  "rules": [
+    {
+      "urlRegex": "^https?://([\\w.-]+)\\.blogspot\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://$1.blogspot.com/feeds/posts/default",
+        "isFullText": true
+      }
+    }
+  ]
+}

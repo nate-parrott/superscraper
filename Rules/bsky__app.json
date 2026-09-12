@@ -1,0 +1,26 @@
+{
+  "notes": "Bluesky via the public AppView API (CORS/anonymous, no auth). Profiles -> author feed; posts -> thread as comments.",
+  "rules": [
+    {
+      "urlRegex": "^https?://bsky\\.app/profile/([^/?#]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "extractMode": "static_html",
+      "fetch": { "urlTemplate": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=$1&limit=50&filter=posts_and_author_threads" },
+      "staticExtractorFile": "bsky__app.feed.js"
+    },
+    {
+      "urlRegex": "^https?://bsky\\.app/profile/([^/?#]+)/post/([\\w]+)",
+      "target": "comments_list",
+      "extractMode": "static_html",
+      "fetch": { "urlTemplate": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://$1/app.bsky.feed.post/$2&depth=6&parentHeight=0" },
+      "staticExtractorFile": "bsky__app.thread.js"
+    },
+    {
+      "urlRegex": "^https?://bsky\\.app/profile/([^/?#]+)/post/([\\w]+)",
+      "target": "article",
+      "extractMode": "static_html",
+      "fetch": { "urlTemplate": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://$1/app.bsky.feed.post/$2&depth=0&parentHeight=0" },
+      "staticExtractorFile": "bsky__app.post.js"
+    }
+  ]
+}

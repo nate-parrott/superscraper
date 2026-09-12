@@ -1,0 +1,43 @@
+{
+  "notes": "Reddit blocks anonymous static HTML (old.reddit redirects to login, .json returns 403 without browser cookies) and post pages hit a reCAPTCHA in a headless webview. Listings come from the live page's <shreddit-post> elements. Threads and post bodies load the subreddit page in the webview (which renders fine) and fetch the thread's .json from inside it, where Reddit's cookies apply. Do not use reddit RSS (heavily rate limited).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.|old\\.|new\\.)?reddit\\.com/(?:r/[\\w.-]+(?:/(?:hot|new|top|rising|best))?/?|user/[\\w.-]+(?:/submitted)?/?|/?)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 800,
+      "timeoutMs": 25000,
+      "signIn": {
+        "loginPageUrl": "https://www.reddit.com/login/",
+        "required": false,
+        "signInStateChecker": "return document.querySelector('#expand-user-drawer-button, [data-testid=\"user-drawer-button\"], shreddit-app[user-logged-in=\"true\"]') ? {state: 'signed_in'} : (document.querySelector('#login-button, a[href^=\"/login\"], [data-testid=\"login-button\"]') ? {state: 'signed_out'} : {state: 'unknown'});"
+      },
+      "dynamicExtractorFile": "__reddit__com.stories.js"
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.|old\\.|new\\.)?reddit\\.com/r/([\\w.-]+)/comments/(\\w+)",
+      "target": "comments_list",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 500,
+      "timeoutMs": 30000,
+      "dynamicExtractorFile": "__reddit__com.comments.js",
+      "fetch": {
+        "urlTemplate": "https://www.reddit.com/r/$1/"
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.|old\\.|new\\.)?reddit\\.com/r/([\\w.-]+)/comments/(\\w+)",
+      "target": "article",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 500,
+      "timeoutMs": 30000,
+      "dynamicExtractorFile": "__reddit__com.post.js",
+      "fetch": {
+        "urlTemplate": "https://www.reddit.com/r/$1/"
+      }
+    }
+  ]
+}

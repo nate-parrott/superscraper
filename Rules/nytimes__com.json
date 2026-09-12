@@ -1,0 +1,35 @@
+{
+  "notes": "NYTimes: section feeds are public (summaries). Articles are paywalled; the article rule loads the page in a webview (optional sign-in). Static article fetch returns 403.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?nytimes\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?nytimes\\.com/section/(world|us|politics|nyregion|business|technology|science|health|sports|arts|books|style|food|travel|magazine|realestate|opinion|climate|education|obituaries|upshot)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://rss.nytimes.com/services/xml/rss/nyt/$1.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?nytimes\\.com/(?:\\d{4}/\\d{2}/\\d{2}|interactive|live)/",
+      "target": "article",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 1200,
+      "timeoutMs": 30000,
+      "signIn": {
+        "loginPageUrl": "https://myaccount.nytimes.com/auth/login",
+        "required": false,
+        "signInStateChecker": "if (document.querySelector('input[name=\"email\"], #email, form[action*=\"login\"]')) return {state: 'signed_out'}; if (/myaccount\\.nytimes\\.com\\/(?!auth)/.test(location.href) || document.querySelector('[data-testid=\"user-settings-button\"], a[href*=\"/logout\"]')) return {state: 'signed_in'}; return {state: 'unknown'};"
+      },
+      "dynamicExtractor": "window.__ssStart = window.__ssStart || Date.now(); let body = document.querySelector('section[name=\"articleBody\"], section[name=\"liveBlog\"]'); if (!body && Date.now() - window.__ssStart > 8000) body = document.querySelector('article'); if (!body) { if (/log in|subscribe/i.test(document.title)) return SS.needsSignIn(); return SS.loading(); } const clean = SS.clean(body, ['[data-testid=\"inline-ad\"]', '[data-testid=\"newsletter-signup\"]', 'aside', '[id^=\"story-ad\"]', '[data-testid=\"share-tools\"]', '.css-1jf1zr1', '[data-testid=\"imageblock-wrapper\"] button']); for (const ul of Array.from(clean.querySelectorAll('ul, ol'))) { const lis = Array.from(ul.querySelectorAll('li')); if (lis.length && lis.every((li) => li.querySelector('a') && SS.ws(li.textContent) === SS.ws(li.querySelector('a').textContent))) ul.remove(); } for (const el of Array.from(clean.querySelectorAll('header, [data-testid=\"photoviewer-children\"] button, [role=\"toolbar\"]'))) el.remove(); const meta = SS.docMeta(document, url); const md = SS.toMarkdown(clean, {baseUrl: url, dropHeroUrl: meta.heroImage}); if (md.length < 200) return SS.loading(); const gated = !!document.querySelector('#gateway-content, [data-testid=\"gateway-container\"], [data-testid=\"inline-message\"]'); return SS.success([SS.article({title: SS.cleanTitle(meta.title, 'The New York Times'), markdown: md + (gated ? '\\n\\n*[Sign in to The New York Times to read the full article.]*' : ''), heroImage: meta.heroImage, author: meta.author, publishedAt: meta.publishedAt, excerpt: meta.excerpt})]);"
+    }
+  ]
+}

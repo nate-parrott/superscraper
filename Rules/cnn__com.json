@@ -1,0 +1,21 @@
+{
+  "notes": "CNN.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.|edition\\.)?cnn\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "http://rss.cnn.com/rss/cnn_topstories.rss",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.|edition\\.)?cnn\\.com/(world|us|politics|business|health|entertainment|tech|travel|style|sport)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "http://rss.cnn.com/rss/cnn_$1.rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

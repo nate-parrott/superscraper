@@ -1,0 +1,13 @@
+{
+  "notes": "Engadget.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?engadget\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.engadget.com/rss.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

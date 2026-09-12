@@ -1,0 +1,13 @@
+{
+  "notes": "CNBC top news.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?cnbc\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+        "isFullText": false
+      }
+    }
+  ]
+}

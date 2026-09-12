@@ -1,0 +1,21 @@
+{
+  "notes": "The Guardian: any section URL + /rss.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?theguardian\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.theguardian.com/international/rss",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?theguardian\\.com/([\\w/-]+?)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.theguardian.com/$1/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

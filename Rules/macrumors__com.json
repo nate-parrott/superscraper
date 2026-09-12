@@ -1,0 +1,13 @@
+{
+  "notes": "MacRumors.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?macrumors\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.macrumors.com/MacRumors-All",
+        "isFullText": false
+      }
+    }
+  ]
+}

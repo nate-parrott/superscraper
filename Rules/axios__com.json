@@ -1,0 +1,13 @@
+{
+  "notes": "Axios (full text feed).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?axios\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://api.axios.com/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

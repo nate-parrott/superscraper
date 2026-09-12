@@ -1,0 +1,13 @@
+{
+  "notes": "Simon Willison (full text Atom).",
+  "rules": [
+    {
+      "urlRegex": "^https?://simonwillison\\.net/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://simonwillison.net/atom/everything/",
+        "isFullText": true
+      }
+    }
+  ]
+}

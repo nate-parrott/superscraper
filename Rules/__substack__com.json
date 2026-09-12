@@ -1,0 +1,13 @@
+{
+  "notes": "Substack: every publication has a full-text feed at /feed.",
+  "rules": [
+    {
+      "urlRegex": "^https?://([\\w.-]+)\\.substack\\.com/?(?:archive|\\?.*)?/?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://$1.substack.com/feed",
+        "isFullText": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "Ghost blog (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://ghost\\.org/(?:blog|resources)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://ghost.org/blog/rss/",
+        "isFullText": true
+      }
+    }
+  ]
+}

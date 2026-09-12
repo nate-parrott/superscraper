@@ -7,10 +7,24 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(RuleStore.candidateFiles(for: "foo.tumblr.com"), ["foo__tumblr__com.json", "__foo__tumblr__com.json", "__tumblr__com.json"])
     }
 
-    func testWrapExtractor() {
-        XCTAssertTrue(SuperscraperEngine.wrapExtractor("return SS.success([])").contains("const {dom, url, html} = __ctx;\nreturn SS.success([])"))
-        XCTAssertTrue(SuperscraperEngine.wrapExtractor("({dom}) => SS.success([])").contains("const __fn = ("))
-        XCTAssertTrue(SuperscraperEngine.wrapExtractor("SS.success([])").contains("return (\nSS.success([])"))
+    @MainActor
+    func testExtractorForms() async throws {
+        let engine = SuperscraperEngine(rulesDirectory: URL(fileURLWithPath: "/tmp"))
+        let u = URL(string: "https://example.com/")!
+        func run(_ src: String) async -> ScrapeResult {
+            let rule = Rule(urlRegex: ".", target: .article, extractMode: .staticHTML, staticExtractor: src)
+            return await engine.scrape(url: u, html: "<p>x</p>", using: LoadedRule(rule: rule, source: "t"))
+        }
+        // function body
+        let r_3942 = await run("return SS.success([SS.article({title: 't', markdown: 'm'})])"); XCTAssertTrue(r_3942.isSuccess, "\(r_3942.outcome)")
+        // expression
+        let r_1976 = await run("SS.success([SS.article({title: 't', markdown: 'm'})])"); XCTAssertTrue(r_1976.isSuccess, "\(r_1976.outcome)")
+        // arrow function expression
+        let r_4229 = await run("({dom}) => SS.success([SS.article({title: dom.body.textContent, markdown: 'm'})])"); XCTAssertTrue(r_4229.isSuccess, "\(r_4229.outcome)")
+        // helper declarations before the body
+        let r_4301 = await run("function helper() { return 'm'; }\nreturn SS.success([SS.article({title: 't', markdown: helper()})]);"); XCTAssertTrue(r_4301.isSuccess, "\(r_4301.outcome)")
+        // syntax error is reported, not thrown
+        let bad = await run("return SS.success(["); if case .failure(let why) = bad.outcome { XCTAssertTrue(why.contains("compile") || why.contains("threw"), why) } else { XCTFail("expected failure") }
     }
 
     @MainActor

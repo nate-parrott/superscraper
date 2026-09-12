@@ -1,0 +1,21 @@
+{
+  "notes": "Ars Technica. Feeds are summaries; articles use anyarticle.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?arstechnica\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.arstechnica.com/arstechnica/index",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?arstechnica\\.com/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.arstechnica.com/arstechnica/$1",
+        "isFullText": false
+      }
+    }
+  ]
+}

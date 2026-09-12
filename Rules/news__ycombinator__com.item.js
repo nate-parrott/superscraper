@@ -1,0 +1,11 @@
+const fat = SS.q(dom, '.fatitem');
+if (!fat) return SS.failure('no item');
+const titleLink = SS.q(fat, '.titleline a');
+const title = SS.text(titleLink) || SS.cleanTitle(SS.text(dom.querySelector('title')), 'Hacker News');
+const text = SS.q(fat, '.toptext') || SS.qa(fat, 'td').find((td) => !td.querySelector('table') && SS.text(td).length > 40 && !td.classList.contains('subtext') && !td.classList.contains('title'));
+const external = titleLink ? SS.absUrl(titleLink.getAttribute('href'), url) : null;
+let markdown = text ? SS.toMarkdown(text, { baseUrl: url }) : '';
+if (external && !/news\.ycombinator\.com/.test(external)) markdown = `[${external}](${external})\n\n` + markdown;
+if (!markdown.trim()) return SS.failure('no self text; use the external link');
+const author = SS.qText(fat, '.hnuser') || undefined;
+return SS.success([SS.article({ title, markdown, author })]);

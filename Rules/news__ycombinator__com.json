@@ -1,0 +1,24 @@
+{
+  "notes": "Hacker News. Static HTML for listings (front page, newest, best, ask, show, jobs, user submissions) and comment threads.",
+  "rules": [
+    {
+      "urlRegex": "^https?://news\\.ycombinator\\.com/(?:$|\\?|news|newest|front|best|ask|show|jobs|active|submitted|favorites|from|shownew|asknew|newcomments)",
+      "target": "stories_list",
+      "extractMode": "static_html",
+      "staticExtractorFile": "news__ycombinator__com.stories.js"
+    },
+    {
+      "urlRegex": "^https?://news\\.ycombinator\\.com/item\\?id=(\\d+)",
+      "target": "comments_list",
+      "extractMode": "static_html",
+      "staticExtractorFile": "news__ycombinator__com.comments.js"
+    },
+    {
+      "urlRegex": "^https?://news\\.ycombinator\\.com/item\\?id=(\\d+)",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractorFile": "news__ycombinator__com.item.js",
+      "notes": "For self-posts (Ask HN etc.) the item page is the article."
+    }
+  ]
+}

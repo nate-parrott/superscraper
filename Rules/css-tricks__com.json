@@ -1,0 +1,13 @@
+{
+  "notes": "CSS-Tricks.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?css-tricks\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://css-tricks.com/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "notes": "The Verge: full-text RSS for the site and sections.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?theverge\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.theverge.com/rss/index.xml",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?theverge\\.com/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.theverge.com/rss/$1/index.xml",
+        "isFullText": true
+      }
+    }
+  ]
+}

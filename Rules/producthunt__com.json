@@ -1,0 +1,13 @@
+{
+  "notes": "Product Hunt.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?producthunt\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.producthunt.com/feed",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "Tumblr blogs: /rss is full text.",
+  "rules": [
+    {
+      "urlRegex": "^https?://([\\w.-]+)\\.tumblr\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://$1.tumblr.com/rss",
+        "isFullText": true
+      }
+    }
+  ]
+}

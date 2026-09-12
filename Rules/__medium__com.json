@@ -1,0 +1,13 @@
+{
+  "notes": "Medium custom subdomains (publication.medium.com).",
+  "rules": [
+    {
+      "urlRegex": "^https?://([\\w.-]+)\\.medium\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://$1.medium.com/feed",
+        "isFullText": true
+      }
+    }
+  ]
+}

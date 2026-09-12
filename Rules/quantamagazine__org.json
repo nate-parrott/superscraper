@@ -1,0 +1,13 @@
+{
+  "notes": "Quanta Magazine.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?quantamagazine\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.quantamagazine.org/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

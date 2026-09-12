@@ -1,0 +1,21 @@
+{
+  "notes": "Washington Post section feeds.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?washingtonpost\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.washingtonpost.com/rss/national",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?washingtonpost\\.com/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.washingtonpost.com/rss/$1",
+        "isFullText": false
+      }
+    }
+  ]
+}

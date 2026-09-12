@@ -1,0 +1,13 @@
+{
+  "notes": "9to5Mac.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?9to5mac\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://9to5mac.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

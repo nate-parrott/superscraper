@@ -1,0 +1,21 @@
+{
+  "notes": "Mastodon (mastodon.social): profile RSS is full text. Other instances follow the same scheme; add a file per instance.",
+  "rules": [
+    {
+      "urlRegex": "^https?://mastodon\\.social/(@[\\w.-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://mastodon.social/$1.rss",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://mastodon\\.social/tags/([\\w-]+)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://mastodon.social/tags/$1.rss",
+        "isFullText": true
+      }
+    }
+  ]
+}

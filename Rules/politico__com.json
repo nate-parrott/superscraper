@@ -1,0 +1,13 @@
+{
+  "notes": "Politico.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?politico\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://rss.politico.com/politics-news.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

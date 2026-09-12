@@ -1,0 +1,13 @@
+{
+  "notes": "Polygon.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?polygon\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.polygon.com/rss/index.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

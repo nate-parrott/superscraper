@@ -1,0 +1,21 @@
+{
+  "notes": "The New Yorker.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?newyorker\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.newyorker.com/feed/everything",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?newyorker\\.com/(news|culture|magazine|books|humor|tech|science|podcast)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.newyorker.com/feed/$1",
+        "isFullText": false
+      }
+    }
+  ]
+}

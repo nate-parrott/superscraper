@@ -1,0 +1,13 @@
+{
+  "notes": "Tumblr blog pages on tumblr.com/<name>.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?tumblr\\.com/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://$1.tumblr.com/rss",
+        "isFullText": true
+      }
+    }
+  ]
+}

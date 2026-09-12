@@ -1,0 +1,21 @@
+{
+  "notes": "Vox (full text feed).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?vox\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.vox.com/rss/index.xml",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?vox\\.com/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.vox.com/rss/$1/index.xml",
+        "isFullText": true
+      }
+    }
+  ]
+}

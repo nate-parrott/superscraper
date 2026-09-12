@@ -1,0 +1,13 @@
+{
+  "notes": "Platformer (Ghost).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?platformer\\.news/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.platformer.news/rss/",
+        "isFullText": true
+      }
+    }
+  ]
+}

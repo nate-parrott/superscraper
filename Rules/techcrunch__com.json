@@ -1,0 +1,21 @@
+{
+  "notes": "TechCrunch.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?techcrunch\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://techcrunch.com/feed/",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?techcrunch\\.com/(category|tag)/([\\w-]+)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://techcrunch.com/$1/$2/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

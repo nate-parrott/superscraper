@@ -12,6 +12,7 @@
   SS.failure = (error) => ({ state: 'failure', error: error == null ? undefined : String(error) });
   SS.needsSignIn = () => ({ state: 'needs_sign_in' });
   SS.loading = () => ({ state: 'loading_or_unknown' });
+  SS.follow = (url) => ({ state: 'follow', url });
   SS.article = (a) => Object.assign({ kind: 'article' }, a);
   SS.listing = (items, extra) => Object.assign({ kind: 'listing', items }, extra || {});
   SS.comments = (comments, extra) => Object.assign({ kind: 'comments', comments }, extra || {});
@@ -204,6 +205,10 @@
       if (inPre) return t;
       t = t.replace(/\s+/g, ' ');
       if (!t.trim()) return t ? ' ' : '';
+      // Text directly after a block element (or first in a block) shouldn't carry leading whitespace.
+      const prev = node.previousSibling;
+      const prevIsBlock = prev && prev.nodeType === 1 && (BLOCK_TAGS.has(prev.tagName) || prev.tagName === 'BR');
+      if (prevIsBlock || (!prev && node.parentElement && BLOCK_TAGS.has(node.parentElement.tagName))) t = t.replace(/^\s+/, '');
       return escapeInline(t);
     }
     if (node.nodeType !== 1) return '';

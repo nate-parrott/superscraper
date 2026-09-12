@@ -1,0 +1,29 @@
+{
+  "notes": "Vimeo user videos.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?vimeo\\.com/channels/([\\w-]+)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://vimeo.com/channels/$1/videos/rss",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?vimeo\\.com/groups/([\\w-]+)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://vimeo.com/groups/$1/videos/rss",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?vimeo\\.com/([\\w-]+)/?(?:videos/?)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://vimeo.com/$1/videos/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

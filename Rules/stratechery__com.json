@@ -1,0 +1,13 @@
+{
+  "notes": "Stratechery.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?stratechery\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://stratechery.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

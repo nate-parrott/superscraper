@@ -1,0 +1,13 @@
+{
+  "notes": "Letterboxd user diary feed.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?letterboxd\\.com/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://letterboxd.com/$1/rss/",
+        "isFullText": false
+      }
+    }
+  ]
+}

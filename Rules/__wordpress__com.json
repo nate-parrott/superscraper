@@ -1,0 +1,13 @@
+{
+  "notes": "WordPress.com blogs: /feed/ is usually full text.",
+  "rules": [
+    {
+      "urlRegex": "^https?://([\\w.-]+)\\.wordpress\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://$1.wordpress.com/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

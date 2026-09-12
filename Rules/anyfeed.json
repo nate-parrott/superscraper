@@ -1,0 +1,12 @@
+{
+  "notes": "Fallback for `stories_list` on sites without a rule: if the URL is itself an RSS/Atom/JSON feed, parse it; otherwise look for a <link rel=alternate> feed and follow it. Not a heuristic scraper — it only uses standard feed autodiscovery.",
+  "rules": [
+    {
+      "urlRegex": "^https?://",
+      "target": "stories_list",
+      "extractMode": "static_html",
+      "fetch": { "headers": { "Accept": "application/rss+xml, application/atom+xml, application/feed+json, application/xml;q=0.9, text/html;q=0.8, */*;q=0.7" } },
+      "staticExtractorFile": "anyfeed.js"
+    }
+  ]
+}

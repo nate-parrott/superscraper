@@ -46,8 +46,9 @@ public struct RSSUrlScheme: Codable, Sendable, Equatable {
     }
 }
 
-/// Optional rewrite of the URL that is actually fetched in `static_html` mode (e.g. reddit.com -> old.reddit.com,
-/// or a JSON API endpoint). Capture groups from `urlRegex` are spliced in as $1, $2...
+/// Optional rewrite of the URL that is actually fetched (static_html) or loaded (webview) — e.g. a JSON API endpoint,
+/// or a page that renders when the target page doesn't. Capture groups from `urlRegex` are spliced in as $1, $2...
+/// Extractors always receive the original target URL as `url`; webview extractors also get `pageUrl` (location.href).
 public struct FetchSpec: Codable, Sendable, Equatable {
     public var urlTemplate: String?
     public var headers: [String: String]?
@@ -254,6 +255,8 @@ public enum ExtractState: String, Codable, Sendable {
     case loadingOrUnknown = "loading_or_unknown"
     case failure
     case success
+    /// Hand off to another URL (e.g. a handle page resolved to a canonical ID URL). Rules are matched again for `url`.
+    case follow
 }
 
 /// Raw output of an extractor (static or dynamic).
@@ -262,6 +265,7 @@ public struct ExtractOutput: Codable, Sendable {
     public var items: [Item]?
     public var error: String?
     public var debug: String?
+    public var url: String?
 }
 
 // MARK: - Engine results
@@ -272,6 +276,8 @@ public struct ScrapeResult: Sendable {
         case needsSignIn(SignInSpec)
         case noMatchingRule
         case failure(String)
+        /// Internal: extractor asked to continue at another URL.
+        case follow(URL)
     }
     public var outcome: Outcome
     public var rule: Rule?

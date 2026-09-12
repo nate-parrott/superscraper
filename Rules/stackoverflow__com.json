@@ -1,0 +1,21 @@
+{
+  "notes": "Stack Overflow: tag and question feeds.",
+  "rules": [
+    {
+      "urlRegex": "^https?://stackoverflow\\.com/questions/tagged/([\\w.+#-]+)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://stackoverflow.com/feeds/tag/$1",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://stackoverflow\\.com/?(?:questions/?)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://stackoverflow.com/feeds",
+        "isFullText": false
+      }
+    }
+  ]
+}

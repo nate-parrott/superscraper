@@ -85,12 +85,21 @@ public final class RuleStore: @unchecked Sendable {
         (config(named: "anyarticle.json")?.rules ?? []).map { LoadedRule(rule: $0, source: "anyarticle.json") }
     }
 
-    /// Rules applicable to `url`, optionally filtered to a target. anyarticle rules are appended last for `article`.
+    /// Feed autodiscovery fallback (RSS/Atom/JSON Feed URLs, or pages that advertise one).
+    public func anyFeedRules() -> [LoadedRule] {
+        (config(named: "anyfeed.json")?.rules ?? []).map { LoadedRule(rule: $0, source: "anyfeed.json") }
+    }
+
+    /// Rules applicable to `url`, optionally filtered to a target. Fallbacks are appended last:
+    /// anyarticle.json for `article`, anyfeed.json for `stories_list`.
     public func rules(for url: URL, target: Target?) -> [LoadedRule] {
         var out = siteRules(for: url)
         if let t = target { out = out.filter { $0.rule.target == t } }
         if target == nil || target == .article {
             out += anyArticleRules().filter { $0.rule.matches(url) }
+        }
+        if target == nil || target == .storiesList {
+            out += anyFeedRules().filter { $0.rule.matches(url) }
         }
         return out
     }
