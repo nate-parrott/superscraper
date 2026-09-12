@@ -296,10 +296,12 @@ public final class SuperscraperEngine: @unchecked Sendable {
         let view = await pool.lease(policy: policy)
         defer { Task { @MainActor in self.pool.release(view) } }
         let total = TimeInterval(rule.timeoutMs ?? Int(options.webviewTimeout * 1000)) / 1000
-        let deadline = Date().addingTimeInterval(total)
+        var deadline = Date().addingTimeInterval(total)
         logs.append("loading \(pageUrl) in webview (\(policy.rawValue) cookies, timeout \(total)s)")
         do { try await view.load(pageUrl, timeout: total) } catch SuperscraperError.timeout {
+            // Heavy pages sometimes never fire didFinish; the DOM is usually usable anyway. Give extraction a short window.
             logs.append("page load timed out; trying extraction anyway")
+            deadline = max(deadline, Date().addingTimeInterval(min(8, total)))
         }
         let delay = TimeInterval(rule.initialDelayMs ?? 500) / 1000
         try? await Task.sleep(nanoseconds: UInt64(delay * 1e9))

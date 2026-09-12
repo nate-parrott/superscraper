@@ -63,14 +63,22 @@ public final class HeadlessWebView: NSObject, WKNavigationDelegate, WKUIDelegate
 
     public func load(_ url: URL, timeout: TimeInterval) async throws {
         try await withTimeout(timeout, label: "load \(url)") { @MainActor [self] in
-            try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
-                self.loadContinuation?.resume(throwing: SuperscraperError.cancelled)
-                self.loadContinuation = c
-                var req = URLRequest(url: url)
-                req.timeoutInterval = timeout
-                req.setValue("text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", forHTTPHeaderField: "Accept")
-                req.setValue("en-US,en;q=0.9", forHTTPHeaderField: "Accept-Language")
-                self.webView.load(req)
+            try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
+                    self.loadContinuation?.resume(throwing: SuperscraperError.cancelled)
+                    self.loadContinuation = c
+                    var req = URLRequest(url: url)
+                    req.timeoutInterval = timeout
+                    req.setValue("text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", forHTTPHeaderField: "Accept")
+                    req.setValue("en-US,en;q=0.9", forHTTPHeaderField: "Accept-Language")
+                    self.webView.load(req)
+                }
+            } onCancel: {
+                Task { @MainActor in
+                    self.webView.stopLoading()
+                    self.loadContinuation?.resume(throwing: SuperscraperError.timeout("load \(url)"))
+                    self.loadContinuation = nil
+                }
             }
         }
     }
@@ -95,17 +103,37 @@ public final class HeadlessWebView: NSObject, WKNavigationDelegate, WKUIDelegate
     // MARK: JS
 
     /// Evaluate an async function body in the superscraper content world.
+    private var pendingCalls: [Int: CheckedContinuation<Any?, Error>] = [:]
+    private var nextCallId = 0
+
     public func callAsync(_ body: String, arguments: [String: Any] = [:], timeout: TimeInterval) async throws -> Any? {
-        try await withTimeout(timeout, label: "js") { @MainActor [self] in
-            try await withCheckedThrowingContinuation { (c: CheckedContinuation<Any?, Error>) in
-                webView.callAsyncJavaScript(body, arguments: arguments, in: nil, in: world) { result in
-                    switch result {
-                    case .success(let v): c.resume(returning: v)
-                    case .failure(let e): c.resume(throwing: SuperscraperError.js(Self.describe(e)))
+        nextCallId += 1
+        let id = nextCallId
+        return try await withTimeout(timeout, label: "js") { @MainActor [self] in
+            try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { (c: CheckedContinuation<Any?, Error>) in
+                    self.pendingCalls[id] = c
+                    self.webView.callAsyncJavaScript(body, arguments: arguments, in: nil, in: self.world) { result in
+                        guard let c = self.pendingCalls.removeValue(forKey: id) else { return } // already timed out
+                        switch result {
+                        case .success(let v): c.resume(returning: v)
+                        case .failure(let e): c.resume(throwing: SuperscraperError.js(Self.describe(e)))
+                        }
                     }
+                }
+            } onCancel: {
+                Task { @MainActor in
+                    if let c = self.pendingCalls.removeValue(forKey: id) { c.resume(throwing: SuperscraperError.timeout("js")) }
                 }
             }
         }
+    }
+
+    /// Abandon every in-flight call and load (used when a view is released or its process dies).
+    func failPending(_ error: Error) {
+        let calls = pendingCalls; pendingCalls = [:]
+        calls.values.forEach { $0.resume(throwing: error) }
+        loadContinuation?.resume(throwing: error); loadContinuation = nil
     }
 
     static func describe(_ e: Error) -> String {
@@ -132,7 +160,7 @@ public final class HeadlessWebView: NSObject, WKNavigationDelegate, WKUIDelegate
     }
     public func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         runtimeInstalled = false
-        loadContinuation?.resume(throwing: SuperscraperError.network("web content process terminated")); loadContinuation = nil
+        failPending(SuperscraperError.network("web content process terminated"))
     }
     public func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         // Block non-http(s) schemes (app links, mailto, etc.).
@@ -188,6 +216,7 @@ public final class WebViewPool {
 
     public func release(_ view: HeadlessWebView) {
         view.stop()
+        view.failPending(SuperscraperError.cancelled)
         view.busy = false
         if view.cookiePolicy == .ephemeral { views.removeAll { $0 === view } }
         else { view.webView.loadHTMLString("", baseURL: nil); view.runtimeInstalled = false }
@@ -198,6 +227,8 @@ public final class WebViewPool {
 
 // MARK: - Timeout helper
 
+/// Runs `op` with a deadline. `op` must respond to task cancellation (the webview helpers above do) — a task group
+/// waits for its children, so a non-cancellable child would defeat the timeout.
 func withTimeout<T>(_ seconds: TimeInterval, label: String, _ op: @escaping @Sendable () async throws -> T) async throws -> T where T: Sendable {
     try await withThrowingTaskGroup(of: T.self) { group in
         group.addTask { try await op() }
@@ -205,8 +236,13 @@ func withTimeout<T>(_ seconds: TimeInterval, label: String, _ op: @escaping @Sen
             try await Task.sleep(nanoseconds: UInt64(max(0, seconds) * 1_000_000_000))
             throw SuperscraperError.timeout(label)
         }
-        let r = try await group.next()!
-        group.cancelAll()
-        return r
+        do {
+            let r = try await group.next()!
+            group.cancelAll()
+            return r
+        } catch {
+            group.cancelAll()
+            throw error
+        }
     }
 }

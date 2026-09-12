@@ -1,5 +1,5 @@
 {
-  "notes": "The Economist: section feeds. Articles are paywalled; static fetch is 403 so the article rule (below) uses a webview.",
+  "notes": "The Economist: section feeds (summaries). Article pages currently fetch fine statically, so anyarticle handles them (partial body when paywalled). A webview rule was tried and dropped: the page's JS keeps the main thread busy and extraction times out.",
   "rules": [
     {
       "urlRegex": "^https?://(?:www\\.)?economist\\.com/?(?:\\?.*)?$",
@@ -16,20 +16,6 @@
         "urlTemplate": "https://www.economist.com/$1/rss.xml",
         "isFullText": false
       }
-    },
-    {
-      "urlRegex": "^https?://(?:www\\.)?economist\\.com/[\\w-]+/\\d{4}/\\d{2}/\\d{2}/",
-      "target": "article",
-      "extractMode": "webview",
-      "cookiePolicy": "persistent",
-      "initialDelayMs": 1000,
-      "timeoutMs": 30000,
-      "signIn": {
-        "loginPageUrl": "https://www.economist.com/api/auth/login",
-        "required": false,
-        "signInStateChecker": "if (document.querySelector('input[type=\"email\"], input[name=\"email\"]')) return {state: 'signed_out'}; if (document.querySelector('a[href*=\"/api/auth/logout\"], [data-test-id=\"account-menu\"], a[href*=\"myaccount.economist.com\"]')) return {state: 'signed_in'}; return {state: 'unknown'};"
-      },
-      "dynamicExtractor": "const art = document.querySelector('article'); if (!art) return SS.loading(); const paras = Array.from(art.querySelectorAll('p[data-component=\"paragraph\"], [data-test-id=\"Article\"] p, section p')); if (!paras.length) return SS.loading(); const wrap = document.createElement('div'); let cur = null; const walkEls = Array.from(art.querySelectorAll('p[data-component=\"paragraph\"], h2, h3, figure img, blockquote')); for (const el of walkEls) { if (el.closest('aside, [data-test-id=\"related\"], .paywall-cta, [data-component=\"cta\"]')) continue; wrap.appendChild(el.cloneNode(true)); } const meta = SS.docMeta(document, url); const md = SS.toMarkdown(wrap, {baseUrl: url, dropHeroUrl: meta.heroImage}); if (md.length < 100) return SS.loading(); const gated = !!document.querySelector('[data-test-id=\"paywall\"], .paywall, [class*=\"paywall\"]'); return SS.success([SS.article({title: SS.cleanTitle(meta.title, 'The Economist'), markdown: md + (gated ? '\\n\\n*[Sign in to The Economist to read the full article.]*' : ''), heroImage: meta.heroImage, author: meta.author, publishedAt: meta.publishedAt, excerpt: meta.excerpt})]);"
     }
   ]
 }

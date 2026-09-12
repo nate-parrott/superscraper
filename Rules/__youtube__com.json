@@ -4,12 +4,18 @@
     {
       "urlRegex": "^https?://(?:www\\.|m\\.)?youtube\\.com/channel/(UC[\\w-]+)",
       "target": "stories_list",
-      "rssUrlScheme": { "urlTemplate": "https://www.youtube.com/feeds/videos.xml?channel_id=$1", "isFullText": false }
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.youtube.com/feeds/videos.xml?channel_id=$1",
+        "isFullText": false
+      }
     },
     {
       "urlRegex": "^https?://(?:www\\.|m\\.)?youtube\\.com/playlist\\?(?:.*&)?list=([\\w-]+)",
       "target": "stories_list",
-      "rssUrlScheme": { "urlTemplate": "https://www.youtube.com/feeds/videos.xml?playlist_id=$1", "isFullText": false }
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.youtube.com/feeds/videos.xml?playlist_id=$1",
+        "isFullText": false
+      }
     },
     {
       "urlRegex": "^https?://(?:www\\.|m\\.)?youtube\\.com/(?:@[\\w.-]+|c/[\\w.-]+|user/[\\w.-]+)",
@@ -21,7 +27,7 @@
       "urlRegex": "^https?://(?:www\\.|m\\.)?youtube\\.com/watch\\?(?:.*&)?v=([\\w-]+)",
       "target": "article",
       "extractMode": "static_html",
-      "staticExtractor": "const meta = SS.docMeta(dom, url); const desc = (html.match(/\"attributedDescription\":\\{\"content\":\"((?:[^\"\\\\]|\\\\.)*)\"/) || [])[1]; const text = desc ? JSON.parse('\"' + desc + '\"') : (meta.excerpt || ''); const id = url.match(/[?&]v=([\\w-]+)/)[1]; const md = `[Watch on YouTube](https://www.youtube.com/watch?v=${id})\\n\\n` + text.replace(/\\n/g, '  \\n'); return SS.success([SS.article({title: SS.cleanTitle(meta.title, 'YouTube'), markdown: md, heroImage: meta.heroImage || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, author: (html.match(/\"ownerChannelName\":\"((?:[^\"\\\\]|\\\\.)*)\"/) || [])[1], publishedAt: (html.match(/\"publishDate\":\"([^\"]+)\"/) || [])[1]})]);"
+      "staticExtractor": "const meta = SS.docMeta(dom, url); const desc = (html.match(/\"shortDescription\":\"((?:[^\"\\\\]|\\\\.)*)\"/) || html.match(/\"attributedDescription\":\\{\"content\":\"((?:[^\"\\\\]|\\\\.)*)\"/) || [])[1]; let text = ''; try { text = desc ? JSON.parse('\"' + desc + '\"') : ''; } catch (e) { text = ''; } if (!text) text = meta.excerpt || ''; const id = url.match(/[?&]v=([\\w-]+)/)[1]; const md = `[Watch on YouTube](https://www.youtube.com/watch?v=${id})\\n\\n` + text.replace(/\\n/g, '  \\n'); return SS.success([SS.article({title: SS.cleanTitle(meta.title, 'YouTube'), markdown: md, heroImage: meta.heroImage || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, author: (html.match(/\"ownerChannelName\":\"((?:[^\"\\\\]|\\\\.)*)\"/) || [])[1], publishedAt: (html.match(/\"publishDate\":\"([^\"]+)\"/) || [])[1]})]);"
     }
   ]
 }
