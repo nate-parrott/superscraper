@@ -2,6 +2,8 @@ import Foundation
 import ArgumentParser
 import SuperscraperEngine
 import ZIPFoundation
+import AppKit
+import WebKit
 
 // Locate the repo's Rules/ directory relative to the executable or CWD.
 func defaultRulesDir() -> URL {
@@ -266,17 +268,35 @@ struct Sample: AsyncParsableCommand {
     @Option(name: .shortAndLong) var name: String
     @Option(name: .long, help: "Samples dir") var dir: String = "Evals/samples"
     @Flag(name: .long, help: "Overwrite expected.md if it exists") var force = false
+    @Flag(name: .long, help: "Don't write a draft expected.md from the current extractor (for holdout sets graded independently)") var noDraft = false
+    @Flag(name: .long, help: "Also write page.txt: the page's visible text with scripts/styles/tags stripped, one block per line (input for an LLM grader)") var text = false
 
     @MainActor mutating func run() async throws {
         guard let u = URL(string: url) else { fail("bad url") }
         let engine = common.makeEngine()
         let folder = URL(fileURLWithPath: dir).appendingPathComponent(name)
+        if text {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let r = try await engine.fetchText(u)
+            try r.text.write(to: folder.appendingPathComponent("page.html"), atomically: true, encoding: .utf8)
+            try jsonEncoder.encode(SampleMeta(url: url, name: name)).write(to: folder.appendingPathComponent("meta.json"))
+            let body = """
+            for (const el of dom.querySelectorAll('script, style, noscript, template, svg, iframe, [hidden], [aria-hidden="true"]')) el.remove();
+            for (const el of dom.querySelectorAll('[style]')) { if (/display\\s*:\\s*none|visibility\\s*:\\s*hidden/i.test(el.getAttribute('style') || '')) el.remove(); }
+            const md = SS.toMarkdown(dom.body, { baseUrl: url, keepImages: false, keepLinks: false });
+            return md.split(/\\n+/).map((l) => l.replace(/[#>*_`\\-]+\\s*/g, (m) => /^[#>]/.test(m) ? '' : m).trim()).filter(Boolean).join('\\n');
+            """
+            let txt = (try await engine.runStaticJS(url: u, html: r.text, body: body, timeout: 30) as? String) ?? ""
+            try txt.write(to: folder.appendingPathComponent("page.txt"), atomically: true, encoding: .utf8)
+            eprint("saved \(folder.path) (\(r.data.count) bytes html, \(txt.count) chars text)")
+            return
+        }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let r = try await engine.fetchText(u)
         try r.text.write(to: folder.appendingPathComponent("page.html"), atomically: true, encoding: .utf8)
         try jsonEncoder.encode(SampleMeta(url: url, name: name)).write(to: folder.appendingPathComponent("meta.json"))
         let expected = folder.appendingPathComponent("expected.md")
-        if force || !FileManager.default.fileExists(atPath: expected.path) {
+        if !noDraft && (force || !FileManager.default.fileExists(atPath: expected.path)) {
             let res = await runAnyArticle(engine: engine, url: u, html: r.text)
             if case .success(let items) = res.outcome, case .article(let a) = items[0] {
                 try "# \(a.title)\n\n\(a.markdown)\n".write(to: expected, atomically: true, encoding: .utf8)
@@ -294,6 +314,35 @@ func runAnyArticle(engine: SuperscraperEngine, url: URL, html: String) async -> 
     return await engine.scrape(url: url, html: html, using: LoadedRule(rule: rule, source: "anyarticle.json"))
 }
 
+/// Wraps Postlight Mercury (the `mercury.web.js` bundle shipped in Reeeed) as a static extractor, so it can be
+/// scored by `eval` under exactly the same conditions as anyarticle (same webview, same Markdown conversion, same scorer).
+func runMercury(engine: SuperscraperEngine, url: URL, html: String, mercuryJS: String) async -> ScrapeResult {
+    let srcJSON = String(data: try! JSONSerialization.data(withJSONObject: [mercuryJS]), encoding: .utf8)!.dropFirst().dropLast()
+    let body = """
+    const Mercury = (new Function(\(srcJSON) + '\\n;return Mercury;'))();
+    const __out = await (async () => {
+      let r;
+      try { r = await Mercury.parse(url, {html}); } catch (e) { return SS.failure('mercury threw: ' + e); }
+      if (!r || !r.content) return SS.failure('mercury returned no content');
+      const meta = SS.docMeta(dom, url);
+      const markdown = SS.toMarkdown(r.content, {baseUrl: url, dropHeroUrl: meta.hero});
+      if (SS.ws(markdown).length < 200) return SS.failure('mercury content too short (' + SS.ws(markdown).length + ' chars)');
+      return SS.success(SS.article({title: r.title || meta.title || '', markdown, heroImage: r.lead_image_url || meta.hero, author: r.author, publishedAt: r.date_published, excerpt: r.excerpt}));
+    })();
+    return JSON.stringify(__out);
+    """
+    let start = Date()
+    do {
+        guard let s = try await engine.runStaticJS(url: url, html: html, body: body, timeout: 30) as? String, let d = s.data(using: .utf8) else {
+            return ScrapeResult(outcome: .failure("mercury: no output"), ruleSource: "mercury", fetchedUrl: url)
+        }
+        let out = try JSONDecoder().decode(ExtractOutput.self, from: d)
+        let ms = Int(Date().timeIntervalSince(start) * 1000)
+        if out.state == .success, let items = out.items, !items.isEmpty { return ScrapeResult(outcome: .success(items), ruleSource: "mercury", fetchedUrl: url, durationMs: ms) }
+        return ScrapeResult(outcome: .failure(out.error ?? "mercury: \(out.state)"), ruleSource: "mercury", fetchedUrl: url, durationMs: ms)
+    } catch { return ScrapeResult(outcome: .failure("mercury threw: \(error)"), ruleSource: "mercury", fetchedUrl: url) }
+}
+
 struct Eval: AsyncParsableCommand {
     static let configuration = CommandConfiguration(abstract: "Run the anyarticle extractor over cached samples and score against expected.md.")
     @OptionGroup var common: CommonOptions
@@ -301,9 +350,16 @@ struct Eval: AsyncParsableCommand {
     @Option(name: .long, help: "Only run samples whose name contains this") var filter: String?
     @Flag(name: .long, help: "Write actual.md next to each sample") var write = false
     @Flag(name: .long, help: "Print a word-level diff of missing/extra content") var diff = false
+    @Option(name: .long, help: "anyarticle (default) or mercury (Postlight Mercury via Reeeed's mercury.web.js, for comparison)") var extractor: String = "anyarticle"
+    @Option(name: .long, help: "Path to mercury.web.js (for --extractor mercury)") var mercuryJs: String = "../reeeed/Sources/Reeeed/JS/mercury.web.js"
 
     @MainActor mutating func run() async throws {
         let engine = common.makeEngine()
+        var mercurySrc: String?
+        if extractor == "mercury" {
+            guard let s = try? String(contentsOfFile: mercuryJs, encoding: .utf8) else { fail("cannot read \(mercuryJs)") }
+            mercurySrc = s
+        } else if extractor != "anyarticle" { fail("unknown extractor \(extractor)") }
         let root = URL(fileURLWithPath: dir)
         let names = ((try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []).filter { !$0.hasPrefix(".") }.sorted()
         var rows: [(String, Double, Double, Double, String)] = []
@@ -312,14 +368,16 @@ struct Eval: AsyncParsableCommand {
             guard let meta = try? JSONDecoder().decode(SampleMeta.self, from: Data(contentsOf: folder.appendingPathComponent("meta.json"))),
                   let html = try? String(contentsOf: folder.appendingPathComponent("page.html"), encoding: .utf8),
                   let expected = try? String(contentsOf: folder.appendingPathComponent("expected.md"), encoding: .utf8), let u = URL(string: meta.url) else { continue }
-            let res = await runAnyArticle(engine: engine, url: u, html: html)
+            let res = mercurySrc == nil
+                ? await runAnyArticle(engine: engine, url: u, html: html)
+                : await runMercury(engine: engine, url: u, html: html, mercuryJS: mercurySrc!)
             var actual = ""
             var note = ""
             if case .success(let items) = res.outcome, case .article(let a) = items[0] {
                 actual = "# \(a.title)\n\n\(a.markdown)\n"
                 note = "title=\(a.title.prefix(40))\(a.heroImage != nil ? " hero" : "")"
             } else if case .failure(let why) = res.outcome { note = "FAIL: \(why.prefix(80))" }
-            if write { try? actual.write(to: folder.appendingPathComponent("actual.md"), atomically: true, encoding: .utf8) }
+            if write { try? actual.write(to: folder.appendingPathComponent(extractor == "mercury" ? "actual-mercury.md" : "actual.md"), atomically: true, encoding: .utf8) }
             let (p, r, f) = score(expected: expected, actual: actual)
             rows.append((n, p, r, f, note))
             if diff { printDiff(expected: expected, actual: actual) }
@@ -375,15 +433,67 @@ struct Bundle: AsyncParsableCommand {
 }
 
 struct SignIn: AsyncParsableCommand {
-    static let configuration = CommandConfiguration(abstract: "Check sign-in state for the rule matching a URL (uses the persistent cookie store).")
+    static let configuration = CommandConfiguration(abstract: "Check sign-in state for the rule matching a URL (uses the persistent cookie store). With --interactive, opens a window on that same cookie store so you can log in; the CLI's webview rules then run signed in.")
     @OptionGroup var common: CommonOptions
-    @Argument var url: String
+    @Argument(help: "A URL on the site (used to find the rule's signIn spec), or any login page URL with --interactive") var url: String
+    @Flag(name: .shortAndLong, help: "Open a visible browser window on the CLI's persistent cookie store; polls the rule's checker and exits once signed in (or when you close the window)") var interactive = false
+    @Flag(name: .long, help: "Clear all cookies/site data from the CLI's persistent store first") var reset = false
 
     @MainActor mutating func run() async throws {
         guard let u = URL(string: url) else { fail("bad url") }
         let engine = common.makeEngine()
-        guard let r = engine.rules.rules(for: u, target: nil).first(where: { $0.rule.signIn != nil }), let s = r.rule.signIn else { fail("no rule with signIn matches") }
-        let st = await engine.checkSignInState(s)
-        print("\(r.source): \(st.rawValue) (login page \(s.loginPageUrl), required=\(s.required))")
+        if reset {
+            let store = WKWebsiteDataStore.default()
+            let records = await store.dataRecords(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes())
+            await store.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), for: records)
+            eprint("cleared \(records.count) site data records")
+        }
+        let match = engine.rules.rules(for: u, target: nil).first(where: { $0.rule.signIn != nil })
+        if !interactive {
+            guard let r = match, let s = r.rule.signIn else { fail("no rule with signIn matches (use --interactive to log in to any page anyway)") }
+            let st = await engine.checkSignInState(s)
+            print("\(r.source): \(st.rawValue) (login page \(s.loginPageUrl), required=\(s.required))")
+            return
+        }
+        let spec = match?.rule.signIn
+        let page = spec.flatMap { URL(string: $0.loginPageUrl) } ?? u
+        eprint(spec == nil ? "no signIn rule for this host; opening \(page) — close the window when you're done" : "opening \(page) — sign in; the window closes itself once the rule's checker reports signed_in")
+        let app = NSApplication.shared
+        app.setActivationPolicy(.regular)
+        let cfg = WKWebViewConfiguration(); cfg.websiteDataStore = .default()
+        let webView = WKWebView(frame: .zero, configuration: cfg)
+        webView.customUserAgent = superscraperUserAgent
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1000, height: 760), styleMask: [.titled, .closable, .resizable, .miniaturizable], backing: .buffered, defer: false)
+        window.title = "superscraper sign-in — \(page.host ?? "")"
+        window.contentView = webView
+        window.center(); window.makeKeyAndOrderFront(nil)
+        let closer = WindowCloser(); window.delegate = closer
+        app.activate(ignoringOtherApps: true)
+        webView.load(URLRequest(url: page))
+        var finalState = "unknown"
+        let poller = Task { @MainActor in
+            var lastState = ""
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                if closer.closed { break }
+                guard let spec else { continue }
+                let st = (try? await SuperscraperEngine.evaluateSignInChecker(spec, in: webView)) ?? .unknown
+                if st.rawValue != lastState { eprint("state: \(st.rawValue)"); lastState = st.rawValue }
+                if st == .signedIn { finalState = st.rawValue; break }
+            }
+            // Give WebKit a moment to flush cookies to disk before we quit.
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            app.stop(nil)
+            app.postEvent(NSEvent.otherEvent(with: .applicationDefined, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: 0, context: nil, subtype: 0, data1: 0, data2: 0)!, atStart: true)
+        }
+        app.run()
+        poller.cancel()
+        if spec != nil, finalState == "unknown", let spec { finalState = ((try? await SuperscraperEngine.evaluateSignInChecker(spec, in: webView)) ?? .unknown).rawValue }
+        print(spec == nil ? "closed" : "\(match!.source): \(finalState)")
     }
+}
+
+final class WindowCloser: NSObject, NSWindowDelegate {
+    var closed = false
+    func windowWillClose(_ notification: Notification) { closed = true }
 }

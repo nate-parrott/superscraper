@@ -2,10 +2,6 @@
 
 ### John Brayton
 
-### [September 12, 2026](https://www.goldenhillsoftware.com/2026/09/unread-50/)
-
-*Unread article list on iPhone in compact format and expansive format*
-
 Unread 5.0 is [available now from the App Store](https://apps.apple.com/us/app/unread-an-rss-reader/id1363637349). This update adds these improvements and more:
 
 - Improvements around hero images, article list thumbnails, and widget thumbnails

@@ -1,7 +1,5 @@
 # 2026.37: Duo Threats
 
-*(Photo by Benjamin Fanjoy/Getty Images)*
-
 Welcome back to This Week in Stratechery!
 
 As a reminder, each week, every Friday, we’re sending out this overview of content in the Stratechery bundle; highlighted links are free for everyone. Additionally, you have complete control over what we send to you. If you don’t want to receive This Week in Stratechery emails (there is no podcast), please uncheck the box in [your delivery settings](https://stratechery.passport.online/member/account/delivery).

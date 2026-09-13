@@ -1,0 +1,13 @@
+{
+  "notes": "HBR: Atom feed (headlines + summaries). Article pages are metered: static HTML carries only the first paragraph, so full text needs a signed-in webview (not implemented).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?hbr\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "http://feeds.hbr.org/harvardbusiness",
+        "isFullText": false
+      }
+    }
+  ]
+}

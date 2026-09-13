@@ -2,10 +2,6 @@
 
 Once a fringe obsession of Bay Area rationalists, existential risk is suddenly all anyone is talking about
 
-![A person in silhouette walking past a screen with the Anthropic wordmark on it in black and white. Silhouetted individuals make gestures in the foreground](https://storage.ghost.io/c/a0/4c/a04c7225-d919-4d78-9b7c-a3fdd071349b/content/images/size/w2000/2026/09/shutterstock_2663445441.jpg)
-
-*(Shutterstock)*
-
 *This is a column about AI. My fiancé works at Anthropic. See my full ethics disclosure* [*here*](https://platformer.news/ethics?ref=platformer.news)*.*
 
 On Monday, after a weekend’s worth of concerned blog posts from OpenAI, I wrote about [why we ought to take those warnings](https://www.platformer.news/openai-astra-warning-alignment-monitoring-pachocki/) seriously. For a host of reasons, I wrote, AI companies make for flawed messengers on this subject: they can reasonably be accused of marketing, of blame-shifting, of regulatory capture, and more. And so I can understand why, despite a rising drumbeat of ominous talk over the past several years, the mainstream has largely written off existential risk as a fantasy.

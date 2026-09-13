@@ -1,0 +1,13 @@
+{
+  "notes": "Libération. HTML pages return 403 to non-browser fetches (Datadome), but the Arc outbound RSS feed is open (summaries only).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?liberation\\.fr/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.liberation.fr/arc/outboundfeeds/rss-all/collection/accueil-une/?outputType=xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

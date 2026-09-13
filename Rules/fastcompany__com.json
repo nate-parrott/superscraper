@@ -1,0 +1,19 @@
+{
+  "notes": "Fast Company: latest feed for listings (homepage does not advertise it). Article pages ship only the first content chunk in the DOM (rest behind an 'Expand to continue reading' button); the extractor reads the full post from the Next.js RSC payload. Site is behind DataDome for non-Safari UAs.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?fastcompany\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.fastcompany.com/latest/rss",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?fastcompany\\.com/\\d{8}/[a-z0-9-]+/?(?:\\?.*)?$",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractorFile": "fastcompany__com.article.js"
+    }
+  ]
+}

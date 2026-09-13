@@ -12,7 +12,7 @@
       "dynamicExtractorFile": "__x__com.timeline.js"
     },
     {
-      "urlRegex": "^https?://(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/(?:home|i/lists/\\d+|search\\?.*)",
+      "urlRegex": "^https?://(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/?(?:home|i/lists/\\d+|search\\?.*)?(?:\\?.*)?$",
       "target": "stories_list",
       "extractMode": "webview",
       "cookiePolicy": "persistent",

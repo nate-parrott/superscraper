@@ -1,0 +1,530 @@
+TNS
+SUBSCRIBE
+Join our community of software engineering leaders and aspirational developers. Always stay in-the-know by getting the most important news and exclusive content delivered fresh to your inbox to learn more about at-scale software development.
+EMAIL ADDRESS
+REQUIRED
+RESUBSCRIPTION REQUIRED
+It seems that you've previously unsubscribed from our newsletter in the past. Click the button below to open the re-subscribe form in a new tab. When you're done, simply close that tab and continue with this form to complete your subscription.
+The New Stack does not sell your information or share it with unaffiliated third parties. By continuing, you agree to our Terms of Use and Privacy Policy.
+Welcome and thank you for joining The New Stack community!
+Please answer a few simple questions to help us deliver the news and resources you are interested in.
+FIRST NAME
+REQUIRED
+LAST NAME
+REQUIRED
+COMPANY NAME
+REQUIRED
+COUNTRY
+REQUIRED
+ZIPCODE
+REQUIRED
+Great to meet you!
+Tell us a bit about your job so we can cover the topics you find most relevant.
+What is your job level?
+REQUIRED
+Which of these most closely describes your job role?
+REQUIRED
+How many employees are in the organization you work with?
+REQUIRED
+What option best describes the type of organization you work for?
+REQUIRED
+Which of the following best describes your organization's primary industry?
+REQUIRED
+LINKEDIN PROFILE URL
+Welcome!
+We’re so glad you’re here. You can expect all the best TNS content to arrive Monday through Friday to keep you on top of the news and at the top of your game.
+What’s next?
+Check your inbox for a confirmation email where you can adjust your preferences and even join additional groups.
+Follow TNS on your favorite social media networks.
+Become a TNS follower on LinkedIn.
+Check out the latest featured and trending stories while you wait for your first TNS newsletter.
+PREV
+1 of 2
+NEXT
+VOXPOP
+As a JavaScript developer, what non-React tools do you use most often?
+✓
+Angular
+0%
+✓
+Astro
+0%
+✓
+Svelte
+0%
+✓
+Vue.js
+0%
+✓
+Other
+0%
+✓
+I only use React
+0%
+✓
+I don't use JavaScript
+0%
+Thanks for your opinion! Subscribe below to get the final results, published exclusively in our TNS Update newsletter:
+NEW! Try Stackie AI
+ARCHITECTURE
+Cloud Native Ecosystem   Containers   Databases   Edge Computing   Infrastructure as Code   Linux   Microservices   Open Source   Networking   Storage
+ENGINEERING
+AI   AI Engineering   API Management   Backend development   Data   Frontend Development   Large Language Models   Security   Software Development   WebAssembly
+OPERATIONS
+AI Operations   CI/CD   Cloud Services   DevOps   Kubernetes   Observability   Operations   Platform Engineering
+PROGRAMMING
+C++   Developer tools   Go   Java   JavaScript   Programming Languages   Python   Rust   TypeScript
+CHANNELS
+Podcasts   Ebooks   Events   Webinars   Newsletter   TNS RSS Feeds
+THE NEW STACK
+About / Contact   Sponsors   Advertise With Us   Contributions
+PODCASTS EBOOKS EVENTS WEBINARS NEWSLETTER CONTRIBUTE
+ARCHITECTURE   ENGINEERING   OPERATIONS   PROGRAMMING
+Cloud Native Ecosystem   Containers   Databases   Edge Computing   Infrastructure as Code   Linux   Microservices   Open Source   Networking   Storage
+Kubernetes v1.37 brings 67 enhancements. Which matter for operators?
+Sep 11th 2026 1:40pm, by   Bill Doerrfeld
+Greptile, Cursor, and Devin agree that agents should run their code. What they run it against matters.
+Jun 27th 2026 11:00am, by   Arjun Iyer
+Agentic development hinges on verification. For cloud-native software, that is a runtime problem.
+Jun 11th 2026 10:00am, by   Arjun Iyer
+Vendor neutrality isn’t magic: A hard look at the OpenTelemetry ecosystem
+May 29th 2026 10:00am, by   Adriana Villela and Josh Lee
+How Jaeger hit 8.6× compression on 10 million spans with ClickHouse
+May 24th 2026 11:00am, by   Mahad Zaryab
+Your container runs. Everything around it shouldn't be your problem.
+Aug 29th 2026 11:00am, by   Satej Sawant
+Your container images are unsigned. In the AI era, that's a ticking time bomb.
+Aug 14th 2026 10:00am, by   Uma Sridharan
+Pulling multi-gigabyte container images in seconds on Amazon EKS
+Aug 10th 2026 12:00pm, by   Sri Saran Balaji Vellore Rajakumar and Neelendra Bhandari
+Why a five-minute sniff test is your secret supply chain defense
+Jul 9th 2026 12:00pm, by   Christian Dupuis
+AWS can now mathematically prove your VMs are isolated
+Jun 10th 2026 12:46pm, by   Frederic Lardinois
+Want to scale AI agents without breaking anything? Retrieval engineering is the answer.
+Sep 3rd 2026 11:38am, by   Alex Wilhelm
+When agents build, deploy, and maintain, persistence becomes the hard problem
+Sep 1st 2026 10:00am, by   Max Liu
+When AI agent traces become application data
+Aug 26th 2026 9:00am, by   Manveer Chawla
+“You can rent a feature, but you can’t rent a foundation”: why MotherDuck bought the startup already powering its data pipelines
+Aug 25th 2026 9:00am, by   Paul Sawers
+Why real-time AI at scale is so hard
+Aug 23rd 2026 12:00pm, by   Felipe Cardeneti Mendes
+SpaceX designed an orbital Vera Rubin. Radiation comes next.
+Aug 31st 2026 2:55pm, by   Steven J. Vaughan-Nichols
+Kubernetes at the edge has hit a wall. Fleet management is the way through.
+Aug 20th 2026 9:00am, by   Arvind Bhoj and Aarthi Mahesh
+Agentic AI has a latency problem that more compute won't solve
+Aug 18th 2026 12:58pm, by   Jon Alexander
+Google Gemma 4 12B nearly matches 26B benchmarks — and runs on your laptop
+Jun 4th 2026 3:30pm, by   Meredith Shubel
+How to get operational data off the factory floor without creating an IT breach
+Jun 3rd 2026 3:55pm, by   Alex Wilhelm
+Shai-Hulud: Whoever controls your package registry controls your pipeline
+Aug 31st 2026 12:00pm, by   Zeen Rachidi
+DNS is infrastructure. It’s time to manage it that way.
+Jul 30th 2026 11:00am, by   Venus Kohli
+Why Terraform is green when your cloud is broken
+Apr 28th 2026 9:00am, by   Joe Karlsson
+The one Slack message that proved our elite engineering team was flying blind
+Apr 26th 2026 11:00am, by   Joe Karlsson
+The operational gap is real, and it's getting wider
+Mar 26th 2026 8:00am, by   Yevgeny Pats
+OpenAI's ChatGPT/Codex desktop app is now on Linux
+Aug 11th 2026 1:53pm, by   Frederic Lardinois
+Linux creator Linus Torvalds tells AI haters to walk away from Linux, or go fork it
+Jul 16th 2026 11:15am, by   Adrian Bridgwater
+Why Linux creator Linus Torvalds gets angry hearing "99% of code is AI"
+May 29th 2026 10:34am, by   B. Cameron Gain
+Sparky Linux 9 brings a rolling release to Debian
+Mar 30th 2026 8:00am, by   Jack Wallen
+Edera spent years calling KVM less secure. Here's why it changed its mind.
+Mar 25th 2026 2:22pm, by   Steven J. Vaughan-Nichols
+Your merge gate was a compromise. Coding agents are making it a liability.
+Jul 11th 2026 1:00pm, by   Arjun Iyer
+Tetrate launches open source marketplace to simplify Envoy adoption
+Mar 11th 2026 10:52am, by   Adrian Bridgwater
+OpenTelemetry roadmap: Sampling rates and collector improvements ahead
+Feb 24th 2026 11:00am, by   B. Cameron Gain
+Merging To Test Is Killing Your Microservices Velocity
+Dec 16th 2025 7:00am, by   Arjun Iyer
+IBM’s Confluent Acquisition Is About Event-Driven AI
+Dec 11th 2025 6:00am, by   Joab Jackson
+"Same mission, bigger stage": OpenAI hires Git AI founders to help Codex prove its ROI
+Sep 12th 2026 10:46am, by   Paul Sawers
+AWS open-sources Pizza Bot: email-style inbox for background AI agents
+Sep 10th 2026 6:54pm, by   Paul Sawers
+K2 Horizon just shipped as six new fully open models — developers aren't fully convinced
+Sep 9th 2026 8:00am, by   Adrian Bridgwater
+"Hugging Face will remain an open platform": Nvidia strikes $12.9B deal for the 'GitHub of AI'
+Sep 3rd 2026 1:52pm, by   Paul Sawers
+Nvidia PAIR lets you put your idle Macs and PCs to work for AI agents
+Sep 3rd 2026 12:00pm, by   Frederic Lardinois
+Why your KubeVirt VMs can’t move between clusters — and how EVPN fixes it
+Aug 8th 2026 10:00am, by   Miguel Duarte Barroso
+DNS is infrastructure. It’s time to manage it that way.
+Jul 30th 2026 11:00am, by   Venus Kohli
+From intent to enforcement: Lessons from operating Kubernetes controllers at scale
+Jul 17th 2026 8:00am, by   Sri Saran Balaji Vellore Rajakumar and Jayanth Varavani
+What happens when your VPN meets 200 AI agents
+Jul 14th 2026 2:53pm, by   Alex Wilhelm
+Cloudflare wants to build the economic layer of the AI web
+Jul 1st 2026 4:10pm, by   Amanda Caswell
+When AI agent traces become application data
+Aug 26th 2026 9:00am, by   Manveer Chawla
+Why Postgres wants NVMe on the hot path, and S3 everywhere else
+Apr 17th 2026 9:00am, by   Alasdair Brown
+Scaling Btrfs to petabytes in production: a 74% cost reduction story
+Mar 18th 2026 5:00am, by   Motiejus Jakštys
+What is KubeVirt and why it’s growing
+Mar 17th 2026 9:00am, by   Tiago Castro
+S3 is the new network: Rethinking data architecture for the cloud era
+Feb 2nd 2026 4:00am, by   Max Liu
+AI   AI Engineering   API Management   Backend development   Data   Frontend Development   Large Language Models   Security   Software Development   WebAssembly
+"Same mission, bigger stage": OpenAI hires Git AI founders to help Codex prove its ROI
+Sep 12th 2026 10:46am, by   Paul Sawers
+AWS open-sources Pizza Bot: email-style inbox for background AI agents
+Sep 10th 2026 6:54pm, by   Paul Sawers
+"Six tools, one harness": Salesforce loops together a six-pack of favorites
+Sep 10th 2026 4:03pm, by   Adrian Bridgwater
+GPT Images 2.5 promises edits that leave the rest of your image alone
+Sep 10th 2026 3:46pm, by   Meredith Shubel
+Mistral wants open-weight AI to compete at the frontier. It just raised $3.5 billion to do it.
+Sep 10th 2026 3:37pm, by   Meredith Shubel
+The AI-native SDLC won't be one process
+Sep 12th 2026 10:00am, by   Anirudh Ramanathan
+OpenAI split a voice model's brain. Then one team deleted 23,000 lines of code.
+Sep 10th 2026 4:08pm, by   Amanda Caswell
+Shopify spent years on React Native — then rebuilt everything in 12 weeks
+Sep 10th 2026 3:46pm, by   Amanda Caswell
+Fable 5.1 vs. Fable 5: Results on a real-world budget, not the spec sheet
+Sep 10th 2026 10:00am, by   Jessica Wachtel
+47,000 job listings reveal the engineering roles that AI is creating
+Sep 10th 2026 9:09am, by   Jennifer Riggins
+Anthropic's new Files API vs. pasting: It will save you time, but it won’t save you money.
+Aug 27th 2026 9:00am, by   Jessica Wachtel
+Five European companies just agreed to buy AI compute that doesn't exist yet
+Aug 13th 2026 10:31am, by   Amanda Caswell
+Designing APIs for agents
+Aug 1st 2026 10:00am, by   Yan Xie, Virat Patel and Albert Chang
+OpenAI slashes API costs amid rising global competition
+Jul 30th 2026 3:28pm, by   Amanda Caswell
+MCP’s biggest update removes the machinery many servers were built around
+Jul 26th 2026 12:00pm, by   Janakiram MSV
+Personalization is a ranking problem — architecture makes it work
+Jul 23rd 2026 12:00pm, by   Jenny Morris
+Can prompt caching tame RAG costs without sacrificing accuracy?
+Jul 23rd 2026 9:00am, by   Emmanuel Akita
+How async processing hides latency and improves responsiveness
+Jul 12th 2026 1:00pm, by   Pekka Enberg
+Why PHP performance keeps getting bumped from the roadmap
+May 6th 2026 10:00am, by   Matthew Weier O’Phinney
+Why Postgres wants NVMe on the hot path, and S3 everywhere else
+Apr 17th 2026 9:00am, by   Alasdair Brown
+"Six tools, one harness": Salesforce loops together a six-pack of favorites
+Sep 10th 2026 4:03pm, by   Adrian Bridgwater
+Polars 2.0 pre-release comes with a 5x speed boost — but it could change row order
+Sep 6th 2026 9:30am, by   Meredith Shubel
+Google's new forecasting model beats everyone. You can't use it at work (yet).
+Aug 31st 2026 3:41pm, by   Frederic Lardinois
+Observability has a data problem. AI is about to make it worse.
+Aug 26th 2026 4:08pm, by   Will Kelly
+Modus's operandi: To give AI agents just the right amount of context
+Jul 29th 2026 9:00am, by   Paul Sawers
+Runway wants to generate software as you use it. Solaris is its first step.
+Sep 1st 2026 3:44pm, by   Meredith Shubel
+Astro's GitHub issue backlog is heading to zero for the first time in 5 years. Now Cloudflare is open-sourcing the tool that did it.
+Aug 4th 2026 9:00am, by   Paul Sawers
+Your social login buttons run on third-party cookies. FedCM doesn't.
+Jul 2nd 2026 10:00am, by   Jeff Hickman
+Anthropic overhauled Claude Design to fix the handoff. A designer and an engineer disagree on whether it worked.
+Jun 19th 2026 9:35am, by   Meredith Shubel
+Google wants to make the web agent-ready
+May 19th 2026 1:45pm, by   Frederic Lardinois
+OpenAI split a voice model's brain. Then one team deleted 23,000 lines of code.
+Sep 10th 2026 4:08pm, by   Amanda Caswell
+Fable 5.1 vs. Fable 5: Results on a real-world budget, not the spec sheet
+Sep 10th 2026 10:00am, by   Jessica Wachtel
+Claude performed best on a new benchmark for 'agents that build agents'. But it passed fewer than a quarter of the tests.
+Sep 9th 2026 4:14pm, by   Paul Sawers
+Building trust in agentic RAG starts with evidence
+Sep 5th 2026 11:00am, by   Jeremy Daly
+"Sorry for the messy rollout": OpenAI launches GPT-6 Astra to most paying users a day after its unveiling
+Sep 4th 2026 7:42pm, by   Amanda Caswell
+Why MCP security is about permissions overhaul
+Sep 12th 2026 11:00am, by   Mohit Bansal and Topher Chung
+Jacob Coxon warns AI could kill us all. Anthropic’s own report exposes safety gaps.
+Sep 12th 2026 7:00am, by   Matthew Burns
+“Valuable warning shots”: How Anthropic now views Claude’s cyber incidents
+Sep 10th 2026 3:54pm, by   Meredith Shubel
+Researchers found that 1 in 5 MCP access policies came back broken or missing
+Sep 10th 2026 11:00am, by   Shawn Petty
+AI floods security teams with flaws — business context sets priorities
+Sep 10th 2026 8:00am, by   Megan Carnegie
+OpenAI's safety system is already cutting off API responses mid-task
+Sep 11th 2026 1:52pm, by   Amanda Caswell
+Shopify spent years on React Native — then rebuilt everything in 12 weeks
+Sep 10th 2026 3:46pm, by   Amanda Caswell
+OpenAI gave an AI the power to block its own engineers' code
+Sep 9th 2026 3:53pm, by   Amanda Caswell
+Anthropic promised 20x more usage. Then developers hit a weekly ceiling.
+Sep 8th 2026 6:16pm, by   Amanda Caswell
+Claude Fable 5.1 vs. Fable 5: On real work, I couldn't tell them apart.
+Sep 5th 2026 11:00am, by   Jessica Wachtel
+Edge-forward: Akamai eyes sweet spot between centralized & decentralized AI inference
+Apr 1st 2026 7:00am, by   Adrian Bridgwater
+WebAssembly is now outperforming containers at the edge
+Mar 29th 2026 9:00am, by   B. Cameron Gain
+WebAssembly could solve AI agents' most dangerous security gap
+Mar 24th 2026 9:01am, by   B. Cameron Gain
+How WebAssembly plugins simplify Kubernetes extensibility
+Mar 3rd 2026 2:00pm, by   B. Cameron Gain
+WebAssembly is everywhere. Here's how it works
+Feb 25th 2026 11:00am, by   Jessica Wachtel
+AI Operations   CI/CD   Cloud Services   DevOps   Kubernetes   Observability   Operations   Platform Engineering
+Red Hat AI 3.5 tackles the GPU queue that can stall AI pilots
+Sep 10th 2026 1:01pm, by   Adrian Bridgwater
+Nvidia and Palantir fine-tune a 30B Nemotron model for Nvidia's supply chain. It beats a model 18 times its size.
+Sep 10th 2026 5:00am, by   Paul Sawers
+How much control should AI get? A CISO roundtable takes on SOC autonomy
+Sep 9th 2026 11:38am, by   Carly Page
+DeepSeek is hiring 150 engineers, and none of them will touch a model
+Sep 8th 2026 3:01pm, by   Amanda Caswell
+AI agents are creating more work, not less — and OpenAI's own numbers back it up
+Sep 7th 2026 3:05pm, by   Amanda Caswell
+Stop AI code sprawl before it destroys your software design
+Sep 10th 2026 8:30am, by   Emmanuel Akita
+AI broke code review. Two experts disagree on what replaces it.
+Sep 8th 2026 11:35am, by   TNS Staff
+Shai-Hulud: Whoever controls your package registry controls your pipeline
+Aug 31st 2026 12:00pm, by   Zeen Rachidi
+JetBrains told everyone to patch. It didn't patch itself.
+Aug 28th 2026 4:51pm, by   Amanda Caswell
+The npm attack that turned provenance attestations into camouflage
+Aug 7th 2026 2:31pm, by   Amanda Caswell
+OpenAI’s researchers burned $7,000 a day on AI agents — now it’s opening the floodgates
+Sep 11th 2026 5:27pm, by   Amanda Caswell
+AI floods security teams with flaws — business context sets priorities
+Sep 10th 2026 8:00am, by   Megan Carnegie
+MCP was supposed to solve the agent tooling problem. It missed a step.
+Aug 31st 2026 4:04pm, by   Amanda Caswell
+JetBrains told everyone to patch. It didn't patch itself.
+Aug 28th 2026 4:51pm, by   Amanda Caswell
+What happens to your indexed data when Mistral flips the switch?
+Aug 18th 2026 4:07pm, by   Amanda Caswell
+The AI-native SDLC won't be one process
+Sep 12th 2026 10:00am, by   Anirudh Ramanathan
+Harness rebuilt its Git repository for nonstop AI agent traffic
+Sep 9th 2026 7:00am, by   Frederic Lardinois
+AI broke code review. Two experts disagree on what replaces it.
+Sep 8th 2026 11:35am, by   TNS Staff
+Your container runs. Everything around it shouldn't be your problem.
+Aug 29th 2026 11:00am, by   Satej Sawant
+One pull to wipe them all
+Aug 23rd 2026 10:00am, by   Zeen Rachidi
+Kubernetes v1.37 brings 67 enhancements. Which matter for operators?
+Sep 11th 2026 1:40pm, by   Bill Doerrfeld
+Cut GPU inference cold start from 8 minutes to less than a minute
+Sep 3rd 2026 2:30pm, by   Sajjan Gundapuneedi
+Kubernetes at the edge has hit a wall. Fleet management is the way through.
+Aug 20th 2026 9:00am, by   Arvind Bhoj and Aarthi Mahesh
+AWS deprecated this EKS auth method. 81% of clusters still run it.
+Aug 19th 2026 2:59pm, by   Yannick Struyf and Aarthi Mahesh
+Pulling multi-gigabyte container images in seconds on Amazon EKS
+Aug 10th 2026 12:00pm, by   Sri Saran Balaji Vellore Rajakumar and Neelendra Bhandari
+Jacob Coxon warns AI could kill us all. Anthropic’s own report exposes safety gaps.
+Sep 12th 2026 7:00am, by   Matthew Burns
+How to find failures without drowning in tracing data
+Sep 3rd 2026 4:17pm, by   Alex Wilhelm
+Anthropic's Claude failures have made agent observability a security priority
+Sep 2nd 2026 4:12pm, by   Adrian Bridgwater
+Observability has a data problem. AI is about to make it worse.
+Aug 26th 2026 4:08pm, by   Will Kelly
+How telemetry pipelines keep AI agent costs under control
+Aug 25th 2026 3:01pm, by   Megan Carnegie
+How to find failures without drowning in tracing data
+Sep 3rd 2026 4:17pm, by   Alex Wilhelm
+GitHub now sees 2.9 billion commits a month -- and it can't keep up
+Aug 20th 2026 5:37pm, by   Frederic Lardinois
+Kubernetes at the edge has hit a wall. Fleet management is the way through.
+Aug 20th 2026 9:00am, by   Arvind Bhoj and Aarthi Mahesh
+DNS is infrastructure. It’s time to manage it that way.
+Jul 30th 2026 11:00am, by   Venus Kohli
+5 steps to build great service architecture and operational resilience
+Jul 25th 2026 12:00pm, by   Debora Cambe
+The AI-native SDLC won't be one process
+Sep 12th 2026 10:00am, by   Anirudh Ramanathan
+Red Hat AI 3.5 tackles the GPU queue that can stall AI pilots
+Sep 10th 2026 1:01pm, by   Adrian Bridgwater
+After nine years as HashiCorp CEO, Dave McJannet now wants to "unblock" enterprise AI agents
+Sep 8th 2026 8:59am, by   Paul Sawers
+Your agent context needs a development lifecycle
+Aug 31st 2026 9:00am, by   Ankit Jain and Patrick Debois
+The 3 roles AI agents play in your developer platform
+Aug 29th 2026 9:00am, by   Matar Peles
+C++   Developer tools   Go   Java   JavaScript   Programming Languages   Python   Rust   TypeScript
+Open source USearch library jumpstarts ScyllaDB vector search
+Feb 5th 2026 12:00pm, by   Jelani Harper
+AWS WAF vs. Google Cloud Armor: A Multicloud Security Showdown
+Nov 25th 2025 10:00am, by   Advait Patel
+Goodbye Dashboards: Agents Deliver Answers, Not Just Reports
+Nov 23rd 2025 9:00am, by   Ketan Karkhanis
+Rust vs. C++: a Modern Take on Performance and Safety
+Oct 22nd 2025 2:00pm, by   Zziwa Raymond Ian
+Building a Real-Time System Monitor in Rust Terminal
+Oct 15th 2025 7:05am, by   Tinega Onchari
+"Same mission, bigger stage": OpenAI hires Git AI founders to help Codex prove its ROI
+Sep 12th 2026 10:46am, by   Paul Sawers
+K2 Horizon just shipped as six new fully open models — developers aren't fully convinced
+Sep 9th 2026 8:00am, by   Adrian Bridgwater
+Harness rebuilt its Git repository for nonstop AI agent traffic
+Sep 9th 2026 7:00am, by   Frederic Lardinois
+“Twenty years of brand building simply froze in time”: How coding agents select their tools of choice
+Sep 7th 2026 8:02am, by   Adrian Bridgwater
+Polars 2.0 pre-release comes with a 5x speed boost — but it could change row order
+Sep 6th 2026 9:30am, by   Meredith Shubel
+Code that passes every test can still break the next AI agent that touches it
+Aug 12th 2026 1:00pm, by   Amanda Caswell
+Microsoft joins Google in backing Go for AI agents — OpenAI and Anthropic lag
+Jul 11th 2026 10:00am, by   Paul Sawers
+Go Experts: 'I Don't Want to Maintain AI-Generated Code'
+Sep 28th 2025 6:00am, by   David Cassel
+How To Run Kubernetes Commands in Go: Steps and Best Practices
+Jun 27th 2025 8:00am, by   Sunny Yadav
+Prepare Your Mac for Go Development
+Apr 12th 2025 7:00am, by   Damon M. Garn
+Azul wants to find your unpatched JVMs before AI does
+Jun 24th 2026 4:53pm, by   Darryl K. Taft
+Chainguard targets Java's unpatched vulnerability backlog with drop-in remediated libraries
+Jun 24th 2026 4:48pm, by   Darryl K. Taft
+Transform your AI coding agent into a deterministic Java Spring expert
+Jun 11th 2026 9:00am, by   Raquel Pau
+Spring is 23 years old. AI just made it a security emergency.
+Jun 9th 2026 2:48pm, by   Darryl K. Taft
+In the AI age, Java is more relevant than ever
+Apr 8th 2026 5:30pm, by   Mary Branscombe
+Cloudflare aqui-hires VoidZero: Did a piece of the open web just stabilize, or become more brittle?
+Jun 5th 2026 3:01pm, by   Adrian Bridgwater
+"Real maturity problems": Not every developer is thrilled with Bun after Anthropic acquisition
+May 5th 2026 1:03pm, by   Adrian Bridgwater
+TypeScript 6.0 RC arrives as a bridge to a faster future
+Mar 14th 2026 9:00am, by   Darryl K. Taft
+WebAssembly is everywhere. Here's how it works
+Feb 25th 2026 11:00am, by   Jessica Wachtel
+Wasm vs. JavaScript: Who wins at a million rows?
+Feb 22nd 2026 6:00am, by   Jessica Wachtel
+JetBrains kills Kotlin Notebook months after Microsoft's Polyglot exit. But Jupyter is doing just fine.
+Jun 29th 2026 1:59pm, by   Paul Sawers
+Trust in Rust: Foundation debuts official training to tackle steep learning curve
+Jun 25th 2026 12:30pm, by   Darryl K. Taft
+Who will maintain the web when PHP's veterans retire?
+Apr 16th 2026 2:53pm, by   Darryl K. Taft
+Will AI force code to evolve or make it extinct?
+Mar 22nd 2026 6:00am, by   David Cassel
+Java 26 lands without an LTS badge. Here's why developers should care anyway.
+Mar 18th 2026 9:35am, by   Darryl K. Taft
+Stop AI code sprawl before it destroys your software design
+Sep 10th 2026 8:30am, by   Emmanuel Akita
+Why basic RAG fails at multi-hop reasoning (and how GraphRAG fixes it)
+Aug 27th 2026 10:00am, by   Emmanuel Akita
+Nvidia's NOOA makes an agent one Python class
+Aug 4th 2026 10:02am, by   Meredith Shubel
+Spark 4.2 has a feature that could retire your vector database
+Jul 19th 2026 12:00pm, by   Amanda Caswell
+JetBrains kills Kotlin Notebook months after Microsoft's Polyglot exit. But Jupyter is doing just fine.
+Jun 29th 2026 1:59pm, by   Paul Sawers
+How AWS Lambda logs every flow across thousands of microVMs per host with eBPF and Rust
+Sep 11th 2026 8:00am, by   Prashant Kumar Singh, Kshitij Gupta and Shivendra Srivastava
+AI-generated Rust compiles perfectly. That's the scary part.
+Aug 19th 2026 3:30pm, by   Amanda Caswell
+Grok 4.5 vs. Claude Opus 4.8: Costs and what works, not the spec sheet
+Jul 20th 2026 9:38am, by   Jessica Wachtel
+Trust in Rust: Foundation debuts official training to tackle steep learning curve
+Jun 25th 2026 12:30pm, by   Darryl K. Taft
+The Rust sidecar pattern that fixes Python AI's biggest weakness
+May 14th 2026 9:00am, by   Boris Chabeda
+From clobbered drafts to real-time sync
+Apr 14th 2026 10:00am, by   David Moore
+TypeScript 6.0 RC arrives as a bridge to a faster future
+Mar 14th 2026 9:00am, by   Darryl K. Taft
+Mastra empowers web devs to build AI agents in TypeScript
+Jan 28th 2026 11:00am, by   Loraine Lawson
+Inferno Vet Creates Frontend Framework Built With AI in Mind
+Dec 10th 2025 11:00am, by   Loraine Lawson
+JavaScript Utility Library Lodash Changing Governance Model
+Nov 1st 2025 7:00am, by   Loraine Lawson
+AI Agents   /   Model Context Protocol (MCP)   /   Security
+Why MCP security is about permissions overhaul
+MCP security requires a total permissions overhaul. Discover how to secure AI agent identities, standing credentials, and access scope.
+Sep 12th, 2026 11:00am by   Mohit Bansal and Topher Chung
+A. C. for Unsplash+
+Webflow sponsored this post.
+Anthropic’s Model Context Protocol (MCP) went into production in late 2024. It spread rapidly after that.
+Since then, thousands of MCP servers have been created. Microsoft, Google, and OpenAI embraced it. The Linux Foundation took over protocol maintenance. Today, MCP is considered critical infrastructure. It sits between an AI agent and the tools and data it interacts with. Most teams implemented it the same way they implement any other integration standard. People installed it and trusted the defaults.
+The understanding that emerged in 2026 is that the problem wasn’t in the infrastructure. The problem is in the permissions below this infrastructure.
+This matters because it changes how people approach MCP security problems. A patch solves a specific problem on a particular server. The permission change requires asking a complicated question.
+“The understanding that emerged in 2026 is that the problem wasn’t in the infrastructure. The problem is in the permissions below this infrastructure.”
+Why did that particular server require access to something it never needed to be there? According to the SANS 2026 Identity Threats Survey, which surveyed more than 500 security experts, 76 percent of businesses noted an increase in non-human identities. 74 percent of businesses use AI systems that rely on standing credentials to work independently. This same survey revealed that none of the protection measures, such as approval processes, sandboxing, or logging, is used by more than 40 percent of businesses.
+Look past the individual disclosures, and the same root cause keeps showing up. In May 2025, an attacker used prompt injection against the GitHub MCP server to pull private repository data, not because the server had a bug in the traditional sense, but because the personal access token behind it was scoped far wider than the task required. Days later, a logic flaw in an Asana MCP integration allowed cross-tenant access because the permission layer never enforced the isolation boundary between customers.
+Security researchers now group it under a couple of recognizable patterns: tool poisoning, where a server’s own tool description carries hidden instructions, and the confused deputy problem, where an agent inherits more trust than the task in front of it requires.
+What a permissions redesign actually asks you to check
+The solution that keeps coming up isn’t a better scanner, but compartmentalizing access. GitHub’s Engineering Blog, which discusses developing secure remote MCP servers, suggests the following: every instance must have its own secrets for the specific task, all requests must be limited to the acting user, and authorization must be based on action rather than assumed after user authentication. Replace fixed, permanent tokens with dynamic, temporary credentials generated on the fly.
+“Replace fixed, permanent tokens with dynamic, temporary credentials generated on the fly.”
+This solution is tiered and has been working until now. In Webflow, we treat MCP integrations in the same way as we treat other third-party components with access to customer data.
+Each credential the team gives to an AI agent was probably a good idea when it was provisioned. The tough call isn’t whether that access was a good idea at the time. It’s whether it is anymore, and most teams aren’t in the habit of making it.
+Some things to consider while integrating any MCP:
+**What can this credential reach now, rather than the scope for which it was intended?** The scope of access is likely to creep. No review will be scheduled until something breaks.
+**Is authorization granted on a per-site, per-repository, or per-Workspace basis, or all or nothing?** Be leery of any integration that only provides organizational access. If an integration doesn’t give you control over scope at connection time, that’s the finding, not a footnote.
+**Does the AI agent inherit the person’s existing credentials, or create entirely new credentials that bypass those permissions?** The latter is how a GitHub personal access token can have more access to repos than the user who authorized it.
+**Does logging assign accountability for what the agent does in the same way it does for a human?** If the agent’s activities are invisible or unattributable, incident response starts at ground zero.
+**Do changes from the agent go straight into production, or do they pass through a reviewable process like draft, branch, and approval queue first?** This is just applying the security discipline the team already has around human access controls to a newer class of entity.
+Identity comes before access
+Before you can talk about what an agent is allowed to do, you have to answer a harder question: what is an agent, identity-wise? Right now the honest answer for most of the industry is “a human’s OAuth token wearing a trenchcoat.” The agent doesn’t have its own identity. It inherits the scope, the blast radius, and often the literal credential of whoever spun it up.
+That’s a problem the moment agents stop being ephemeral. Most agents today live for minutes to hours: a task starts, the agent runs, it dies. But that’s changing. We’re heading toward agents that run for weeks or months, and a thing that lives that long needs its own identity, not a borrowed one, with permissions that get stricter, not looser, as the lifespan grows.
+“Right now the honest answer for most of the industry is ‘a human’s OAuth token wearing a trenchcoat.'”
+Think of it like the difference between a contractor you bring in for an afternoon and a contingent worker embedded in your systems for a quarter. You wouldn’t give the afternoon contractor a permanent badge, and you shouldn’t give the quarter-long agent the same access as a five-minute script.
+OAuth wasn’t built for this, and it’s not just a missing feature; it’s a structural mismatch, and at root a UX failure: a consent model built for a human in the loop, applied to a process that has none.
+Its whole model assumes a human sits in front of a scope dialog and makes an informed choice, and we all know how that goes: nobody reads the scope list; they click allow. That already-shaky assumption collapses completely when there’s no human reading anything.
+The base spec has no concept of “this client is an agent” or “this grant is expected to run for six months,” just a server-set expiry after the fact. A few IETF drafts are starting to sketch a fix: binding token lifetime to a task’s actual lifecycle and tagging agents with stable identities distinct from the human who invoked them. Still, those are early-stage proposals, not deployed standard(s).
+We don’t have a clean answer for where the line sits between “short-lived task, broad-ish access” and “long-lived agent, locked down tight.” Webflow’s security team is actively working through this, and we’re comparing notes with peers across the industry rather than pretending we’ve solved it. But the framing itself matters: treat agent lifespan as a first-class input to your permission model, not an afterthought.
+Permissions aren’t a checkbox at provisioning
+A permissions redesign, a protocol update, and an identity model represent three distinct levels of the same problem. For each level to remain effective, the other two must be effective too.
+If you create a credential with the correct scope on Day One, but then no one ever verifies that the credential remains valid, your efforts were wasted. Similarly, if you develop a new protocol that finally distinguishes an agent from the human behind it, but all integrations continue to provide standing, all-or-nothing access by default, you have done little good. Neither approach addresses the deeper question at the root of both: what an agent is permitted to do should depend on how long it will exist.
+“The teams who get this right will be the teams who stopped viewing scope, identity, and lifetime as three separate evaluations, and began treating them as a single setting.”
+Right now, nearly all components of the technology stack don’t know how to ask that question, much less answer it. The teams who get this right will not be the ones who developed a more efficient scanning tool. Rather, they will be the teams who stopped viewing scope, identity, and lifetime as three separate evaluations that occur once per agent instance, and began treating them as a single setting that must be evaluated each time the agent’s function or existence changes.
+*This article was originally published on September 9, 2026, on* *webflow.com**.*
+Webflow is the agentic web marketing platform where AI and teams design, build, optimize, and publish in one governed system. Visual authoring, structured CMS, managed hosting, and developer extensibility through APIs, code components, and cloud deployments. Not just content. The full experience.
+Learn More
+The latest from Webflow
+Designing APIs for agents   Webflow MCP 2.0 is a big upgrade. Here's what it can do.   Webflow Cloud. One workspace for your site and your app. Or just the app.
+Hear more from our sponsor
+TRENDING STORIES
+Mohit Bansal is a Senior Security Engineering Leader at Webflow, where he leads programs across security operations. With 12+ years of security engineering experience across startups and larger enterprises, he specializes in scaling security programs and supply chain defenses for...
+Read more from Mohit Bansal
+Topher Chung is Webflow's Senior Director of Security, a security team leader protecting the platform and its customers. He's spent his career building security programs at Twitter, OneLogin, and Intuit.
+Read more from Topher Chung
+Webflow sponsored this post.
+SHARE THIS STORY
+TRENDING STORIES
+TNS owner Insight Partners is an investor in: OpenAI, Anthropic.
+SHARE THIS STORY
+TRENDING STORIES
+TNS DAILY NEWSLETTER Receive a free roundup of the most recent TNS articles in your inbox each day.
+The New Stack does not sell your information or share it with unaffiliated third parties. By continuing, you agree to our Terms of Use and Privacy Policy.
+ARCHITECTURE
+Cloud Native Ecosystem   Containers   Databases   Edge Computing   Infrastructure as Code   Linux   Microservices   Open Source   Networking   Storage
+ENGINEERING
+AI   AI Engineering   API Management   Backend development   Data   Frontend Development   Large Language Models   Security   Software Development   WebAssembly
+OPERATIONS
+AI Operations   CI/CD   Cloud Services   DevOps   Kubernetes   Observability   Operations   Platform Engineering
+CHANNELS
+Podcasts   Ebooks   Events   Webinars   Newsletter   TNS RSS Feeds
+THE NEW STACK
+About / Contact   Sponsors   Advertise With Us   Contributions
+roadmap.sh
+Community created roadmaps, articles, resources and journeys for developers to help you choose your path and grow in your career.
+Frontend Developer Roadmap    Backend Developer Roadmap    Devops Roadmap
+© The New Stack 2026
+Disclosures Terms of Use Advertising Terms & Conditions Privacy Policy Cookie Policy
+FOLLOW TNS

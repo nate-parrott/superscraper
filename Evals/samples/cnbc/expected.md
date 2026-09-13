@@ -26,13 +26,6 @@ While extreme, concerns about the potential for AI to cause human extinction or 
 
 Amodei said Saturday that while pausing or slowing AI development has been floated since 2023, it made "little sense" to do so at that time. He said models were not powerful enough to take action in the real world at that point, and they were also not yet capable of "significant deception, manipulation, cheating, or cyberattacks."
 
-## Read more CNBC tech news
-
-- [Apple event live updates: First foldable iPhone, new watch series expected as Ternus makes debut](https://www.cnbc.com/2026/09/09/apple-event-today-live-updates.html)
-- [Andreessen- and Thiel-backed defense startup opens U.S. missile factory as it exits stealth](https://www.cnbc.com/2026/09/09/defense-tech-covenant-anthem-missile.html)
-- [Anthropic researcher says AI has more than 10% chance of 'killing all humans' after colleague quits](https://www.cnbc.com/2026/09/09/anthropic-researcher-quits-ai-safety.html)
-- [How one hedge-fund manager built his firm to be powered entirely by AI agents](https://www.cnbc.com/2026/09/08/brian-kelly-bracket22-ai-agents.html)
-
 "I continue to believe that AI can enormously improve the quality of human life. My desire to achieve these benefits is undimmed," Amodei wrote. "But the benefits will only be achieved if we build the technology in the right way, and — so long as we use the time we gain well — it is worth taking unusually deliberate care to get it right."
 
 ### Support for a voluntary slowdown

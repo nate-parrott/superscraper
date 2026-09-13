@@ -13,9 +13,9 @@
   - `Resources/runtime.js` — the `SS` helper library injected into every extraction context. Ships with the engine (not the bundle), so keep it backward compatible.
 - `Sources/superscraper-cli/main.swift` — CLI (`scrape`, `rules`, `fetch`, `probe`, `js`, `sample`, `eval`, `bundle`, `sign-in`).
 - `Sources/SuperscraperTestbed/main.swift` — the mac testbed. "Report problem" writes JSON into `errors/`.
-- `Rules/` — the rules repository (see below). `Evals/samples/` — cached pages + expected markdown for `anyarticle`.
+- `Rules/` — the rules repository (see below). `Evals/samples/` — cached pages + expected markdown for `anyarticle` (many `expected.md` are drafts of our own output; treat as regression tests, not ground truth). `Evals/holdout/` — **hidden holdout set**: pages from sites with no rules, graded independently by an LLM (see its README). Never look at per-sample diffs there while tuning `anyarticle.js`; only run `superscraper eval --dir Evals/holdout` for the aggregate.
 - `Scripts/release.sh` — build + publish the bundle. `Scripts/probe-site.sh <url>` — one-shot look at a site.
-- `errors/` — problem reports from the testbed (url, target, rule, outcome, logs, items, user note). Check here when asked to debug.
+- `errors/` — problem reports from the testbed (url, target, rule, outcome, logs, items, user note). Check here when asked to debug ("the feedback bin"). Note the testbed bundles its own copy of `runtime.js`; after runtime changes rebuild it (`swift run SuperscraperTestbed`) or rules that use new `SS` helpers will throw.
 
 ## Rule files
 
@@ -46,6 +46,7 @@ Extractor source is compiled at runtime and may be: an async **function body** (
 - dynamic: `{url, pageUrl}` in the live page (`document` is the page). `url` is the target the user asked for; `pageUrl` is `location.href` (differs when `fetch.urlTemplate` is set — e.g. Reddit loads the subreddit page and fetches the thread JSON from inside it). Return `SS.loading()` while content is still hydrating; you may scroll/`await SS.sleep()`; keep state on `window.__ss*` between polls.
 - Return `SS.success([item, …])`, `SS.failure('why')`, `SS.needsSignIn()`, `SS.follow(url)`, `SS.loading()` (dynamic only).
 - Items: `SS.article({title, markdown, heroImage?, author?, publishedAt?, excerpt?})`, `SS.listing(items, {title?})`, `SS.comments(comments, {title?})`. Listing items: `{id, url, mainText?, secondaryText?, commentsUrl?, commentsCount?, upvotesCount?, embed?, images: [{url, size?, estSize?}], fullArticleContent?, inFeedHtml?, publishedAt?, author?}`. Comments: `{id, author?, markdown, url?, parentId?, depth?, upvotesCount?, publishedAt?}`.
+- **Ids must be stable across re-scrapes** — clients key read/seen state on them. Use the site's own identifier (feed `guid`/`id`, HN/Lobsters/Reddit/Bluesky/X post ids) or else the item's canonical URL; never derive an id from the title, position, or text, and never mint one (`Date.now()`, random). `SS.feedToListing` and `SS.itemFromLink` already do this; comments follow the same rule.
 - Hero images must not also appear at the top of the markdown — pass `dropHeroUrl` to `SS.toMarkdown` or use `SS.articleFromElement`.
 - `SS.log(...)` lines come back in `ScrapeResult.logs` (shown by `scrape -v` / `js`).
 
@@ -53,7 +54,7 @@ Extractor source is compiled at runtime and may be: an async **function body** (
 
 ## anyarticle.json
 
-`Rules/anyarticle.js` is a Readability-style scorer: strip obvious chrome → score `p/pre/td/text-div` elements (commas + length, class/role weights, link density) → pick the top container → climb through zero-text wrappers and gather sibling chunks (Condé Nast-style split bodies) → clean (unlikely classes, link-dense lists, byline blocks, duplicate title) → trim leading/trailing junk over "atomic blocks" (tag rows, "More from…", share bars, dates) → Markdown with the hero dropped → fall back to the cleaned body, then JSON-LD `articleBody`, else `failure`. Bias: keep slightly too much rather than too little. **No per-site carve-outs** — write a site rule instead. Score it with `superscraper eval` (`--write` saves `actual.md` next to each sample; `--diff` shows missing/extra words). Add samples with `superscraper sample <url> --name <n>` and correct `expected.md` by hand.
+`Rules/anyarticle.js` is a Readability-style scorer: strip obvious chrome → score `p/pre/td/text-div` elements (commas + length, class/role weights, link density) → pick the top container → climb through zero-text wrappers and gather sibling chunks (Condé Nast-style split bodies) → clean (unlikely classes, link-dense lists, byline blocks, duplicate title) → trim leading/trailing junk over "atomic blocks" (tag rows, "More from…", share bars, dates) → Markdown with the hero dropped → fall back to the cleaned body, then JSON-LD `articleBody`, else `failure`. Bias: keep slightly too much rather than too little. **No per-site carve-outs** — write a site rule instead. Score it with `superscraper eval` (`--write` saves `actual.md` next to each sample; `--diff` shows missing/extra words; `--dir Evals/holdout` for the honest number; `--extractor mercury --mercury-js <path to Reeeed's mercury.web.js>` runs Postlight Mercury through the same scorer for comparison). Mozilla Readability's `test/test-pages` can be converted into an eval dir (source.html → page.html, expected.html → text) for a large independent set — anyarticle scores ~0.94 F1 there. Add samples with `superscraper sample <url> --name <n>` and correct `expected.md` by hand (`--no-draft` skips the draft; `--text` also writes `page.txt`, the visible text, for LLM graders).
 
 ## Workflow for a new site
 
@@ -61,7 +62,7 @@ Extractor source is compiled at runtime and may be: an async **function body** (
 2. Prefer a feed (`rssUrlScheme`) → then a JSON API or static HTML → webview only when needed (Reddit, X, Instagram, paywalls). Reddit RSS is off-limits (rate limited).
 3. Iterate with `superscraper js <url> @Rules/file.js` (static) or `js --live` (dynamic); logs from `SS.log` print to stderr.
 4. `superscraper scrape <url> -t <target> -v`, then `superscraper rules` to validate everything.
-5. Sign-in rules: `signInStateChecker` runs on `loginPageUrl` in the shared data store; the testbed/app shows that page in a visible webview and polls the checker.
+5. Sign-in rules: `signInStateChecker` runs on `loginPageUrl` in the shared data store; the testbed/app shows that page in a visible webview and polls the checker. To test signed-in rules from the CLI: `superscraper sign-in https://x.com --interactive` opens a window on the CLI's persistent cookie store (WebKit's default store for the `superscraper` process — separate from the testbed app's), polls the checker and exits once signed in; `--reset` wipes that store. Then `scrape` uses those cookies.
 
 ## Misc
 

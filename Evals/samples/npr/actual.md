@@ -59,3 +59,6 @@ Tawhedi, 28, [pled guilty](https://www.justice.gov/opa/pr/afghan-national-pleads
 ### [Federal judge orders return of Venezuelan migrants deported to El Salvador under Alien Enemies Act](https://www.npr.org/2026/02/12/nx-s1-5712542/federal-judge-orders-return-of-venezuelan-migrants-deported-to-el-salvador-under-alien-enemies-act)
 
 "This landmark case, resulting in the prompt removal of this alien terrorist to her country of origin, is a win for national security and the rule of law," Blanche said.
+
+**NPR does not offer or accept money for coverage or interviews.**
+Anyone who makes such an offer or request is not an NPR employee and does not represent NPR.

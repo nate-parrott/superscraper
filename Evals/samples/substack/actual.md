@@ -2,12 +2,6 @@
 
 ![Scott Alexander's avatar](https://www.astralcodexten.com/p/fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F7b500d22-1176-42ad-afaa-5d72bc36a809_44x44.png)
 
-[Scott Alexander](https://substack.com/@astralcodexten)
-
-Sep 10, 2026
-
-**On housing prices:**
-
 > The San Franciscans at this moment, living in their rag palaces, or renting them at figures that would have sounded possible in the Arabian Nights . . . seemed more like madmen than ever. A correspondent of the New York Post gives with a half-serious fury and contempt an amusing account of the landlords of San Francisco:
 >
 > “The people of San Francisco are mad, stark mad. A dozen times or more, during the last few weeks, I have been taken by the arm by some of the millionaires — so they call themselves, I call them madmen - of San Francisco, looking wondrously dirty and out at elbows for men of such magnificent pretensions. They have dragged me about, through the mud and filth almost up to my middle, from one pine box to another, called mansion, hotel, bank, or store, as it may please the imagination, and have told me, with a sincerity that would have done credit to the Bedlamite, that these splendid structures were theirs, and they, the fortunate proprietors, were worth from two to three hundred thousand dollars a year each.”

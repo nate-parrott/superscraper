@@ -1,0 +1,11 @@
+{
+  "notes": "Quartz: Next.js RSC page streams the article body into hidden <div id=\"S:n\"> chunks (moved into place by script), so the static DOM has the body hidden and out of order; the extractor reassembles the .payload-richtext.prose blocks in id order. Listing via anyfeed (homepage advertises its feed).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?qz\\.com/[a-z0-9-]+-\\d{6}/?(?:\\?.*)?$",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractorFile": "qz__com.article.js"
+    }
+  ]
+}

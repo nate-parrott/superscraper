@@ -7,3 +7,5 @@ At the time, RubyGems described it as a “[major malicious attack](https://x.co
 The agents in this instance managed to bypass RubyGems’ email verification system to create a large number of accounts, then overwhelmed it with submissions. It then used the site’s automatic build system to remotely execute code and tried to exploit a vulnerability to steal user API keys. Though, it’s unclear if it ever succeeded.
 
 OpenAI did not immediately reply to a request for comment.
+
+**Follow topics and authors** from this story to see more like this in your personalized homepage feed and to receive email updates.

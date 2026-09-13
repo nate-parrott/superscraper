@@ -1,0 +1,11 @@
+{
+  "notes": "Vanity Fair (Conde Nast): body is split across several .body__inner-container blocks; anyarticle keeps only the first. Listing via anyfeed (homepage advertises /feed/rss).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?vanityfair\\.com/(?:[a-z-]+/)?story/[a-z0-9-]+/?(?:\\?.*)?$",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractorFile": "vanityfair__com.article.js"
+    }
+  ]
+}

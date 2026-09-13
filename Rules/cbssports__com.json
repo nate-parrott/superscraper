@@ -1,0 +1,13 @@
+{
+  "notes": "CBS Sports headlines feed (homepage does not advertise it).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?cbssports\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.cbssports.com/rss/headlines/",
+        "isFullText": false
+      }
+    }
+  ]
+}

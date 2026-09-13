@@ -2,8 +2,6 @@
 
 Apple's long-awaited foldable iPhone Duo is here, but that wasn't all we saw at this week's event, as Apple also took the wraps off of the iPhone 18 Pro and Pro Max, the Apple Watch Series 12 and Ultra 4, and the AirPods 5.
 
-![top stories 2026 09 12](https://images.macrumors.com/t/A3DQmN0u8fjb-PnLtGwTvqHHSFA=/2500x0/filters:no_upscale()/article-new/2026/09/top-stories-2026-09-12.jpg?lossy)
-
 We'll have to wait a little over a month to get our hands on the foldable iPhone Duo, but the rest of the products will be out at the end of next week. And don't forget iOS 27, macOS Golden Gate, and other software updates that will be dropping on Monday!
 
 ## Top Stories

@@ -1,7 +1,5 @@
 # Introducing automatic remediation policies with Cloudflare CASB
 
-![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M2842WCZ10Q81ZNG6FHF2FAJ.01M2842X2Z3B513P6VHC1SXMTC.png&w=3998&h=2250&f=webp&fit=cover&position=center)
-
 Today, we’re making Cloudflare CASB more powerful than ever by introducing automatic remediation policies. This means security teams can now design event-driven logic to revoke risky file shares and dispatch custom webhooks, without manual intervention.
 
 When we launched [Cloudflare CASB](https://blog.cloudflare.com/cloudflare-zero-trust-casb/), a cloud access security broker, we wanted to provide security teams complete visibility into the posture of their SaaS applications before misconfigurations became incidents. With a quick, clientless integration, CASB surfaces risks like overshared files, dormant admin keys and tokens, OAuth apps with excessive permissions — continuously, across users in the organization.
@@ -23,6 +21,8 @@ CASB policies are designed for exactly this scenario. Rather than waiting for a 
 ## How CASB policies work
 
 At their core, CASB policies are automated workflows that tell our scanning service what action to take when a new finding is detected. From there, the configured policy will tell CASB to either trigger a remediation action, send a webhook, or both. This gives organizations the flexibility to rely on native CASB remediation capabilities or their own internal automation services and communication channels — without having to take action in disparate platforms or create their own event processing system.
+
+![View of the main CASB Policies page. From this view, policies can be created, updated, and deleted.](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M284K6X2QKPHVHHQ2WPP2Z86.01M284K8VYWP9KK3HZ25R3T9NK.png&w=1430&h=792&f=webp&fit=cover&position=center)
 
 *View of the main CASB Policies page. From this view, policies can be created, updated, and deleted.*
 

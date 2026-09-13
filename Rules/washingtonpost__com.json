@@ -1,19 +1,19 @@
 {
-  "notes": "Washington Post section feeds.",
+  "notes": "Washington Post section feeds via the Arc endpoint (feeds.washingtonpost.com/rss/* returns 503). Articles are paywalled: static fetch yields only the first ~3 paragraphs.",
   "rules": [
     {
       "urlRegex": "^https?://(?:www\\.)?washingtonpost\\.com/?(?:\\?.*)?$",
       "target": "stories_list",
       "rssUrlScheme": {
-        "urlTemplate": "https://feeds.washingtonpost.com/rss/national",
+        "urlTemplate": "https://www.washingtonpost.com/arcio/rss/category/national/",
         "isFullText": false
       }
     },
     {
-      "urlRegex": "^https?://(?:www\\.)?washingtonpost\\.com/([\\w-]+)/?(?:\\?.*)?$",
+      "urlRegex": "^https?://(?:www\\.)?washingtonpost\\.com/(national|politics|world|business|technology|sports|opinions|lifestyle|entertainment|climate-environment|health|style)/?(?:\\?.*)?$",
       "target": "stories_list",
       "rssUrlScheme": {
-        "urlTemplate": "https://feeds.washingtonpost.com/rss/$1",
+        "urlTemplate": "https://www.washingtonpost.com/arcio/rss/category/$1/",
         "isFullText": false
       }
     }

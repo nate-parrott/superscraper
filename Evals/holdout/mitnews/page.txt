@@ -1,0 +1,179 @@
+Skip to content ↓
+Massachusetts Institute of Technology
+MIT Top Menu↓
+- Education
+- Research
+- Innovation
+- Admissions + Aid
+- Campus Life
+- News
+- Alumni
+- About MIT
+Search MIT
+Search websites, locations, and people
+Suggestions or feedback?
+MIT News | Massachusetts Institute of Technology - On Campus and Around the world
+Subscribe to MIT News newsletter
+Browse
+Enter keywords to search for news articles:
+Browse By
+Topics
+View All →
+Explore:
+- Machine learning
+- Sustainability
+- Startups
+- Black holes
+- Classes and programs
+Departments
+View All →
+Explore:
+- Aeronautics and Astronautics
+- Brain and Cognitive Sciences
+- Architecture
+- Political Science
+- Mechanical Engineering
+Centers, Labs, & Programs
+View All →
+Explore:
+- Abdul Latif Jameel Poverty Action Lab (J-PAL)
+- Picower Institute for Learning and Memory
+- Media Lab
+- Lincoln Laboratory
+Schools
+- School of Architecture + Planning
+- School of Engineering
+- School of Humanities, Arts, and Social Sciences
+- Sloan School of Management
+- School of Science
+- MIT Schwarzman College of Computing
+View all news coverage of MIT in the media →
+Listen to audio content from MIT News →
+Subscribe to MIT newsletter →
+Close
+Breadcrumb
+1. MIT News
+2. Lifesaving Lincoln Laboratory device wins 2026 Excellence in Technology Transfer Award
+Lifesaving Lincoln Laboratory device wins 2026 Excellence in Technology Transfer Award
+The handheld catheterization device AI-GUIDE, created by Lincoln Laboratory and Massachusetts General Hospital, promises improved health outcomes for injured service members and civilians.
+Erin Lee | Lincoln Laboratory
+Publication Date:
+September 11, 2026
+Press Inquiries
+Press Contact:
+David
+R.
+Granchelli
+Email:
+granchelli@ll.mit.edu
+Phone:
+781-981- 4204
+MIT Lincoln Laboratory
+Close
+Caption:
+The handheld AI-GUIDE device, along with an orange guidewire cartridge
+Credits:
+Photo courtesy of Lincoln Laboratory.
+The Federal Laboratory Consortium (FLC) selected AI-GUIDE, a medical device developed by MIT Lincoln Laboratory and Massachusetts General Hospital (MGH), for its 2026 Excellence in Technology Transfer Award. This award recognizes federal laboratories and collaborators who have accomplished outstanding work in the process of transferring technology. With funding from the U.S. Army's Combat Casualty Care Research Program (CCC), Lincoln Laboratory and MGH developed AI-GUIDE and are in the process of transferring the prototype to the startup company AutonomUS Medical Technologies, Inc.
+"This recognition reflects what effective technology transfer looks like — aligning the Army's operational need with Mass General's clinical expertise and Lincoln Laboratory's engineering capabilities to deliver a solution with a clear path to impact. The transition to AutonomUS underscores how strong partnerships can carry a technology from development into real-world adoption," says Asha Rajagopal, Lincoln Laboratory's chief technology transfer officer.
+AI-GUIDE's transition to industry promises improved health outcomes for injured service members and civilians. Unlike ultrasound devices typically found in hospitals, AI-GUIDE is small and portable, making it ideal for use in pre-hospital settings. Pairing custom-developed AI software with commercial handheld ultrasound technology, AI-GUIDE helps the user insert a guidewire and catheter into a patient's blood vessel. This capability is especially important for U.S. military medics, who must keep injured soldiers alive in the field — sometimes for days — before they can be evacuated to a hospital. AI-GUIDE allows medics with minimal specialized training to administer medical interventions that would otherwise be impossible outside of the hospital, drastically improving patients’ chances of survival.
+The AI-GUIDE project has served as a framework for effective technology development and transfer. Within just three years, AI-GUIDE went from an idea proposed by CCC to a fully working proof-of-concept technology with its own startup company. Once the prototype was developed, clinical testing at MGH proved its viability, and Lincoln Laboratory and MGH staff then founded AutonomUS Medical Technologies to facilitate the commercialization process. With support from the MIT Technology Licensing Office, Lincoln Laboratory Technology Transfer Office, and CCC, the company secured U.S. Food and Drug Administration (FDA) Breakthrough Device Designation, a regulatory fast-track pathway that is only granted to highly innovative technologies with lifesaving potential, as well as a Small Business Innovation Research grant from the U.S. Department of the Air Force and funding from private investors, the Department of War, and the National Institutes of Health.
+These strong technology transfer collaborations are designed to streamline the transfer process, ensuring that lifesaving capabilities can be made available to military personnel and civilians as quickly as possible. While much of the initial work on vascular access has already been transferred, the AI-GUIDE team continues to develop and transition additional capabilities, including peripheral nerve block technology for trauma care and pain management. AI-GUIDE has previously been recognized with a Lincoln Laboratory Best Invention Award and an R&D 100 Award.
+"Lincoln Laboratory has a long record of transferring technology to industry. We are honored and proud to be recognized for the transfer of AI‑GUIDE and look forward to seeing the technology commercialized and saving lives in the field. This achievement reflects the strength of the partnership among the Defense Health Agency, Lincoln Laboratory, Massachusetts General Hospital, and AutonomUS Medical Technologies," says Samuel Kesner, a technical staff member in the Systems Engineering Group, who currently oversees the AI-GUIDE program at Lincoln Laboratory.
+Winning team members from the laboratory include Brian Telfer, Samuel Kesner, Lars Gjesteby, Joshua Werblin, Benjamin Roop, Alec Carruthers, Nancy DeLosa, and former Lincoln Laboratory staff members Matt Johnson (now the vice president of engineering at AutonomUS) and Laura Brattain (now an associate professor at the University of Central Florida). Asha Rajagopal, Jordan Mizerak, Melly Coronado, and Jonathan Dan supported technology transfer efforts.
+Share this news article on:
+- X
+- Facebook
+- LinkedIn
+- Reddit
+- Print
+Related Links
+- Biotechnology and Human Systems Division
+- Lincoln Laboratory
+Related Topics
+- Awards, honors and fellowships
+- Invention
+- Medical devices
+- MIT intellectual property
+- Startups
+- Industry
+- Medicine
+- Health sciences and technology
+- Artificial intelligence
+- Lincoln Laboratory
+- National Institutes of Health (NIH)
+- U.S. Armed Forces
+Related Articles
+Lincoln Laboratory honored for technology transfer of hurricane-tracking satellites
+Cybersecurity software wins a 2024 Federal Laboratory Consortium Excellence in Technology Transfer Award
+Two Lincoln Laboratory software products honored with national Excellence in Technology Transfer Awards
+Handheld surgical robot can help stem fatal blood loss
+More MIT News
+MIT Schwarzman College of Computing launches pilot to help educators teach AI across disciplines
+A weeklong summer workshop brought higher education faculty to campus to explore how AI and machine learning materials can be adapted for their classrooms.
+Read full story →
+Injectable nanodevices could provide effective treatment for drug-resistant glioblastoma
+MIT researchers show implanted nanoantennas can be activated wirelessly to kill brain cancer cells without damage to healthy tissue.
+Read full story →
+A burst of “pink noise” may lead to more restorative sleep
+Delivered at just the right time, this type of auditory stimulus can strengthen the flow of cerebrospinal fluid, which clears debris from the brain and keeps it healthy.
+Read full story →
+An electrochemical approach turns ammonia into pure hydrogen
+An MIT team has demonstrated a more efficient way to extract pure hydrogen gas from hydrogen carrier molecules.
+Read full story →
+Study predicts large disparities in access to food, water, and energy in 2050
+In some regions of the world, the poorest people may spend about 50 percent of their income on food, while the richest spend about 5 percent.
+Read full story →
+Researchers tune into Arctic under-ice sounds and test through-ice communication
+The work is part of a multiyear effort to develop a distributed sensor network for relaying data collected from this critical region.
+Read full story →
+- More news on MIT News homepage →
+More about MIT News at Massachusetts Institute of Technology
+This website is managed by the MIT News Office, part of the Institute Office of Communications.
+News by Schools/College:
+- School of Architecture and Planning
+- School of Engineering
+- School of Humanities, Arts, and Social Sciences
+- MIT Sloan School of Management
+- School of Science
+- MIT Schwarzman College of Computing
+Resources:
+- About the MIT News Office
+- MIT News Press Center
+- Terms of Use
+- Press Inquiries
+- Filming Guidelines
+- RSS Feeds
+Tools:
+- Subscribe to MIT Daily/Weekly
+- Subscribe to press releases
+- Submit campus news
+- Guidelines for campus news contributors
+- Guidelines on generative AI
+Massachusetts Institute of Technology
+MIT Top Level Links:
+- Education
+- Research
+- Innovation
+- Admissions + Aid
+- Campus Life
+- News
+- Alumni
+- About MIT
+- Join us in building a better world.
+Massachusetts Institute of Technology
+77 Massachusetts Avenue, Cambridge, MA, USA
+Recommended Links:
+- Visit
+- Map (opens in new window)
+- Events (opens in new window)
+- People (opens in new window)
+- Careers (opens in new window)
+- Contact
+- Privacy
+- Accessibility
+- - Social Media Hub
+- MIT on X
+- MIT on Facebook
+- MIT on YouTube
+- MIT on Instagram

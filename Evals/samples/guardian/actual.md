@@ -1,5 +1,11 @@
 # Burial of King Oyo takes place in Uganda as news anchor prepares for throne
 
+*Royal guards escort the body of the late King Oyo for his burial at the Karambi Royal Tombs, in Fort Portal. Photograph: Michael Muhati/Reuters*
+
+*Royal guards escort the body of the late King Oyo for his burial at the Karambi Royal Tombs, in Fort Portal. Photograph: Michael Muhati/Reuters*
+
+*Royal guards escort the body of the late King Oyo for his burial at the Karambi Royal Tombs, in Fort Portal. Photograph: Michael Muhati/Reuters*
+
 Uganda’s King Oyo Nyimba Kabamba Iguru Rukidi IV, long the world’s youngest monarch, has been buried among the tombs of his royal forebears as ⁠his Tooro kingdom looked to put ⁠[a bitter succession battle](https://www.theguardian.com/world/2026/sep/10/uganda-king-secret-son-succession-dispute) behind ​it.
 
 Oyo’s appointed successor, the news anchor Edward Rukidi Kijanangoma, cast nine coffee berries into the grave at the Karambi Royal Tombs, marking the formal handover of power in the western Ugandan kingdom.

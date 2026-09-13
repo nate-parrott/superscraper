@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<link rel="profile" href="https://gmpg.org/xfn/11"/>
+
+	<!-- OneTrust Cookies Consent Notice start -->
+<script type="text/javascript">
+	// UPX-146: utm_consent=true in the URL means the page is served in a
+	// controlled pre-consent environment (consent already obtained outside the
+	// browser session) — OneTrust must NOT load at all: no otSDKStub request,
+	// no banner, no OneTrust cookies. The theme's own consent consumers
+	// (htlbid ads gate on C0004 via UPXOneTrustReady / OptanonActiveGroups;
+	// category-gated iframes/scripts are activated by the SDK) still need
+	// their signals, so this shim provides them for this page load only.
+	// Client-side only (VIP page cache strips/normalizes utm_* — a PHP check
+	// would poison the cache) and stateless: nothing is written, the next
+	// load without the parameter gets the default OneTrust flow.
+	var upxConsentBypass = false;
+	try {
+		upxConsentBypass = new URLSearchParams( window.location.search ).get( 'utm_consent' ) === 'true';
+	} catch ( e ) {
+		// Old browsers without URLSearchParams: default OneTrust flow.
+	}
+
+	// UPX-210: a Global Privacy Control signal is a binding opt-out that needs no
+	// interaction on our site, so it outranks utm_consent. A URL parameter cannot
+	// stand in for a consumer-specific consent record — it is forgeable, shareable
+	// and bound to no identity — so when GPC is set we fall through to the default
+	// OneTrust flow and let the CMP resolve the opt-out. Only the DOM property is
+	// readable here; the Sec-GPC request header is a server-side concern and the
+	// CMP owns it in the default flow.
+	if ( ! upxConsentBypass || upxHasGlobalPrivacyControl() ) {
+		// Default flow: load the OneTrust stub (dynamically injected so the
+		// bypass can skip it; the stub officially supports async loading).
+		(function () {
+			var upxOtStub = document.createElement( 'script' );
+			upxOtStub.id = 'onetrustcdn';
+			upxOtStub.src = 'https://cdn.cookielaw.org/scripttemplates/otSDKStub.js';
+			upxOtStub.type = 'text/javascript';
+			upxOtStub.charset = 'UTF-8';
+			upxOtStub.setAttribute( 'data-document-language', 'true' );
+			upxOtStub.setAttribute( 'data-domain-script', '018f7884-644e-7f76-8c95-f1be652481f3' );
+			document.head.appendChild( upxOtStub );
+		}());
+	} else {
+		// Bypass: emulate the fully-consented signals the theme listens for.
+		window.OptanonActiveGroups = ',C0001,C0002,C0003,C0004,';
+		window.OnetrustActiveGroups = window.OptanonActiveGroups;
+
+		// Activate category-gated resources the PHP content filters disabled
+		// (iframes src→data-src, scripts type=text/plain) — the SDK's job in
+		// the default flow.
+		document.addEventListener( 'DOMContentLoaded', function () {
+			var gatedIframes = document.querySelectorAll( 'iframe[data-src][class*="optanon-category-"]' );
+			for ( var i = 0; i < gatedIframes.length; i++ ) {
+				gatedIframes[ i ].setAttribute( 'src', gatedIframes[ i ].getAttribute( 'data-src' ) );
+			}
+			var gatedScripts = document.querySelectorAll( 'script[type="text/plain"][class*="optanon-category-"]' );
+			for ( var j = 0; j < gatedScripts.length; j++ ) {
+				var oldScript = gatedScripts[ j ];
+				var newScript = document.createElement( 'script' );
+				// Preserve every attribute except type: the Connatix player body
+				// script carries id=<holder_id> that cnx(...).render() targets —
+				// dropping it kills the .cnx-embed-holder player.
+				for ( var k = 0; k < oldScript.attributes.length; k++ ) {
+					var attr = oldScript.attributes[ k ];
+					if ( 'type' !== attr.name ) {
+						newScript.setAttribute( attr.name, attr.value );
+					}
+				}
+				newScript.type = 'text/javascript';
+				if ( ! oldScript.src ) {
+					newScript.text = oldScript.text;
+				}
+				oldScript.parentNode.replaceChild( newScript, oldScript );
+			}
+			// Late listeners (ads gate on C0004) get the ready event too;
+			// early ones are covered by their initial-groups check.
+			upxDispatchOneTrustReady( 'upx-consent-bypass' );
+		} );
+	}
+
+	function upxGetOneTrustGroups() {
+		return window.OptanonActiveGroups || window.OnetrustActiveGroups || '';
+	}
+
+	/**
+	 * UPX-210: true when the browser sends a Global Privacy Control signal.
+	 * Firefox and Brave set this by default. Available synchronously at document
+	 * start, so callers can decide before any tag request is issued.
+	 */
+	function upxHasGlobalPrivacyControl() {
+		return true === navigator.globalPrivacyControl;
+	}
+
+	function upxHasOneTrustCategory( id ) {
+		return ( ',' + upxGetOneTrustGroups() + ',' ).indexOf( ',' + id + ',' ) !== -1;
+	}
+
+	/**
+	 * UPX-210: run a callback once, as soon as a consent category is granted.
+	 *
+	 * Tags must be default-deny and request nothing until consent resolves — the
+	 * ticket requires the request never be issued, not that cookies be cleared
+	 * afterwards. Do NOT gate a late-injected tag with type="text/plain" plus an
+	 * optanon-category class instead of this: the SDK activates those only during
+	 * its own DOM scan, so a node appended after that scan is never activated and
+	 * the tag silently never loads, even for a consenting user.
+	 *
+	 * @param {string}   id       OneTrust category, e.g. 'C0004'.
+	 * @param {function} callback Invoked at most once.
+	 */
+	function upxOnConsentCategory( id, callback ) {
+		var done = false;
+
+		function upxMaybeRun() {
+			if ( done || ! upxHasOneTrustCategory( id ) ) {
+				return;
+			}
+			done = true;
+			// Infinite scroll keeps adding callers for the life of the page, so
+			// detach instead of leaving a no-op listener behind per caller.
+			document.removeEventListener( 'UPXOneTrustReady', upxMaybeRun );
+			document.removeEventListener( 'OneTrustGroupsUpdated', upxMaybeRun );
+			callback();
+		}
+
+		document.addEventListener( 'UPXOneTrustReady', upxMaybeRun );
+		document.addEventListener( 'OneTrustGroupsUpdated', upxMaybeRun );
+
+		// Consent may already be resolved (SPA navigation, returning visitor).
+		upxMaybeRun();
+	}
+
+	function upxDispatchOneTrustReady(source) {
+		document.dispatchEvent(new CustomEvent('UPXOneTrustReady', {
+			detail: {
+				source: source || 'unknown',
+				groups: upxGetOneTrustGroups()
+			}
+		}));
+	}
+
+	function OptanonWrapper() {
+		upxDispatchOneTrustReady('OptanonWrapper');
+	}
+
+	let reloadOTBannerTimeOut;
+	function reloadOTBanner() {
+
+		if(reloadOTBannerTimeOut){
+			clearTimeout(reloadOTBannerTimeOut);
+		}
+
+		var otConsentSdk = document.getElementById("onetrust-consent-sdk");
+		if (otConsentSdk) {
+			otConsentSdk.remove();
+		}
+
+		if (window.OneTrust != null) {
+			OneTrust.Init();
+			reloadOTBannerTimeOut = setTimeout(function() {
+
+				OneTrust.LoadBanner();
+				upxDispatchOneTrustReady('reloadOTBanner');
+
+				var toggleDisplay = document.getElementsByClassName("ot-sdk-show-settings");
+
+				for (var i = 0; i < toggleDisplay.length; i++) {
+					toggleDisplay[i].onclick = function(event) {
+						event.stopImmediatePropagation();
+						window.OneTrust.ToggleInfoDisplay();
+					};
+				}
+			}, 1000);
+		}
+	}
+</script>
+<!-- OneTrust Cookies Consent Notice end -->
+
+<meta name="description" content="The Eagle Rare lineup from Buffalo Trace has been slowly growing over the past few years, so we decided to taste and rank them all." />
+<meta name="keywords" content="life, alcohol, bourbon, drinks, whiskey" />
+<title>Ranking Every Bottle In The New Eagle Rare Bourbon Lineup</title>
+
+	<meta charset="UTF-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="index,follow">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@UPROXX">
+	<meta name="twitter:creator" content="@UPROXX">
+	<meta name="twitter:widgets:csp" content="on">
+	<meta name="twitter:title" content="Ranking Every Bottle In The New Eagle Rare Bourbon Lineup">
+	<meta name="google-site-verification" content="370ZQZwYhpp3OFLpudIZ11ONRN8X1ZhGglPMAFJ6GKw">
+	<meta name="qc:post" content="eagle-rare-bourbon-lineup-ranked-2026">
+	<meta name="qc:author" content="Frank Dobbins III">
+	<meta name="qc:section" content="life">
+	<meta name="qc:primary_tag" content="">
+<meta name='robots' content='max-image-preview:large' />
+		<!-- Begin Comscore Tag -->
+		<script>
+		(function () {
+			var comscoreStarted = false;
+
+			function getOneTrustGroups() {
+				return window.OptanonActiveGroups || window.OnetrustActiveGroups || '';
+			}
+
+			function hasOneTrustCategory(id) {
+				var groups = ',' + getOneTrustGroups() + ',';
+				return groups.indexOf(',' + id + ',') !== -1;
+			}
+
+			function loadComscore() {
+			if (document.getElementById('upx-comscore-loader')) {
+					return;
+				}
+
+				var accountId = '8430760';
+				var s = document.createElement('script');
+				var el = document.getElementsByTagName('script')[0];
+
+				window.COMSCORE_ACCOUNT_ID = Number(accountId);
+				window._comscore = window._comscore || [];
+				window._comscore.push({
+					c1: '2',
+					c2: accountId,
+					options: {
+						enableFirstPartyCookie: true
+					}
+				});
+				console.log('[Comscore] started', { accountId: accountId });
+
+				s.async = true;
+				s.id = 'upx-comscore-loader';
+				s.src = 'https://sb.scorecardresearch.com/cs/' + accountId + '/beacon.js';
+				el.parentNode.insertBefore(s, el);
+			}
+
+			function maybeStartComscore(source) {
+				if (comscoreStarted) {
+					return;
+				}
+
+				var groups = getOneTrustGroups();
+
+				if (!hasOneTrustCategory('C0004')) {
+					return;
+				}
+
+				comscoreStarted = true;
+				loadComscore();
+			}
+
+			document.addEventListener('UPXOneTrustReady', function (event) {
+				var source = event && event.detail && event.detail.source ? event.detail.source : 'UPXOneTrustReady';
+				maybeStartComscore(source);
+			});
+
+			document.addEventListener('OneTrustGroupsUpdated', function () {
+				maybeStartComscore('OneTrustGroupsUpdated');
+			});
+
+			if (getOneTrustGroups()) {
+				maybeStartComscore('initial-groups-check');
+			}
+		})();
+		</script>
+		<noscript>
+			<img src="https://sb.scorecardresearch.com/p?c1=2&c2=8430760&cj=1" alt="" />
+		</noscript>
+		<!-- End Comscore Tag -->
+		<link rel='preconnect' href='https://cd.connatix.com' />
+<link rel='preconnect' href='https://capi.connatix.com' />
+<link rel="alternate" type="application/rss+xml" title="UPROXX &raquo; Feed" href="https://uproxx.com/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://uproxx.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fuproxx.com%2Flife%2Feagle-rare-bourbon-lineup-ranked-2026%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://uproxx.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fuproxx.com%2Flife%2Feagle-rare-bourbon-lineup-ranked-2026%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='all-css-10' href='https://uproxx.com/_static/??-eJyFjEsKhDAQRC+kNoOLxMUwZwmmwYDphFTHz+3NLAR3roqiXj3acz8nURYlXTgyqOaSjoMcwAraWHwqhD1kvmOIQYYZ6Ojt3SCCniu/4DH5urbq/MZFA9rWmIfE+b5K0L/mF78fY601djTTBflnSFs=' type='text/css' media='all' />
+<script type="text/javascript" src="https://uproxx.com/_static/??-eJzTLy/QzcxLzilNSS3WzwKiwtLUokoopZebmaeXVayjj0+Rbm5melFiSSpUsX2uraG5hbmZgYmloUkWAK+3Iic=" ></script><link rel="https://api.w.org/" href="https://uproxx.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://uproxx.com/wp-json/wp/v2/posts/404361238" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://uproxx.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1" />
+<link rel="canonical" href="https://uproxx.com/life/eagle-rare-bourbon-lineup-ranked-2026/" />
+<link rel='shortlink' href='https://uproxx.com/?p=404361238' />
+        <style>
+        .getty.aligncenter {
+            text-align: center;
+        }
+        .getty.alignleft {
+            float: none;
+            margin-right: 0;
+        }
+        .getty.alignleft > div {
+            float: left;
+            margin-right: 5px;
+        }
+        .getty.alignright {
+            float: none;
+            margin-left: 0;
+        }
+        .getty.alignright > div {
+            float: right;
+            margin-left: 5px;
+        }
+        </style>
+        	<style>img#wpstats{display:none}</style>
+		<script type='text/javascript'>
+	if (typeof googletag === 'undefined') {
+		var googletag = googletag || {};
+		googletag.cmd = googletag.cmd || [];
+	}
+
+	// UPX-241: PHP-driven config for the ad-stack gate below. It lives out here
+	// rather than inside that IIFE so the gate stays plain JS —
+	// tests/js/htlbid-consent-gate.test.js extracts it and runs it under vm with
+	// the PHP interpolations stripped.
+	window.upxAdStack = {
+		deferred: false,
+		cssUrl: 'https://htlbid.com/v3/uproxx.com/htlbid.css'
+	};
+
+	</script>
+<script>
+(function () {
+	var htlbidStarted = false;
+
+	// UPX-241: a no-ads page boots nothing on page view — no vendor script, no
+	// PPID cookie, no Publisher Provided ID. The stack waits for the reader to
+	// scroll into a monetized article, which is what keeps the rest of the
+	// session's inventory instead of costing it to one sponsored post.
+	var config = window.upxAdStack || {};
+	var deferredBoot = config.deferred === true;
+	var deferred = deferredBoot;
+	var pendingTargeting = null;
+
+	function getOneTrustGroups() {
+		return window.OptanonActiveGroups || window.OnetrustActiveGroups || '';
+	}
+
+	function hasOneTrustCategory(id) {
+		var groups = ',' + getOneTrustGroups() + ',';
+		return groups.indexOf(',' + id + ',') !== -1;
+	}
+
+	function getOrCreatePPID() {
+		var ppid = document.cookie.replace(/(?:(?:^|.*;\s*)PPID\s*\=\s*([^;]*).*$)|^.*$/, "$1");
+		if (!ppid) {
+			ppid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+				var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+				return v.toString(16);
+			});
+			var expires = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toUTCString();
+			document.cookie = 'PPID=' + ppid + '; expires=' + expires + '; path=/';
+		}
+		return ppid;
+	}
+
+	function loadHTLBid() {
+		if (document.getElementById('htlbid-cfg')) return;
+
+		// UPX-8: the vendor stylesheet is a pre-consent request to htlbid.com, so
+		// it is no longer printed at wp_head. It arrives here with the rest of the
+		// stack, behind the same C0004 gate, on every boot.
+		if (config.cssUrl) {
+			var htlbidCss = document.createElement('link');
+			htlbidCss.rel = 'stylesheet';
+			htlbidCss.type = 'text/css';
+			htlbidCss.href = config.cssUrl;
+			document.head.appendChild(htlbidCss);
+		}
+
+		// PPID lived in front/gpt.html, which no longer renders while HTLBid is on.
+		// HTLBid drives the same googletag singleton, so queue the Publisher Provided
+		// ID here, before its script is appended, to stay ahead of enableServices().
+		window.gppid = getOrCreatePPID();
+		googletag.cmd.push(function () {
+			if (window.gppid) googletag.pubads().setPublisherProvidedId(window.gppid);
+		});
+
+		var s = document.createElement('script');
+		s.async = true;
+		s.id = 'htlbid-cfg';
+		s.src = "https://htlbid.com/v3/uproxx.com/htlbid.js";
+		document.head.appendChild(s);
+
+		window.htlbid = window.htlbid || {};
+		htlbid.cmd = htlbid.cmd || [];
+		htlbid.cmd.push(function() {
+			// front/gpt.html used to set this page-level on the shared pubads service,
+			// which meant HTLBid's own slots carried it too. gpt.html no longer renders
+			// while HTLBid is on, so set it here to keep GAM targeting unchanged.
+			htlbid.setTargeting('kembed', '1');
+			htlbid.setTargeting('is_testing', "no");
+			htlbid.setTargeting('is_home', "no");
+			htlbid.setTargeting('articleID', 404361238);
+			htlbid.setTargeting('category', "life");
+			htlbid.setTargeting('tag', ["Alcohol","bourbon","DRINKS","whiskey"]);
+			htlbid.setTargeting('topic', ["alcohol","bourbon","drinks","whiskey"]);
+			// The targeting above is this request's — on a deferred boot that is
+			// the no-ads entry page. The article that triggered the boot owns the
+			// slots layout() is about to define, so its context wins.
+			if (pendingTargeting) {
+				for (var pendingKey in pendingTargeting) {
+					htlbid.setTargeting(pendingKey, pendingTargeting[pendingKey]);
+				}
+			}
+
+			htlbid.layout();
+		});
+
+		console.log('HTLBID ready (CMP approved)');
+	}
+
+	function maybeStartAds(source) {
+		if (htlbidStarted || deferred) return false;
+
+		var groups = getOneTrustGroups();
+		console.log('CMP event:', source, groups);
+
+		if (!hasOneTrustCategory('C0004')) {
+			console.log('HTLBID blocked: advertising category C0004 not allowed');
+			return false;
+		}
+
+		htlbidStarted = true;
+		loadHTLBid();
+
+		return true;
+	}
+
+	// UPX-241: released by the infinite-scroll handler on the first monetized
+	// article to scroll into view. Consent is still checked — this lifts the
+	// no-ads hold, not the CMP gate. Returns true only when this call booted the
+	// stack, so the caller knows layout() has just defined that article's slots
+	// and no newPage() refresh is due.
+	window.upxStartAdStack = function (targeting) {
+		if (htlbidStarted) return false;
+
+		pendingTargeting = targeting || null;
+		deferred = false;
+
+		return maybeStartAds('infinite-scroll');
+	};
+
+	document.addEventListener('UPXOneTrustReady', function (event) {
+		var source = event && event.detail && event.detail.source ? event.detail.source : 'UPXOneTrustReady';
+		maybeStartAds(source);
+	});
+
+	document.addEventListener('OneTrustGroupsUpdated', function () {
+		maybeStartAds('OneTrustGroupsUpdated');
+	});
+
+	if (getOneTrustGroups()) {
+		maybeStartAds('initial-groups-check');
+	}
+})();
+</script>
+<script type="text/javascript">
+	_linkedin_partner_id = "7867906";
+	window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+	window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script>
+<script type="text/plain" class="optanon-category-C0002">
+	(function(l) {
+	if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+		window.lintrk.q=[]}
+		var s = document.getElementsByTagName("script")[0];
+		var b = document.createElement("script");
+		b.type = "text/javascript";b.async = true;
+		b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+		s.parentNode.insertBefore(b, s);
+	})(window.lintrk);
+</script>
+<noscript>
+	<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=7867906&fmt=gif" />
+</noscript>
+			<script type="text/javascript">
+				// UPX-210: AdSense is advertising (C0004). It used to load on page
+				// view, so no opt-out — manual or GPC — could stop the request.
+				upxOnConsentCategory( 'C0004', function () {
+					var adSense = document.createElement( 'script' );
+					adSense.async = true;
+					adSense.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9338557111912616';
+					adSense.crossOrigin = 'anonymous';
+					document.head.appendChild( adSense );
+				} );
+			</script>
+			<link rel="shortcut icon" type="image/png" href="https://uproxx.com/wp-content/themes/uproxx/assets/images/favicon.png" />		<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"NewsArticle","headline":"Ranking Every Bottle In The New Eagle Rare Bourbon Lineup","url":"https:\/\/uproxx.com\/life\/eagle-rare-bourbon-lineup-ranked-2026\/","dateCreated":"2026-09-11T11:55:11-04:00","description":"The newly expanded Eagle Rare lineup from Buffalo Trace is better than ever, so we decided to taste and rank them all to discover the best.","articleSection":"LIFE","creator":"Frank Dobbins III","keywords":["alcohol","bourbon","drinks","whiskey"],"datePublished":"2026-09-11T11:55:11-04:00","dateModified":"2026-09-11T11:55:11-04:00","author":{"@type":"Person","url":"https:\/\/uproxx.com\/author\/frankdobbins\/","name":"Frank Dobbins III"},"publisher":{"@type":"Organization","name":"UPROXX","url":"https:\/\/uproxx.com","logo":{"@type":"ImageObject","url":"https:\/\/uproxx.com\/wp-content\/themes\/uproxx\/assets\/images\/logo-large-b.png","width":430,"height":87}},"mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/uproxx.com\/life\/eagle-rare-bourbon-lineup-ranked-2026\/"},"thumbnailUrl":"https:\/\/uproxx.com\/wp-content\/uploads\/2026\/04\/ER-FAMILY-DEN_Frank_Image-Set_710x400.jpg?w=710","image":{"@type":"ImageObject","url":"https:\/\/uproxx.com\/wp-content\/uploads\/2026\/04\/ER-FAMILY-DEN_Frank_Image-Set_710x400.jpg?w=710","width":710,"height":400}}</script>
+		
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Ranking Every Bottle In The New Eagle Rare Bourbon Lineup" />
+<meta property="og:url" content="https://uproxx.com/life/eagle-rare-bourbon-lineup-ranked-2026/" />
+<meta property="og:description" content="The newly expanded Eagle Rare lineup from Buffalo Trace is better than ever, so we decided to taste and rank them all to discover the best." />
+<meta property="article:published_time" content="2026-09-11T15:55:11+00:00" />
+<meta property="article:modified_time" content="2026-09-11T15:55:11+00:00" />
+<meta property="og:site_name" content="UPROXX" />
+<meta property="og:image" content="https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_710x400.jpg?w=710" />
+<meta property="og:image:width" content="710" />
+<meta property="og:image:height" content="400" />
+<meta property="og:image:alt" content="" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="en_GB" />
+<meta property="fb:admins" content="680207693,2208604" />
+<meta property="fb:app_id" content="117400151618132" />
+<meta property="fb:pages" content="116548701336" />
+<meta property="article:publisher" content="https://www.facebook.com/UPROXX" />
+<meta name="twitter:text:title" content="Ranking Every Bottle In The New Eagle Rare Bourbon Lineup" />
+<meta name="twitter:image" content="https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_710x400.jpg?w=640" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- End Jetpack Open Graph Tags -->
+<style id="wp-custom-css">
+p.youtube-embed {
+	position: relative;
+	width: 100%;
+	height: 0;
+	padding-bottom:56.25%
+}
+p.youtube-embed > iframe {
+	position:absolute;
+	left:0;
+	top:0;
+  width: 100%;
+  height: 100%;
+}
+
+.postname-the-oscar-chase .page-header-title {
+	display: none;
+}
+</style>
+</head>
+<div id="page" class="site">
+
+<body class="wp-singular post-template-default single single-post postid-404361238 single-format-standard wp-embed-responsive wp-theme-uproxx sticky-header header-2025 infinite-scroll postname-eagle-rare-bourbon-lineup-ranked-2026 singular primary-category-life">
+<div id="page" class="site">
+
+	
+<div class="htlad-sw_interstitial upx-ad-placeholder sw_interstitial" data-ad-unit="sw_interstitial"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/sw_interstitial"	 data-targeting="{&quot;position&quot;:&quot;sw_interstitial&quot;}"></div>
+
+			<header id="masthead" class="site-header">
+
+			<div class="site-branding">
+				<div class="site-logo">
+			<a href="https://uproxx.com/" class="logo-link" rel="home">
+			<img src="https://uproxx.com/wp-content/themes/uproxx/assets/images/logo.svg?v=1.1.93" alt="UPROXX" />
+		</a>
+		</div>
+			</div><!-- .site-branding-container -->
+
+			
+<button class="hamburger hamburger--slider menu-toggle" aria-label="Toggle Menu" aria-controls="site-navigation" aria-expanded="false">
+	<span class="hamburger-box"><span class="hamburger-inner"></span></span>
+</button>
+<div id="site-navigation" class="site-navigation">
+			<nav class="main-navigation" aria-label="Main Menu">
+			<ul id="menu-home-menu" class="main-menu"><li id="menu-item-404282149" class="megamenu menu-item menu-item-has-children depth-0"><a target="_blank" href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1jm8G7_3Biwz5V84rqQCT3N" aria-haspopup="true" aria-expanded="false">VISIONARIES</a>
+<ul class="sub-menu nav-item-children menu-level-1 children-count-3">
+<li class="menu-item-megamenu-label">VISIONARIES</li>	<li id="menu-item-404362596" class="menu-item depth-1"><a href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1hpaax_C2WVy2yoGlOT5vBR">PERFORMANCES</a></li>
+	<li id="menu-item-404362595" class="menu-item depth-1"><a href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1iwh3Vk924aXp8-ArYSD6Wy">INTERVIEWS</a></li>
+	<li id="menu-item-404282150" class="menu-item depth-1"><a target="_blank" href="https://uproxx.com/uproxx-cover-stories/">COVERS</a></li>
+</ul>
+</li>
+<li id="menu-item-404282151" class="megamenu menu-item menu-item-has-children depth-0"><a href="#" aria-haspopup="true" aria-expanded="false">SHOWS</a>
+<ul class="sub-menu nav-item-children menu-level-1 children-count-9">
+<li class="menu-item-megamenu-label">SHOWS</li>	<li id="menu-item-404282152" class="menu-item depth-1"><a target="_blank" href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1jJ3sq4-pGLuem8GiHF3g5q"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_Sound-Check.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>Sound Check</span></a></li>
+	<li id="menu-item-404282153" class="menu-item depth-1"><a target="_blank" href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1hkF-cQupd6_Il8BhujwFlI"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_That-One-Video.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>That One Video</span></a></li>
+	<li id="menu-item-404282154" class="menu-item depth-1"><a target="_blank" href="https://www.youtube.com/playlist?list=PLOclQd__D4r_rRyQha_SpJX5_OtYyViBW"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_The-Bigger-Picture.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>The Bigger Picture</span></a></li>
+	<li id="menu-item-404282155" class="menu-item depth-1"><a target="_blank" href="https://www.instagram.com/stories/highlights/18008967350684771/"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_That-Tracks.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>That Tracks</span></a></li>
+	<li id="menu-item-404282447" class="menu-item depth-1"><a href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1gwZdtzVcc4OW1_JWfdr32q"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_Uproxx-Mics.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>UPROXX Mics</span></a></li>
+	<li id="menu-item-404282156" class="menu-item depth-1"><a target="_blank" href="https://art19.com/shows/indiecast"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_IndieCast.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>Indiecast</span></a></li>
+	<li id="menu-item-404282157" class="menu-item depth-1"><a target="_blank" href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1jr9v4gneAUzF7Q-8HuwdKL"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_How-I-Blew-Up.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>How I Blew Up</span></a></li>
+	<li id="menu-item-404282442" class="menu-item depth-1"><a href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1iuT-Wz1T4OQNXl7htb1oVT"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_Fresh-Pair.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>Fresh Pair</span></a></li>
+	<li id="menu-item-404282446" class="menu-item depth-1"><a href="https://www.youtube.com/playlist?list=PLxo7H7n2_s1jA0wIw--sx_ASjWmxKp_To"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_SHOWS_Key-Art_Sessions.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>UPROXX Sessions</span></a></li>
+</ul>
+</li>
+<li id="menu-item-404282158" class="megamenu menu-item menu-item-has-children depth-0"><a href="#" aria-haspopup="true" aria-expanded="false">MUSIC + CULTURE</a>
+<ul class="sub-menu nav-item-children menu-level-1 children-count-6">
+<li class="menu-item-megamenu-label">MUSIC + CULTURE</li>	<li id="menu-item-404282359" class="menu-item depth-1"><a href="https://www.instagram.com/uproxx"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2026/06/1x1_Featured-Brands_Uproxx.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>UPROXX</span></a></li>
+	<li id="menu-item-404282159" class="menu-item depth-1"><a target="_blank" href="https://www.instagram.com/hiphopdx"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_Featured-BrandsHIPHOP-DX.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>HIPHOPDX</span></a></li>
+	<li id="menu-item-404282160" class="menu-item depth-1"><a href="https://www.instagram.com/indiemixtape"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_Featured-BrandsINDIE-MIXTAPE.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>INDIE MIXTAPE</span></a></li>
+	<li id="menu-item-404282161" class="menu-item depth-1"><a href="https://www.instagram.com/countrymixtape"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_Featured-BrandsCOUNTRY-MIXTAPE.jpg?w=300" width="300" height="291" alt="menu-img" decoding="async" /></span><span>COUNTRY MIXTAPE</span></a></li>
+	<li id="menu-item-404282162" class="menu-item depth-1"><a target="_blank" href="https://www.instagram.com/dimemagazine/"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_Featured-BrandsDIME.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>DIME MAGAZINE</span></a></li>
+	<li id="menu-item-404282360" class="menu-item depth-1"><a href="https://www.instagram.com/uproxxlife"><span class="menu-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://uproxx.com/wp-content/uploads/2025/09/1x1_Life-Travel.jpg?w=300" width="300" height="300" alt="menu-img" decoding="async" /></span><span>LIFE/TRAVEL</span></a></li>
+</ul>
+</li>
+<li id="menu-item-404282163" class="menu-item depth-0"><a target="_blank" href="https://www.uproxx.tv">WHAT WE DO</a></li>
+<li id="menu-item-404282364" class="menu-item depth-0"><a target="_blank" href="https://www.uproxx.company/news">INSIGHTS</a></li>
+<li id="menu-item-404282164" class="menu-item menu-item-has-children depth-0"><a href="#" aria-haspopup="true" aria-expanded="false">ABOUT</a>
+<ul class="sub-menu nav-item-children menu-level-1 children-count-5">
+	<li id="menu-item-404282165" class="menu-item depth-1"><a target="_blank" rel="privacy-policy" href="https://uproxx.com/privacy/">Privacy</a></li>
+	<li id="menu-item-404282166" class="menu-item depth-1"><a target="_blank" href="https://uproxx.com/terms-of-use/">Terms</a></li>
+	<li id="menu-item-404282169" class="menu-item depth-1"><a target="_blank" href="https://uproxx.com/cookies-policy/#:~:text=We%20currently%20use%20both%20session,persistent%20cookies%20last%20for%20longer.&#038;text=Session%20cookies%20are%20deleted%20when,when%20they%20browse%20the%20website.">Cookie Policy</a></li>
+	<li id="menu-item-404282763" class="ot-sdk-show-settings menu-item depth-1"><a href="#">COOKIES SETTINGS</a></li>
+	<li id="menu-item-404357817" class="menu-item menu-item-has-children social-network depth-1"><a href="#socials" aria-haspopup="true" aria-expanded="false">Socials</a>
+	<div class="sub-menu sub-menu-socials"><ul class="social-buttons children-count-4">
+		<li id="menu-item-404357818" class="menu-item depth-2"><a href="https://www.youtube.com/uproxx">YouTube</a></li>
+		<li id="menu-item-404357819" class="menu-item depth-2"><a href="https://www.instagram.com/uproxx/">Instagram</a></li>
+		<li id="menu-item-404357820" class="menu-item depth-2"><a href="https://www.tiktok.com/@uproxx">TikTok</a></li>
+		<li id="menu-item-404357821" class="menu-item depth-2"><a href="https://www.linkedin.com/company/uproxx/">LinkedIn</a></li>
+	</ul></div>
+</li>
+</ul>
+</li>
+</ul><div class="main-menu-more"><button class="submenu-expand main-menu-more-toggle is-empty" tabindex="-1" aria-label="More" aria-haspopup="true" aria-expanded="false">&hellip;</button><ul class="sub-menu hidden-links"></ul></div>		</nav><!-- .main-navigation -->
+		</div><!-- #site-navigation -->
+
+		</header><!-- #masthead -->
+	
+	<div id="content" class="site-content">
+
+		
+	<section id="primary" class="section-primary">
+
+		
+		<div id="main" class="site-main">
+			
+<div class="htlad-leaderboard upx-ad-placeholder leaderboard" data-ad-unit="leaderboard"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/leaderboard"	 data-targeting="{&quot;position&quot;:&quot;leaderboard&quot;}"></div>
+	<div id="header-404361238" class="entry-header">
+		<div class="featured-image">	<figure class="post-thumbnail">
+		<div class="upx-component upx-image"><div class="image-holder"><img width="1024" height="450" src="https://uproxx.com/wp-content/uploads/2026/05/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg?w=1024&amp;h=450&amp;crop=1" class="attachment-article-featured size-article-featured" alt="ER FAMILY DEN_Frank_Image Set_1024x450" decoding="async" fetchpriority="high" srcset="https://uproxx.com/wp-content/uploads/2026/05/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg 1024w, https://uproxx.com/wp-content/uploads/2026/05/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg?resize=300,132 300w, https://uproxx.com/wp-content/uploads/2026/05/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg?resize=704,309 704w, https://uproxx.com/wp-content/uploads/2026/05/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg?resize=768,338 768w" sizes="(max-width: 640px) calc(100vw - 20px), (max-width: 1024px) calc(100vw - 40px), (min-width: 1025px) 1024px, 1024px" data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" /></div></div><figcaption class="wp-caption-text"><span class="wp-media-credit">Carlos Sotelo</span></figcaption>	</figure>
+	</div><h1 class="entry-title"><span>Ranking Every Bottle In The New Eagle Rare Bourbon Lineup</span></h1>		<div class="entry-meta-wrapper">
+			<div class="entry-meta">
+				<div class="byline enhanced"><a href ="https://uproxx.com/author/frank-dobbins-iii/" rel="author" aria-label="author profile"><div class="author-avatar"><img width="48" height="48" src="https://uproxx.com/wp-content/uploads/2024/03/IMG_3432.jpeg?w=48" class="avatar avatar-48 photo wp-post-image" alt="Frank Dobbins III" decoding="async" srcset="https://uproxx.com/wp-content/uploads/2024/03/IMG_3432.jpeg?w=48 1x, https://uproxx.com/wp-content/uploads/2024/03/IMG_3432.jpeg?w=96 2x" data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" /></div><span class="author-wrapper"><span class="author vcard">Frank Dobbins III</span><span class="author-title">Contributing Writer</span></span></a><span class="social-buttons"><span class="instagram-button"><a href="http://Instagram.com/BourbYourEnthusiasm" class="link-instagram" target="_blank" rel="nofollow noopener"><span><i class="icon-instagram"></i>Instagram</span></a></span><span class="twitter-button"><a href="https://twitter.com/BourbEnthusiasm" class="link-twitter" target="_blank" rel="nofollow noopener"><span><i class="icon-twitter"></i>Twitter</span></a></span></span></div><span class="entry-date"><time class="published" datetime="2026-09-11T11:55:11-04:00" data-timeago="2 days ago">September 11, 2026</time></span>			</div><!-- .entry-meta -->
+		</div>
+			</div>
+	<!-- .entry-header -->
+
+	
+	<article id="post-404361238" 
+										class="post-404361238 post type-post status-publish format-standard has-post-thumbnail category-life tag-alcohol tag-bourbon tag-drinks tag-whiskey"  data-post_id="404361238" data-title="Ranking Every Bottle In The New Eagle Rare Bourbon Lineup" data-title-fb="Ranking Every Bottle In The New Eagle Rare Bourbon Lineup" data-title-tw="Ranking every bottle in the new Eagle Rare bourbon lineup" data-excerpt="The newly expanded Eagle Rare lineup from Buffalo Trace is better than ever, so we decided to taste and rank them all to discover the best." data-url="https://uproxx.com/life/eagle-rare-bourbon-lineup-ranked-2026/" data-shorturl="https://uproxx.com/?p=404361238" data-thumb="https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_710x400.jpg?w=710" data-image-fb="https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_710x400.jpg?w=710" data-image-tw="https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_710x400.jpg?w=710" data-author="Frank Dobbins III"	>
+
+		
+		<div class="grid-area">
+			<div class="entry-content">
+					<div class="post-page" data-page="1">
+		<p><figure id="attachment_404361241" class="wp-caption aligncenter"><img data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" loading="lazy" decoding="async" src="https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg?w=704" alt="" width="704" height="309" class="size-medium wp-image-404361241" srcset="https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg 1024w, https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg?resize=300,132 300w, https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg?resize=704,309 704w, https://uproxx.com/wp-content/uploads/2026/04/ER-FAMILY-DEN_Frank_Image-Set_1024x450.jpg?resize=768,338 768w" sizes="auto, (max-width: 640px) calc(100vw - 20px), (max-width: 960px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 360px), (min-width: 1025px) 704px, 704px" /><figcaption class="wp-caption-text"><span class="wp-media-credit">Sazerac/Carlos Sotelo</span></figcaption></figure>The newly expanded Eagle Rare lineup just launched Buffalo Trace&#8217;s oldest bourbon to date, and we need to talk about it. </p>
+<p>With <a href="https://uproxx.com/life/review-eagle-rare-30-year-bourbon/" target="_blank">the addition of Eagle Rare 30</a> and previously Eagle Rare 12, the lineup has now welcomed two new age-stated expressions to Buffalo Trace&#8217;s most award-winning lineup. It&#8217;s part of a broader <a href="https://uproxx.com/life/every-weller-whiskey-power-ranked/" target="_blank">expansion of Buffalo Trace&#8217;s whiskey portfolio</a>, which has left bourbon fans eager to learn more. </p>
+<p>That&#8217;s where UPROXX comes in.</p>
+<p>I was recently treated to multiple full-lineup tastings of the Eagle Rare brand courtesy of the <a href="https://uproxx.com/life/every-bottle-of-blantons-whiskey-ranked/" target="_blank">Sazerac Company</a>, and having experienced them all in tandem twice, I&#8217;ve got plenty of thoughts. While Eagle Rare 25 was our critic&#8217;s pick for bourbon and best overall whiskey of the year in 2023, you may be wondering how it compares to the brand-new Eagle Rare 30. Similarly, Eagle Rare 10 is Buffalo Trace&#8217;s single most-awarded bourbon at reputable contests like the San Francisco World Spirits Competition, but it&#8217;s only natural to wonder how it holds up against the new Eagle Rare 12. </p>
+<p>It&#8217;s time to answer those questions, taste, and rank the full Eagle Rare lineup. </p>
+<p>Let&#8217;s get it started!</p>
+<div style="text-align: center"><strong>Also Read: The Top 5 UPROXX Whiskey Posts</strong></div>
+<ul>
+<li style="list-style-type: none">
+<ul>
+<li><strong><a href="https://uproxx.com/life/100-best-bourbons-of-2025/" target="_blank" rel="noopener">Ranking The 100 Best Bourbons Of 2025</a></strong></li>
+<li><strong><a title="" href="https://uproxx.com/life/the-50-bourbons-you-need-to-try-before-you-die-ranked/" target="_blank" rel="noopener">The 50 Bourbons You Need To Try Before You Die, Ranked</a></strong></li>
+<li><strong><a title="" href="https://uproxx.com/life/review-michters-sour-mash-celebration-2026/" target="_blank" rel="noopener">Here’s The Verdict On One Of America’s Most Expensive New Whiskeys</a> </strong></li>
+<li><strong><a title="" href="https://uproxx.com/life/the-complete-guide-to-every-bourbon-from-buffalo-trace-tasted-ranked/" target="_blank" rel="noopener"> All 42 Bourbons From Buffalo Trace, Tasted &amp; Ranked </a></strong></li>
+<li><strong><a title="" href="https://uproxx.com/life/the-24-best-collectible-bourbons/" target="_blank" rel="noopener">Breaking Down The 24 Bottles That Every Bourbon Fan Needs In Their Collection</a></strong></li>
+</ul>
+</li>
+</ul>
+	</div>
+	
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/incontent"	 data-targeting="{&quot;position&quot;:&quot;incontent&quot;}"></div>
+	<div class="post-page" data-page="2">
+		<h2>6. Eagle Rare 10-Year Single Barrel Bourbon</h2>
+<figure id="attachment_404180117" class="wp-caption aligncenter"><img data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" loading="lazy" decoding="async" class="size-medium wp-image-404180117" src="https://uproxx.com/wp-content/uploads/2024/08/Eagle-Rare.png?w=704" alt="" width="704" height="704" srcset="https://uproxx.com/wp-content/uploads/2024/08/Eagle-Rare.png 1080w, https://uproxx.com/wp-content/uploads/2024/08/Eagle-Rare.png?resize=300,300 300w, https://uproxx.com/wp-content/uploads/2024/08/Eagle-Rare.png?resize=704,704 704w, https://uproxx.com/wp-content/uploads/2024/08/Eagle-Rare.png?resize=768,768 768w, https://uproxx.com/wp-content/uploads/2024/08/Eagle-Rare.png?resize=1024,1024 1024w, https://uproxx.com/wp-content/uploads/2024/08/Eagle-Rare.png?resize=140,140 140w, https://uproxx.com/wp-content/uploads/2024/08/Eagle-Rare.png?resize=600,600 600w" sizes="auto, (max-width: 640px) calc(100vw - 20px), (max-width: 960px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 360px), (min-width: 1025px) 704px, 704px" /><figcaption class="wp-caption-text"><span class="wp-media-credit">Buffalo Trace Distillery</span></figcaption></figure>
+<p><strong>ABV: 45%</strong><br />
+<strong>Average Price: <a href="https://ocbottleshop.com/shop/product/eagle-rare-10yr/5521cef16561310003020100?option-id=2019723d4bc388a1636a0e8333f6cab54fb3b7f582d026c6e3b19cb398a6e87c" target="_blank" rel="noopener">$60</a></strong></p>
+<h3>The Whiskey:</h3>
+<p>The standard Eagle Rare is one of <a href="https://uproxx.com/life/the-complete-guide-to-every-bourbon-from-buffalo-trace-tasted-ranked/" target="_blank" rel="noopener">Buffalo Trace&#8217;s</a> most sought-after mid-shelf offerings. Aged for at least 10 years, this bourbon is essentially a single-barrel version of Buffalo Trace Bourbon, with the primary difference being that the two brands are hand-selected to cater to slightly different tastes, despite sharing the same mash bill.</p>
+<p><strong>Tasting Notes:</strong></p>
+<p><em>Nose:</em> The distinct aroma of a caramelized orange wheel joins mature oak, faint cherry notes, and vanilla frosting as the marquee players here. Because Eagle Rare is essentially a single-barrel product, your mileage may vary, but you can almost invariably expect that prototypical cherry aroma to be present with this expression.</p>
+<p><em>Palate:</em> Flavors like cherry syrup, mellow oak, and some vanilla extract are burrowed in this bourbon and reticent to greet your taste buds. The modest proof point might be the culprit here (and, again, with single-barrel bourbon, some variance in quality is to be expected), but the flavors on the palate are a bit faint despite being harmonious and enticing. </p>
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent" data-ad-provider="htlbid" data-unit="/23101112908/uproxx/life/article/incontent"></div>
+<p><em>Finish:</em> The finish here is succinct, with modest cherry syrup and vanilla pudding notes combined with oak and black pepper spice bringing a close to the show.</p>
+<p><strong>Bottom Line:</strong></p>
+<p>Eagle Rare Bourbon is one I generally love, despite the wide range in quality from bottle to bottle. While it suffers in this side-by-side comparison against its older, and at times proofier siblings, Eagle Rare 10 is still a reliably delicious single barrel bourbon that belongs in every serious enthusiast&#8217;s collection. </p>
+<h2>5. Eagle Rare 12-Year Single Barrel Bourbon</h2>
+<figure id="attachment_404279116" class="wp-caption aligncenter"><img data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" loading="lazy" decoding="async" src="https://uproxx.com/wp-content/uploads/2025/07/Screenshot-2025-07-22-at-5.02.56-PM.png?w=704" alt="" width="704" height="715" class="size-medium wp-image-404279116" srcset="https://uproxx.com/wp-content/uploads/2025/07/Screenshot-2025-07-22-at-5.02.56-PM.png 1240w, https://uproxx.com/wp-content/uploads/2025/07/Screenshot-2025-07-22-at-5.02.56-PM.png?resize=300,305 300w, https://uproxx.com/wp-content/uploads/2025/07/Screenshot-2025-07-22-at-5.02.56-PM.png?resize=704,715 704w, https://uproxx.com/wp-content/uploads/2025/07/Screenshot-2025-07-22-at-5.02.56-PM.png?resize=768,780 768w, https://uproxx.com/wp-content/uploads/2025/07/Screenshot-2025-07-22-at-5.02.56-PM.png?resize=1024,1041 1024w" sizes="auto, (max-width: 640px) calc(100vw - 20px), (max-width: 960px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 360px), (min-width: 1025px) 704px, 704px" /><figcaption class="wp-caption-text"><span class="wp-media-credit">Buffalo Trace</span></figcaption></figure>
+<p><strong>ABV: 47.5%</strong><br />
+<strong>Average Price: <a href="https://thebourbonconcierge.com/products/eagle-rare-12-year-bourbon-750ml?variant=47316813250811&amp;country=US&amp;currency=USD&amp;utm_medium=product_sync&amp;utm_source=google&amp;utm_content=sag_organic&amp;utm_campaign=sag_organic&amp;utm_term=&amp;utm_campaign=(BC)+Performance+Max+-+All+Products&amp;utm_source=adwords&amp;utm_medium=ppc&amp;hsa_acc=1265877437&amp;hsa_cam=20162018315&amp;hsa_grp=&amp;hsa_ad=&amp;hsa_src=x&amp;hsa_tgt=&amp;hsa_kw=&amp;hsa_mt=&amp;hsa_net=adwords&amp;hsa_ver=3&amp;gad_source=1&amp;gad_campaignid=20157403167&amp;gbraid=0AAAAACyDatLHyOxkSI-22SzRSH3WDOyBe&amp;gclid=CjwKCAjw-8vPBhBbEiwAoA39Wm1f3XcUhtvhygeKwSapiZvl_9IZnHihWSd3cuyKfruoEhB9mVxPLBoC76QQAvD_BwE" target="_blank">$250</a></strong></p>
+	</div>
+	
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/incontent"	 data-targeting="{&quot;position&quot;:&quot;incontent&quot;}"></div>
+	<div class="post-page" data-page="3">
+		<h3>The Whiskey:</h3>
+<p>Sporting a brand-new age statement, 2025 marked the launch of Buffalo Trace&#8217;s second addition to the Eagle Rare lineup in the past three years. Eagle Rare 12-Year Bourbon, aged for at least twelve years and receiving a bump in proof over its ten-year sibling, is the real deal. </p>
+<p><strong>Tasting Notes:</strong></p>
+<p><em>Nose:</em> On the nose, this whiskey sure passes the Eagle Rare smell test. It&#8217;s got a lot of those hallmark oak and black cherry notes that fans of the brand tend to love, but those flavors are discernibly dialed up a notch. The same can be said for the caramel and black pepper spice on the nose of this one. Everything is just a shade <em>darker</em>.</p>
+<p><em>Palate:</em> After taking a sip, the difference between this expression and Eagle Rare 10 becomes much more discernible. Not only is it a bit richer and busier on the tongue, but the texture is also noticeably more robust. In fact, the difference in mouthfeel between this and Eagle Rare 10 is pretty impressive, given that they’re only separated by 5 proof points. </p>
+<p><em>Finish:</em> Eagle Rare 12 has a medium-length finish that puts a fine point on its range of well-developed flavors. That means the black cherry, peppercorn, and oak notes all crescendo at the end of each sip. </p>
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent" data-ad-provider="htlbid" data-unit="/23101112908/uproxx/life/article/incontent"></div>
+<p><strong>Bottom Line:</strong></p>
+<p>Folks will surely grumble that what they <em>really</em> want from Buffalo Trace is more of the same, but this expression is proof that there are significant benefits to even minor tweaks. Sure, there might be errant bottles of Eagle Rare 10 that are better than Eagle Rare 12; that seems inevitable, given the variance of single-barrel bourbon. However, it’s the bump in proof that affords Eagle Rare 12 some impressive lift, texture-wise, that makes the real difference here. </p>
+<h2>4. Double Eagle Very Rare</h2>
+<figure id="attachment_404151937" class="wp-caption aligncenter"><img data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" loading="lazy" decoding="async" class="size-medium wp-image-404151937" src="https://uproxx.com/wp-content/uploads/2024/06/Double-Eagle-Very-Rare-2.png?w=542" alt="" width="542" height="785" srcset="https://uproxx.com/wp-content/uploads/2024/06/Double-Eagle-Very-Rare-2.png 542w, https://uproxx.com/wp-content/uploads/2024/06/Double-Eagle-Very-Rare-2.png?resize=300,435 300w" sizes="auto, (max-width: 640px) calc(100vw - 20px), (max-width: 960px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 360px), (min-width: 1025px) 704px, 704px" /><figcaption class="wp-caption-text"><span class="wp-media-credit">Getty Image</span></figcaption></figure>
+<p><strong>ABV: 50.5%</strong><br />
+<strong>Average Price: <a href="https://whiskeycaviar.com/products/double-eagle-very-rare-20-year-2026-straight-bourbon-whiskey-750-ml?variant=45388686459071&amp;country=US&amp;currency=USD&amp;utm_medium=product_sync&amp;utm_source=google&amp;utm_content=sag_organic&amp;utm_campaign=sag_organic&amp;gad_source=1&amp;gad_campaignid=21828928558&amp;gbraid=0AAAAABX5nuLkHb4UAyTAdPHEHq7memUp1&amp;gclid=CjwKCAjw-8vPBhBbEiwAoA39WvPHovs8ZEviQqztjO_xIJc6belJTDrL4rl6SOdEkFLDjSdwpFN7hRoCIHoQAvD_BwE" target="_blank">$3,000</a></strong></p>
+<h3>The Whiskey:</h3>
+<p>Double Eagle Very Rare, launched in 2019, used to be the most expensive whiskey in Buffalo Trace’s portfolio, with an original MSRP of $2,000. For this expression, the brand takes Eagle Rare barrels, ages them for at least 20 years, and houses the liquid in an elaborate crystal decanter featuring one eagle within the bottle and a second on the bottle&#8217;s topper.</p>
+<p><strong>Tasting Notes:</strong></p>
+<p><em>Nose:</em> It should come as no surprise that cherry can be found on the nose of this whiskey, carrying a throughline from younger expressions, but it comes across as a semi-sweet cherry liqueur with a cedar-like woodsiness bolstered by just a faint touch of honey and vanilla buttercream.</p>
+	</div>
+	
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/incontent"	 data-targeting="{&quot;position&quot;:&quot;incontent&quot;}"></div>
+	<div class="post-page" data-page="4">
+		<p><em>Palate:</em> On the palate, this whiskey is surprisingly supple, with a gentle texture that entices the flavors to seep into your tongue. Here, you&#8217;ll find more honey and candied walnut notes, with the fainter flavors of cherry juice and vanilla pod beginning to pool in the midpalate. Finally, some butterscotch and mellow oak tannins are found as this transitions to the finish, along with a faint hint of black pepper and stewed raspberry tartness.</p>
+<p><em>Finish:</em> The finish is silky with baking spices like star anise and allspice, opening the door for returning the cherry flavors, which come across at their richest here. The finish is medium to long and tapers off pleasantly thanks to an extra dollop of vanilla buttercream dusted with cinnamon.</p>
+<p><strong>Bottom Line:</strong></p>
+<p>Double Eagle Very Rare has such an ostentatious presentation that you feel immediately drawn to either lavish it in superlatives or lambast it as everything that&#8217;s wrong with bourbon today. Luckily, you can&#8217;t drink the looks. Once tasted, you&#8217;ll find that any criticism of this bourbon should be reserved for its price tag and those creeping concerns that you&#8217;ll break the elegant bottle topper. As for the whiskey itself, it&#8217;s not one for the oak-averse, but most bourbon enthusiasts will lap up this lip-smackingly delicious expression. </p>
+	</div>
+	
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/incontent"	 data-targeting="{&quot;position&quot;:&quot;incontent&quot;}"></div>
+	<div class="post-page" data-page="5">
+		<h2>3. Eagle Rare 17-Year-Old Kentucky Straight Bourbon</h2>
+<figure id="attachment_404284442" class="wp-caption aligncenter"><img data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" loading="lazy" decoding="async" src="https://uproxx.com/wp-content/uploads/2025/10/Screenshot-2025-10-08-at-10.13.50-AM.png?w=704" alt="" width="704" height="708" class="size-medium wp-image-404284442" srcset="https://uproxx.com/wp-content/uploads/2025/10/Screenshot-2025-10-08-at-10.13.50-AM.png 1251w, https://uproxx.com/wp-content/uploads/2025/10/Screenshot-2025-10-08-at-10.13.50-AM.png?resize=300,302 300w, https://uproxx.com/wp-content/uploads/2025/10/Screenshot-2025-10-08-at-10.13.50-AM.png?resize=704,708 704w, https://uproxx.com/wp-content/uploads/2025/10/Screenshot-2025-10-08-at-10.13.50-AM.png?resize=768,772 768w, https://uproxx.com/wp-content/uploads/2025/10/Screenshot-2025-10-08-at-10.13.50-AM.png?resize=1024,1030 1024w, https://uproxx.com/wp-content/uploads/2025/10/Screenshot-2025-10-08-at-10.13.50-AM.png?resize=140,140 140w" sizes="auto, (max-width: 640px) calc(100vw - 20px), (max-width: 960px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 360px), (min-width: 1025px) 704px, 704px" /><figcaption class="wp-caption-text"><span class="wp-media-credit">Buffalo Trace</span></figcaption></figure>
+<p><strong>ABV: 50.5%</strong><br />
+<strong>Average Price: <a href="https://youbooze.com/products/eagle-rare-17-year-old-kentucky-straight-bourbon-2025-release?variant=47565687619839&amp;country=US&amp;currency=USD&amp;utm_medium=product_sync&amp;utm_source=google&amp;utm_content=sag_organic&amp;utm_campaign=sag_organic&amp;tw_source=google&amp;tw_adid=&amp;tw_campaign=23601520236&amp;tw_kwdid=&amp;gad_source=1&amp;gad_campaignid=23601528453&amp;gbraid=0AAAAABjE9o6lWV96sLYlHPhDpfdQ2mt2a&amp;gclid=CjwKCAjw-8vPBhBbEiwAoA39WsB0W2CJQlOykQtv9fxqaSRNVciGAaRSEGrsRCRfD95xtbLZcPzdTxoCg_4QAvD_BwE" target="_blank">$1,900</a></strong></p>
+<h3>The Whiskey:</h3>
+<p>Bottled at 101-proof as a nod to the original Eagle Rare bottling in 1975, 2025&#8217;s Eagle Rare 17 features bourbon matured for 18 years and 4 months, making it one of the brand&#8217;s oldest expressions. It&#8217;s also the second-oldest whiskey in the 2025 Buffalo Trace Antique Collection, trailing only behind Sazerac 18. </p>
+<p><strong>Tasting Notes:</strong></p>
+<p><em>Nose:</em> On the first whiff, this whiskey is loaded with apple leather and dried black cherry notes with manuka honey, very faint oak, and some caramel. It&#8217;s a wonderful bouquet of aromas, albeit a bit restrained. </p>
+<p><em>Palate:</em> On the palate, this whiskey is more demure, but still full of flavor. It doesn’t have any punch or brashness at the tip of the tongue, instead leading you to the midpalate before the flavors blossom with dried black cherries, peppercorns, sweet leather, and honeyed black tea notes. The mouthfeel is lovely, but overall it&#8217;s just a bit tame, texturally. </p>
+<p><em>Finish:</em> The finish is a bit drying, but the sweet notes of black cherries and vanilla pod keep it interesting, with some freshly cracked black pepper notes closing things out. </p>
+<p><strong>Bottom Line:</strong></p>
+<p>This is an undeniably delicious whiskey, one that represents its age well and presents all of the flavors one expects from fully mature Eagle Rare distillate. With a stellar midpalate experience as its standout quality, this one bests Double Eagle Very Rare because it boasts a youthful juiciness that melds the best qualities of the older Eagle Rare offerings with the hallmarks of its younger whiskeys. </p>
+	</div>
+	
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/incontent"	 data-targeting="{&quot;position&quot;:&quot;incontent&quot;}"></div>
+	<div class="post-page" data-page="6">
+		<h2>2. Eagle Rare 25-Year Bourbon</h2>
+<figure id="attachment_404268694" class="wp-caption aligncenter"><img data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" loading="lazy" decoding="async" src="https://uproxx.com/wp-content/uploads/2025/05/Eagle-Rare-25-3-2.png?w=704" alt="" width="704" height="704" class="size-medium wp-image-404268694" srcset="https://uproxx.com/wp-content/uploads/2025/05/Eagle-Rare-25-3-2.png 1080w, https://uproxx.com/wp-content/uploads/2025/05/Eagle-Rare-25-3-2.png?resize=300,300 300w, https://uproxx.com/wp-content/uploads/2025/05/Eagle-Rare-25-3-2.png?resize=704,704 704w, https://uproxx.com/wp-content/uploads/2025/05/Eagle-Rare-25-3-2.png?resize=768,768 768w, https://uproxx.com/wp-content/uploads/2025/05/Eagle-Rare-25-3-2.png?resize=1024,1024 1024w, https://uproxx.com/wp-content/uploads/2025/05/Eagle-Rare-25-3-2.png?resize=140,140 140w, https://uproxx.com/wp-content/uploads/2025/05/Eagle-Rare-25-3-2.png?resize=600,600 600w" sizes="auto, (max-width: 640px) calc(100vw - 20px), (max-width: 960px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 360px), (min-width: 1025px) 704px, 704px" /><figcaption class="wp-caption-text"><span class="wp-media-credit">Buffalo Trace</span></figcaption></figure>
+<p><strong>ABV: 50.5%</strong><br />
+<strong>Average Price: <a href="https://www.hiproof.com/products/eagle-rare-25-year-old-kentucky-straight-bourbon-whiskey?variant=50341155111213&amp;country=US&amp;currency=USD&amp;utm_medium=product_sync&amp;utm_source=google&amp;utm_content=sag_organic&amp;utm_campaign=sag_organic&amp;srsltid=AfmBOoqH5zsB_nIj4I2W3l30c3cMl5qq4tWmaQ5STgTpZLqKjUHA0CLXG4c" target="_blank">$13,000</a></strong></p>
+<h3>The Whiskey:</h3>
+<p><a href="https://uproxx.com/life/our-whiskey-critics-10-favorite-bourbons-ranked-2024/" target="_blank">Eagle Rare 25</a>, which was first released by Buffalo Trace Distillery in 2023, represents the pinnacle of their celebrated Eagle Rare Bourbon lineup. To create this whiskey, they took barrels that were initially earmarked for their Double Eagle Very Rare expression and began aging them in the experimental, climate-controlled Warehouse P for an additional 5 years beginning in 2018.</p>
+<p><strong>Tasting Notes:</strong></p>
+<p><em>Nose:</em> Highly mature oak notes and tobacco leaves hit the nose at first, but those more prototypical aromas of hyper-aged bourbon are soon joined by an incredibly lush black cherry note that envelopes the senses. Little chunks of dark chocolate hang in the air as a surprising bit of vanilla custard, clove, and brown butter serve to enhance the nosing experience further.</p>
+<p><em>Palate:</em> The greatest trick up Eagle Rare 25&#8217;s proverbial sleeve is that it hits the palate with an incredible effervescence and youthful aspect texturally, which is to say that it avoids the common pitfall of hyper-aged bourbon, which can come across as densely packed with flavor, but with a limp, almost stale, mouthfeel. The flavor notes also evolve as this whiskey goes from the nose to the palate, with the flavors of candied ginger, dense caramel, and brandied cherries fanning out over the tongue and seeping into every corner of the mouth.</p>
+<p><em>Finish:</em> The finish on this whiskey is remarkably long and worth savoring as the black cherry notes find themselves on a bed of dense, mature oak, which never comes across as woodsy but rather exists as a foundational flavor that others can build off of.</p>
+<p><strong>Bottom Line:</strong></p>
+<p>The vibrancy of this expression is simply remarkable for a bourbon that&#8217;s rested for a quarter century in new oak, and it couples that liveliness with a lush, bordering on decadent, flavor profile that gently coats your tongue and slowly unfurls to reveal the richness of its depths. What makes Eagle Rare 25 so great is the balance of incredibly rich flavors with a vivaciousness that defies its quarter-century maturing in oak. </p>
+	</div>
+	
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/incontent"	 data-targeting="{&quot;position&quot;:&quot;incontent&quot;}"></div>
+	<div class="post-page" data-page="7">
+		<h2>1. Eagle Rare 30-Year Bourbon</h2>
+<figure id="attachment_404361072" class="wp-caption aligncenter"><img data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" loading="lazy" decoding="async" src="https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?w=704" alt="" width="704" height="704" class="size-medium wp-image-404361072" srcset="https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png 3200w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=300,300 300w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=704,704 704w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=768,768 768w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=1024,1024 1024w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=1536,1536 1536w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=2048,2048 2048w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=140,140 140w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=600,600 600w, https://uproxx.com/wp-content/uploads/2026/04/ER30-Bottle-Cutout-2.png?resize=1920,1920 1920w" sizes="auto, (max-width: 640px) calc(100vw - 20px), (max-width: 960px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 360px), (min-width: 1025px) 704px, 704px" /><figcaption class="wp-caption-text"><span class="wp-media-credit">Buffalo Trace</span></figcaption></figure>
+<p><strong>ABV: 50.5%</strong><br />
+<strong>Average Price: <a href="https://eaglerare.com" target="_blank">$12,500</a></strong></p>
+<h3>The Whiskey:</h3>
+<p>After 20 years of typical maturation, this whiskey was transferred to Buffalo Trace&#8217;s climate-managed Warehouse P for extended aging. While there&#8217;s no official count of how many bottles will be released, Harlen Wheatley told me that the liquid for this expression was drawn from a single consolidated barrel.</p>
+<p><strong>Tasting Notes:</strong></p>
+<p><em>Nose:</em> The nose on this bourbon is laden with nuanced notes of leather, chocolate-covered figs, kola nuts, and cinnamon bark. The scent of vanilla pods, cardamom, toasted almonds, and black pepper also adds depth to what comes across as a remarkably sophisticated aroma profile.</p>
+<p><em>Palate:</em> The hallmark Eagle Rare note of black cherry syrup hits the palate at first, and it lands with remarkable richness for an incredibly silky, mouth-coating experience. Glacé lemons dance on the tip of the tongue before revealing mature oak, brown sugar, apple leather, and honey-sweetened black tea at midpalate. It’s a vibrant, almost lively spirit, and true to its aim, it doesn’t show any of the acrid astringency seen in most other ultra-aged bourbons. </p>
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent" data-ad-provider="htlbid" data-unit="/23101112908/uproxx/life/article/incontent"></div>
+<p><em>Finish:</em> The finish is surprisingly lengthy, given its modest proof and general mellow nature, full of date syrup, buckwheat honey, faint peppercorns, and a touch of fresh vanilla pods. This is quintessential bourbon. </p>
+<p><strong>Bottom Line:</strong></p>
+<p>One thing that both Eagle Rare 25 and Eagle Rare 30 have in common is their absolute rejection of the astringency one expects of bourbons at their age. For Eagle Rare 30, it&#8217;s a textural vibrancy that&#8217;s further sculpted by the favorable hallmarks of hyper-aging, from magnificent oak tones to nuanced fruit-forward notes and delicate spices. </p>
+<p>Sure, Eagle Rare 30 has the DNA of its 10-year predecessor, and the lush maturity of its 25-year-old counterpart, but with flavors pushed deeper into the oak than any Buffalo Trace expression before it, this one emerges anew, only recognizable as the undisputed crown jewel in the entire lineup. </p>
+	</div>
+				</div><!-- .entry-content -->
+
+			
+<aside class="sidebar widget-area">
+			<div class="sb-wrapper">
+			<div>
+				
+<div class="htlad-top_rec upx-ad-placeholder top_rec" data-ad-unit="top_rec"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/top_rec"	 data-targeting="{&quot;position&quot;:&quot;top_rec&quot;}"></div>
+			</div>
+						<div class="free-space"></div>
+		</div>
+		<div class="sticky-block">
+			
+<div class="htlad-bottom_rec upx-ad-placeholder bottom_rec" data-ad-unit="bottom_rec"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/bottom_rec"	 data-targeting="{&quot;position&quot;:&quot;bottom_rec&quot;}"></div>
+		</div>
+		</aside><!-- .sidebar -->
+	<footer class="entry-footer">
+		
+<ul class="share-links social-buttons">
+	<li class="facebook-button"><a class="share-link facebook" href="#" data-post_id="404361238" data-type="facebook"><span><i class="icon-facebook-small"></i>Facebook</span></a></li>
+	<li class="twitter-button"><a class="share-link twitter" href="#" data-post_id="404361238" data-type="twitter"><span><i class="icon-twitter"></i>Twitter</span></a></li>
+	<li class="flipboard-button"><a class="share-link flipboard" href="#" data-post_id="404361238" data-type="flipboard"><span><i class="icon-flipboard"></i>Flipboard</span></a></li>
+	<li class="mail-button"><a class="share-link mail" href="#" data-post_id="404361238" data-type="email"><span><i class="icon-mail"></i>Email</span></a></li>
+
+	<li class="shortlink-button block-relative">
+		<button class="share-link shortlink clipboard" data-type="clipboard" data-post_id="404361238" data-clipboard-text="https://uproxx.com/?p=404361238" title="Copy to clipboard"><span><i class="icon-link"></i></span></button>
+		<span data-action="copied!">uproxx.it</span>
+	</li>
+</ul>
+<div class="tax-links"><span class="cat-links">Topics: <a href="https://uproxx.com/topic/alcohol/">#Alcohol</a>, <a href="https://uproxx.com/topic/bourbon/">#Bourbon</a>, <a href="https://uproxx.com/topic/drinks/">#Drinks</a>, <a href="https://uproxx.com/topic/whiskey/">#Whiskey</a></span><span class="tags-links">Tags: <a href="https://uproxx.com/tag/alcohol/" rel="tag">Alcohol</a>, <a href="https://uproxx.com/tag/bourbon/" rel="tag">bourbon</a>, <a href="https://uproxx.com/tag/drinks/" rel="tag">DRINKS</a>, <a href="https://uproxx.com/tag/whiskey/" rel="tag">whiskey</a></span></div>
+<div class="htlad-incontent upx-ad-lazy incontent" data-ad-unit="incontent"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/incontent"	 data-targeting="{&quot;position&quot;:&quot;ob&quot;}"></div>
+	</footer><!-- .entry-footer -->
+
+	<div class="topic-grid">
+		<div class="heading centered">Latest Articles</div>
+		<div class="grid-area">
+			
+<div class="grid-item post-404363185 article-without-sidebar post type-post status-publish format-standard has-post-thumbnail category-insights">
+	
+		<figure class="post-thumbnail">
+			<a class="post-thumbnail-inner" href="https://uproxx.com/insights/miley-debuts-on-uproxx-originals-with-will-i-am-jisoo-k-pop-dominate/" aria-hidden="true" tabindex="-1">
+				<img width="328" height="185" src="https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?w=328&amp;h=185&amp;crop=1" class="attachment-grid-thumbnail size-grid-thumbnail wp-post-image" alt="MILEY Debuts On UPROXX | Originals With will.i.am | JISOO + K-Pop Dominate" loading="lazy" decoding="async" srcset="https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg 1280w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=300,169 300w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=704,396 704w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=768,432 768w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=1024,576 1024w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=150,85 150w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=328,185 328w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=387,218 387w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=460,259 460w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=640,362 640w, https://uproxx.com/wp-content/uploads/2026/09/maxresdefault-23.jpg?resize=196,110 196w" sizes="(min-width: 1120px) 328px, (min-width: 960px) calc(25vw + 53px), (min-width: 660px) calc(50vw - 30px), 150px" data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" />			</a>
+		</figure>
+
+		<div class="post-entry">
+					<div class="entry-title"><a href="https://uproxx.com/insights/miley-debuts-on-uproxx-originals-with-will-i-am-jisoo-k-pop-dominate/">MILEY Debuts On UPROXX | Originals With will.i.am | JISOO + K-Pop Dominate</a></div>
+							<div class="entry-meta">
+				<span class="entry-date"><time class="published" datetime="2026-09-11T12:32:51-04:00" data-timeago="1 day ago">September 11, 2026</time></span><span class="byline"><span class="prefix">by: </span><span class="author vcard"><img src="https://uproxx.com/wp-content/themes/uproxx/assets/images/uproxx-circle.png?v=1.1.93" alt="Uproxx authors" width="48" height="48"/><span class="authors"><a href="https://uproxx.com/author/uproxx-studios/" title="Posts by Uproxx" class="author url fn" rel="author">Uproxx</a></span></span></span>			</div><!-- .entry-meta -->
+			</div>
+</div>
+
+<div class="grid-item post-404363167 post type-post status-publish format-standard has-post-thumbnail category-media category-music tag-snowfall tag-tde tag-the-drop-a-snowfall-saga tag-uproxx-branded tag-warren-g tag-will-i-am">
+	
+		<figure class="post-thumbnail">
+			<a class="post-thumbnail-inner" href="https://uproxx.com/music/the-legacy-of-la-hip-hop/" aria-hidden="true" tabindex="-1">
+				<img width="328" height="185" src="https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?w=328&amp;h=185&amp;crop=1" class="attachment-grid-thumbnail size-grid-thumbnail wp-post-image" alt="The Legacy Of LA Hip-Hop" loading="lazy" decoding="async" srcset="https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg 710w, https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?resize=300,169 300w, https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?resize=704,397 704w, https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?resize=150,85 150w, https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?resize=328,185 328w, https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?resize=387,218 387w, https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?resize=460,259 460w, https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?resize=640,362 640w, https://uproxx.com/wp-content/uploads/2026/09/FX_How-LA-Found-Its-Sound_Image-Set_710x400.jpg?resize=196,110 196w" sizes="(min-width: 1120px) 328px, (min-width: 960px) calc(25vw + 53px), (min-width: 660px) calc(50vw - 30px), 150px" data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" />			</a>
+		</figure>
+
+		<div class="post-entry">
+					<div class="entry-title"><a href="https://uproxx.com/music/the-legacy-of-la-hip-hop/">The Legacy Of LA Hip-Hop</a></div>
+							<div class="entry-meta">
+				<span class="entry-date"><time class="published" datetime="2026-09-11T12:00:35-04:00" data-timeago="2 days ago">September 11, 2026</time></span><span class="byline"><span class="prefix">by: </span><span class="author vcard"><img src="https://uproxx.com/wp-content/themes/uproxx/assets/images/uproxx-circle.png?v=1.1.93" alt="Uproxx authors" width="48" height="48"/><span class="authors"><a href="https://uproxx.com/author/aaron-williams/" title="Posts by Aaron Williams" class="author url fn" rel="author">Aaron Williams</a></span></span></span>			</div><!-- .entry-meta -->
+			</div>
+</div>
+
+<div class="grid-item post-404363014 post type-post status-publish format-standard has-post-thumbnail category-media category-life category-music tag-how-la-found-its-sound tag-fx tag-kalan-frfr tag-uproxx-branded">
+	
+		<figure class="post-thumbnail">
+			<a class="post-thumbnail-inner" href="https://uproxx.com/music/kalan-frfr-how-la-found-its-sound/" aria-hidden="true" tabindex="-1">
+				<img width="328" height="185" src="https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?w=328&amp;h=185&amp;crop=1" class="attachment-grid-thumbnail size-grid-thumbnail wp-post-image" alt="Watch Kalan.FrFr Explore The Streets Of LA In Our Documentary, &#8216;How LA Found Its Sound,&#8217; Sponsored by FX&#8217;s &#8216;The Drop: A Snowfall Saga&#8217;" loading="lazy" decoding="async" srcset="https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg 710w, https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?resize=300,169 300w, https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?resize=704,397 704w, https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?resize=150,85 150w, https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?resize=328,185 328w, https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?resize=387,218 387w, https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?resize=460,259 460w, https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?resize=640,362 640w, https://uproxx.com/wp-content/uploads/2026/09/FX_Kalan_Image-Set_710x400.jpg?resize=196,110 196w" sizes="(min-width: 1120px) 328px, (min-width: 960px) calc(25vw + 53px), (min-width: 660px) calc(50vw - 30px), 150px" data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" />			</a>
+		</figure>
+
+		<div class="post-entry">
+					<div class="entry-title"><a href="https://uproxx.com/music/kalan-frfr-how-la-found-its-sound/">Watch Kalan.FrFr Explore The Streets Of LA In Our Documentary, &#8216;How LA Found Its Sound,&#8217; Sponsored by FX&#8217;s &#8216;The Drop: A Snowfall Saga&#8217;</a></div>
+							<div class="entry-meta">
+				<span class="entry-date"><time class="published" datetime="2026-09-08T18:58:57-04:00" data-timeago="4 days ago">September 8, 2026</time></span><span class="byline"><span class="prefix">by: </span><span class="author vcard"><img src="https://uproxx.com/wp-content/themes/uproxx/assets/images/uproxx-circle.png?v=1.1.93" alt="Uproxx authors" width="48" height="48"/><span class="authors"><a href="https://uproxx.com/author/dane-rivera/" title="Posts by Dane Rivera" class="author url fn" rel="author">Dane Rivera</a></span></span></span>			</div><!-- .entry-meta -->
+			</div>
+</div>
+
+<div class="grid-item post-404362988 post type-post status-publish format-standard has-post-thumbnail category-media category-music tag-becky-g tag-uproxx-visionaries tag-uproxx-branded tag-uproxx-series tag-visionaries">
+	
+		<figure class="post-thumbnail">
+			<a class="post-thumbnail-inner" href="https://uproxx.com/music/becky-g-visionaries-moments-video/" aria-hidden="true" tabindex="-1">
+				<img width="328" height="185" src="https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?w=328&amp;h=185&amp;crop=1" class="attachment-grid-thumbnail size-grid-thumbnail wp-post-image" alt="Becky G Shares How Embracing Failure Fueled Her Success For &#8216;Visionaries Moments&#8217;" loading="lazy" decoding="async" srcset="https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg 710w, https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?resize=300,169 300w, https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?resize=704,397 704w, https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?resize=150,85 150w, https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?resize=328,185 328w, https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?resize=387,218 387w, https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?resize=460,259 460w, https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?resize=640,362 640w, https://uproxx.com/wp-content/uploads/2026/09/BECKY-G_VISIONARIES-Moments_Image-Set_710x400.jpg?resize=196,110 196w" sizes="(min-width: 1120px) 328px, (min-width: 960px) calc(25vw + 53px), (min-width: 660px) calc(50vw - 30px), 150px" data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" />			</a>
+		</figure>
+
+		<div class="post-entry">
+					<div class="entry-title"><a href="https://uproxx.com/music/becky-g-visionaries-moments-video/">Becky G Shares How Embracing Failure Fueled Her Success For &#8216;Visionaries Moments&#8217;</a></div>
+							<div class="entry-meta">
+				<span class="entry-date"><time class="published" datetime="2026-09-03T13:11:49-04:00" data-timeago="1 week ago">September 3, 2026</time></span><span class="byline"><span class="prefix">by: </span><span class="author vcard"><img src="https://uproxx.com/wp-content/themes/uproxx/assets/images/uproxx-circle.png?v=1.1.93" alt="Uproxx authors" width="48" height="48"/><span class="authors"><a href="https://uproxx.com/author/josh-kurp/" title="Posts by Josh Kurp" class="author url fn" rel="author">Josh Kurp</a></span></span></span>			</div><!-- .entry-meta -->
+			</div>
+</div>
+
+<div class="grid-item post-404362954 post type-post status-publish format-standard has-post-thumbnail category-media category-music tag-sound-check tag-sound-check-with-jeremy-hecht tag-the-game tag-uproxx-branded tag-uproxx-series">
+	
+		<figure class="post-thumbnail">
+			<a class="post-thumbnail-inner" href="https://uproxx.com/music/the-game-sound-check/" aria-hidden="true" tabindex="-1">
+				<img width="328" height="185" src="https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?w=328&amp;h=185&amp;crop=1" class="attachment-grid-thumbnail size-grid-thumbnail wp-post-image" alt="The Game Has To Pick Between Hip-Hop Legends On &#8216;Sound Check&#8217;" loading="lazy" decoding="async" srcset="https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg 710w, https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?resize=300,169 300w, https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?resize=704,397 704w, https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?resize=150,85 150w, https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?resize=328,185 328w, https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?resize=387,218 387w, https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?resize=460,259 460w, https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?resize=640,362 640w, https://uproxx.com/wp-content/uploads/2026/09/The-Game_SoundCheck_Image-Set_710x400.jpg?resize=196,110 196w" sizes="(min-width: 1120px) 328px, (min-width: 960px) calc(25vw + 53px), (min-width: 660px) calc(50vw - 30px), 150px" data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" />			</a>
+		</figure>
+
+		<div class="post-entry">
+					<div class="entry-title"><a href="https://uproxx.com/music/the-game-sound-check/">The Game Has To Pick Between Hip-Hop Legends On &#8216;Sound Check&#8217;</a></div>
+							<div class="entry-meta">
+				<span class="entry-date"><time class="published" datetime="2026-09-01T18:36:41-04:00" data-timeago="2 weeks ago">September 1, 2026</time></span><span class="byline"><span class="prefix">by: </span><span class="author vcard"><img src="https://uproxx.com/wp-content/themes/uproxx/assets/images/uproxx-circle.png?v=1.1.93" alt="Uproxx authors" width="48" height="48"/><span class="authors"><a href="https://uproxx.com/author/josh-kurp/" title="Posts by Josh Kurp" class="author url fn" rel="author">Josh Kurp</a></span></span></span>			</div><!-- .entry-meta -->
+			</div>
+</div>
+
+<div class="grid-item post-404362912 post type-post status-publish format-standard has-post-thumbnail category-media category-music tag-lucky-daye tag-uproxx-visionaries tag-uproxx-branded tag-uproxx-series tag-visionaries">
+	
+		<figure class="post-thumbnail">
+			<a class="post-thumbnail-inner" href="https://uproxx.com/music/lucky-daye-nowhere-fast-uproxx-visionaries/" aria-hidden="true" tabindex="-1">
+				<img width="328" height="185" src="https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?w=328&amp;h=185&amp;crop=1" class="attachment-grid-thumbnail size-grid-thumbnail wp-post-image" alt="Lucky Daye Takes “Nowhere Fast” To Another Level For Uproxx Visionaries" loading="lazy" decoding="async" srcset="https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg 710w, https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?resize=300,169 300w, https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?resize=704,397 704w, https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?resize=150,85 150w, https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?resize=328,185 328w, https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?resize=387,218 387w, https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?resize=460,259 460w, https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?resize=640,362 640w, https://uproxx.com/wp-content/uploads/2026/09/Lucky-Daye_Visionaries_Image-Set_710x400.jpg?resize=196,110 196w" sizes="(min-width: 1120px) 328px, (min-width: 960px) calc(25vw + 53px), (min-width: 660px) calc(50vw - 30px), 150px" data-upx-image-fallback="https://uproxx.com/wp-content/themes/uproxx/assets/images/image-placeholder.svg?v=1.1.93" />			</a>
+		</figure>
+
+		<div class="post-entry">
+					<div class="entry-title"><a href="https://uproxx.com/music/lucky-daye-nowhere-fast-uproxx-visionaries/">Lucky Daye Takes “Nowhere Fast” To Another Level For Uproxx Visionaries</a></div>
+							<div class="entry-meta">
+				<span class="entry-date"><time class="published" datetime="2026-09-01T16:36:13-04:00" data-timeago="2 weeks ago">September 1, 2026</time></span><span class="byline"><span class="prefix">by: </span><span class="author vcard"><img src="https://uproxx.com/wp-content/themes/uproxx/assets/images/uproxx-circle.png?v=1.1.93" alt="Uproxx authors" width="48" height="48"/><span class="authors"><a href="https://uproxx.com/author/josh-kurp/" title="Posts by Josh Kurp" class="author url fn" rel="author">Josh Kurp</a></span></span></span>			</div><!-- .entry-meta -->
+			</div>
+</div>
+		</div>
+	</div>
+			</div>
+	</article><!-- #post-404361238 -->
+
+		</div><!-- #main -->
+
+		
+<div class="htlad-adhesion upx-ad-placeholder adhesion" data-ad-unit="adhesion"
+	data-ad-provider="htlbid"		data-unit="/23101112908/uproxx/life/article/adhesion"	 data-targeting="{&quot;position&quot;:&quot;adhesion&quot;}"></div>
+
+	</section><!-- #primary -->
+
+
+	</div><!-- #content -->
+
+	
+<footer id="site-footer" class="site-footer">
+	<div class="site-info">
+		<a class="privacy-policy-link" href="https://uproxx.com/privacy/" rel="privacy-policy">Privacy Policy</a><span role="separator" aria-hidden="true"></span>			</div><!-- .site-info -->
+</footer><!-- #colophon -->
+
+</div><!-- #page -->
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/uproxx/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="text/html" id="upx_native_tpl">
+
+	<div class="upx_native_experience_title">Advertisement</div>
+
+	<div class="upx_native_experience <%- theme %> <%- usebgcolor ? " usebgcolor" : "" %> <%- colorbar ? "colorbar" : "" %>">
+		<div class="img">
+			<a href="<%- full_click_url %>"><img src="<%- image %>" width="300" height="210" alt="" scale="0"></a>
+		</div>
+		<div class="meta">
+			<div class="sponsored">Sponsored</div>
+			<div class="sponsored-title"><a href="<%- full_click_url %>" rel="bookmark"><%- title %></a></div>
+	
+			<div class="brand">
+				<%- promotedline %>: <%- brandname %>
+			</div>
+	
+			<% if(imptracker1) { %>
+			<img src="<%- imptracker1 %>" alt="" width="1" height="1" class="upx_native_tracker_img" />
+			<% } %>
+			<% if(imptracker2) { %>
+			<img src="<%- imptracker2 %>" alt="" width="1" height="1" class="upx_native_tracker_img" />
+			<% } %>
+			<% if(imptracker3) { %>
+			<img src="<%- imptracker3 %>" alt="" width="1" height="1" class="upx_native_tracker_img" />
+			<% } %>
+		</div>
+	</div>
+</script>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebSite",
+				"name": "UPROXX",
+				"url": "https://uproxx.com/",
+				"image": "https://uproxx.com/wp-content/themes/uproxx/assets/images/logo-large-b.png",
+				"potentialAction": {
+					"@type": "SearchAction",
+					"target": "https://uproxx.com/?s={search_term_string}",
+					"query-input": "required name=search_term_string"
+				},
+				"sameAs": [
+					"https://www.facebook.com/UPROXX",
+					"https://www.twitter.com/UPROXX",
+					"https://instagram.com/uproxx/",
+					"https://en.wikipedia.org/wiki/Uproxx"
+				]
+			}
+
+
+
+		</script>
+					<!-- START Parse.ly Include: Standard -->
+			<div id="parsely-root" style="display: none">
+				<span id="parsely-cfg" data-parsely-site="uproxx.com"></span>
+			</div>
+			<script type="text/javascript">
+				// UPX-210: Parse.ly is analytics (C0002 Performance) and used to load on
+				// page view, so no opt-out stopped it. Gated the same way Comscore is in
+				// this module, rather than with type="text/plain": this runs in wp_footer,
+				// and the SDK only activates gated nodes it saw during its own DOM scan.
+				// The config span above stays in place — it issues no request.
+				upxOnConsentCategory( 'C0002', function () {
+					var parsely = document.createElement( 'script' );
+					parsely.id = 'parsely-script-sst-72200172';
+					parsely.async = true;
+					parsely.src = 'https://cdn.parsely.com/keys/uproxx.com/p.js';
+					document.getElementById( 'parsely-root' ).appendChild( parsely );
+				} );
+			</script>
+			<!-- <script>
+				(function (s, p, d) {
+					var h = d.location.protocol, i = p + "-" + s,
+						e = d.getElementById(i), r = d.getElementById(p + "-root"),
+						u = h === "https:" ? "d1z2jf7jlzjs58.cloudfront.net"
+							: "static." + p + ".com";
+					if (e) return;
+					e = d.createElement(s);
+					e.id = i;
+					e.async = true;
+					e.src = h + "//" + u + "/p.js";
+					r.appendChild(e);
+				})("script", "parsely", document);
+			</script> -->
+			<!-- END Parse.ly Include: Standard -->
+			<script id="upx-ad-service-js-extra">
+var upxAdSettings = {"adUnits":{"adhesion":{"slotName":"adhesion","sizes":{"desktop":[[300,50],[320,50]],"mobile":[[300,50],[320,50]]},"type":"standard"},"bottom_rec":{"slotName":"bottom_rec","sizes":{"desktop":[[300,250],[300,600],["fluid"],[2,2]]},"type":"standard"},"top_rec":{"slotName":"top_rec","sizes":{"desktop":[[300,250],[300,600],["fluid"],[2,2]]},"type":"standard"},"leaderboard":{"slotName":"leaderboard","sizes":{"desktop":[[970,250],[970,90],[728,90],["fluid"]],"tablet":[[320,50],[300,50],["fluid"]],"mobile":[[320,50],[300,50],["fluid"]]},"type":"standard"},"leaderboard_tall":{"slotName":"leaderboard_tall","sizes":{"mobile":[[320,100],[320,50],[300,50],["fluid"]]},"type":"standard"},"sw_interstitial":{"slotName":"sw_interstitial","sizes":{"desktop":[[1,1]],"mobile":[[1,1]],"tablet":[[1,1]]},"type":"interstitial"},"native":{"slotName":"native","sizes":{"desktop":[[1,1],[2,2]],"mobile":[[1,1],[2,2]],"tablet":[[1,1],[2,2]]},"type":"native"},"video":{"slotName":"video","sizes":{"desktop":["fluid"],"mobile":["fluid"],"tablet":["fluid"]},"type":"standard"},"incontent_short":{"slotName":"incontent_short","sizes":{"mobile":[[320,100],[320,50],[300,50]]},"type":"standard"},"incontent_tall":{"slotName":"incontent_tall","sizes":{"mobile":[[300,250],["fluid"]]},"type":"standard"},"incontent":{"slotName":"incontent","sizes":{"desktop":[[640,360],[300,250],["fluid"]],"tablet":[[640,360],[320,50],[300,50],[300,250],[320,100],["fluid"]]},"type":"standard"},"newsfeed_short":{"slotName":"newsfeed_short","sizes":{"mobile":[[320,100],[320,50],[300,50]]},"type":"standard"},"newsfeed_tall":{"slotName":"newsfeed_tall","sizes":{"mobile":[[300,250],["fluid"]]},"type":"standard"},"newsfeed":{"slotName":"newsfeed","sizes":{"desktop":[[970,250],[970,90],[728,90],[640,360],["fluid"]],"tablet":[[640,360],[320,100],[320,50],[300,250],[300,50],["fluid"]]},"type":"standard"},"newsfeed_rec":{"slotName":"newsfeed_rec","sizes":{"desktop":[[300,250],["fluid"]]},"type":"standard"}},"pageContext":{"adsPath":"/23101112908/uproxx/life/article","targeting":{"articleID":404361238,"category":"life","tag":["Alcohol","bourbon","DRINKS","whiskey"],"topic":["alcohol","bourbon","drinks","whiskey"],"inf_scroll":"no"}}};
+//# sourceURL=upx-ad-service-js-extra
+</script>
+<script id="upx-iscroll-single-controller-js-extra">
+var upxSingleScrollSettings = {"api_post_page_endpoint":"https://uproxx.com/wp-json/upx-iscroll/post_page","api_post_endpoint":"https://uproxx.com/wp-json/upx-iscroll/post","post":{"id":404361238,"html":null,"nextPostId":404363014,"title":"Ranking Every Bottle In The New Eagle Rare Bourbon Lineup","totalPages":7,"url":"https://uproxx.com/life/eagle-rare-bourbon-lineup-ranked-2026/","adContext":{"adsPath":"/23101112908/uproxx/life/article","targeting":{"articleID":404361238,"category":"life","tag":["Alcohol","bourbon","DRINKS","whiskey"],"topic":["alcohol","bourbon","drinks","whiskey"],"inf_scroll":"no"}},"adsEnabled":true},"page":"1","nonce":"b3aaaea41d"};
+//# sourceURL=upx-iscroll-single-controller-js-extra
+</script>
+<script id="upx-social-share-buttons-js-extra">
+var upxSocial = {"fbAppId":"117400151618132"};
+//# sourceURL=upx-social-share-buttons-js-extra
+</script>
+<script type="text/javascript" src="https://uproxx.com/_static/??-eJytlNFu2zAMRX9oqjHsIenDsG+hJdZmIpEaRXn1vr5KurRoXTRO50eDuofX5AW7P9kR+1gDlu5QusoBtXhRvEvEd4fyrXv3ogd/7IXf1L2wIVtnI6b2qmaVx8cOSkFrgkoxnJSR+lYziuU2XYJrnZKEGttns+VMa7EFo3ilbOsoECZUo9JqvCQ9aBN3Ef7OLgqE7ZAQXGXa0GMDFtSJPH5lTxpdzQEMdUtHIxaSldv8nJhjHYhLx2A04Q2jGyWhyzCg81WbWPjCbtSJAoqzsab+jFGJce0EiB+ouUDXwtZkC8evvJZH4iHizS1eYrdc2qXiZqlW+ys7vwATDuDafOsCyDDRcB7P/5KykijZfK5+dFJ8pNwLaLj9pjzP8Yv5Nm23bO3o/1UXoXnBKvCxuXGR+LgOWcQTLHNSRlB0fTUTvnIqL6Tzn5yaewn4QfDS80nfgDWInIILDHE28pv4y6AF47wF6ncFNg/ldAt+pZ/fd/v9frf/sbs/PAGwXqSs" ></script><script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"147704309","post":"404361238","tz":"-4","srv":"uproxx.com","hp":"vip","j":"1:16.1.3"} ]);
+_stq.push([ "clickTrackerInit", "147704309", "404361238" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202637.js"></script>
+<script type="text/javascript" src="https://uproxx.com/wp-content/themes/uproxx/modules/advertisement/assets/build/js/front/fluid-bridge.js?m=1785513748g" ></script><script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://uproxx.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://uproxx.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+</body>
+</html>

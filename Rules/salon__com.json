@@ -1,0 +1,13 @@
+{
+  "notes": "Salon: homepage does not advertise its feed.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?salon\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.salon.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

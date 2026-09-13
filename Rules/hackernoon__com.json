@@ -1,0 +1,21 @@
+{
+  "notes": "HackerNoon: full-text RSS for the front page and tag pages. Articles via anyarticle.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?hackernoon\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://hackernoon.com/feed",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?hackernoon\\.com/tagged/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://hackernoon.com/tagged/$1/feed",
+        "isFullText": true
+      }
+    }
+  ]
+}

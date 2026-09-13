@@ -1,15 +1,6 @@
 # Building A UX ROI Case That Survives The Boardroom
 
-![Alex Williams](https://files.smashing.media/authors/alex-williams.jpg)
-
-#### About The Author
-
-Alex Williams is a seasoned full-stack developer and the former owner of Hosting Data UK. After graduating from the University of London with a Masters Degree … [More about Alex ↬](https://smashingmagazine.com/author/alex-williams/)
-
 #### Email Newsletter
-
-*[Weekly tips on front-end & UX](https://www.smashingmagazine.com/the-smashing-newsletter/).
-Trusted by 182,000+ folks.*
 
 Strong UX ideas do not secure investment on their own. Through a worked example, Alex Williams breaks down how to define business value, calculate costs, test causality, and build a credible case for the return on a design initiative.
 

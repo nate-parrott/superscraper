@@ -2,6 +2,16 @@
   "notes": "Instagram. Profile grids and posts render anonymously in a webview (most of the time); sign-in is optional and helps when Instagram throws a login wall.",
   "rules": [
     {
+      "urlRegex": "^https?://(?:www\\.)?instagram\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "extractMode": "webview",
+      "cookiePolicy": "persistent",
+      "initialDelayMs": 2000,
+      "timeoutMs": 30000,
+      "signIn": { "loginPageUrl": "https://www.instagram.com/accounts/login/", "required": true, "signInStateChecker": "if (document.querySelector('input[name=\"username\"]')) return {state: 'signed_out'}; if (document.querySelector('a[href*=\"/direct/inbox\"], svg[aria-label=\"Home\"], a[href=\"/explore/\"]')) return {state: 'signed_in'}; return {state: 'unknown'};" },
+      "dynamicExtractorFile": "__instagram__com.feed.js"
+    },
+    {
       "urlRegex": "^https?://(?:www\\.)?instagram\\.com/([A-Za-z0-9_.]+)/?(?:reels/?|tagged/?)?(?:\\?.*)?$",
       "target": "stories_list",
       "extractMode": "webview",

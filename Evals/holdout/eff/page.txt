@@ -1,0 +1,197 @@
+Skip to main content
+- About
+- Contact
+- Press
+- People
+- Opportunities
+- Issues
+- Free Speech
+- Privacy
+- Creativity and Innovation
+- Transparency
+- International
+- Security
+- Artificial Intelligence
+- Our Work
+- Deeplinks Blog
+- Press Releases
+- Events
+- Legal Cases
+- Whitepapers
+- Podcasts
+- Annual Reports
+- Take Action
+- Action Center
+- Volunteer
+- Follow EFF
+- Tools
+- Privacy Badger
+- Surveillance Self-Defense
+- Certbot
+- Atlas of Surveillance
+- Cover Your Tracks
+- Street Level Surveillance
+- apkeep
+- Shop
+- Donate
+- Donate to EFF
+- Shop
+- Giving Societies
+- Sponsorships
+- Other Ways to Give
+- Membership FAQ
+---
+Email updates on news, actions,
+and events in your area.
+Join EFF Lists
+- Copyright (CC BY)
+- Trademark
+- Privacy Policy
+- Thanks
+Electronic Frontier Foundation
+Donate
+If you use technology, this fight is yours.Donate today
+EFFecting Change: How to Build a Decentralized Web That Truly Works for All on September 17
+Electronic Frontier Foundation
+- About
+- Contact
+- Press
+- People
+- Opportunities
+- Issues
+- Free Speech
+- Privacy
+- Creativity and Innovation
+- Transparency
+- International
+- Security
+- Artificial Intelligence
+- Our Work
+- Deeplinks Blog
+- Press Releases
+- Events
+- Legal Cases
+- Whitepapers
+- Podcasts
+- Annual Reports
+- Take Action
+- Action Center
+- Volunteer
+- Follow EFF
+- Tools
+- Privacy Badger
+- Surveillance Self-Defense
+- Certbot
+- Atlas of Surveillance
+- Cover Your Tracks
+- Street Level Surveillance
+- apkeep
+- Shop
+- Donate
+- Donate to EFF
+- Shop
+- Giving Societies
+- Sponsorships
+- Other Ways to Give
+- Membership FAQ
+Governor Newsom Signs Student-Backed Digital Literacy Bills Alongside Misguided Bans
+DEEPLINKS BLOG
+By Chao Liu and Rindala Alajaji
+September 11, 2026
+Governor Newsom Signs Student-Backed Digital Literacy Bills Alongside Misguided Bans
+Governor Newsom signed a package of 12 bills yesterday aimed at “protecting children” online. One of them was AB 1709, which EFF has opposed this legislative session and serves as a functional ban on young people under 16 using social media. However, EFF supported two of the bills signed into law, AB 2071 and AB 2298, which require that children learn critical digital literacy and cybersecurity topics. The bills are an affirmative and constitutional way for the state to address valid concerns about young people’s internet use without violating their First Amendment rights.
+Unlike blanket bans, A.B. 2071 and A.B. 2298 address online safety through education rather than prohibition. Young people rely on the internet not just for entertainment, but for civic engagement, education, self-expression, and community—especially vulnerable youth who may lack support in their physical surroundings. This is why real digital safety comes from preparation, not isolation. Research consistently shows that open, honest conversations about digital literacy and privacy with trusted adults are far more effective at protecting youth than restrictive censorship laws. Young people themselves recognize this need; in fact, A.B. 2071 was co-authored by a group of students actively seeking better resources to navigate their digital lives safely.
+**Education vs. Censorship**
+A.B. 2071 and A.B. 2298 fill critical gaps in California’s school curricula by equipping students with actionable skills. A.B. 2071 integrates digital wellness into middle and high school health classes, teaching students how to identify unhealthy tech habits, protect their personal safety, and evaluate digital content—including AI-generated media—for credibility and bias. Meanwhile, A.B. 2298 adds cybersecurity concepts to recommended school curricula, teaching young people how to safeguard their personal data from online threats.
+While the state’s turn toward social media bans remains a harmful and misguided policy direction, the passage and signing of A.B. 2071 and A.B. 2298 show there is a better way. Lawmakers must stop treating censorship as a quick fix and instead focus on constitutional, empowering solutions that give youth the tools they need to thrive online.
+Related Issues
+Age Verification and Age Gating: Resource Hub
+**Share It** Share on Mastodon Share on Bluesky Share on Facebook Copy link
+Related Updates
+Press Release  | September 10, 2026
+We All Deserve a Better Internet, Not A Smaller One
+SAN FRANCISCO - Technology and the laws that regulate it should support and empower young people. California’s AB 1709 - signed into law today by Gov. Gavin Newsom - falls far short of this goal, say the Electronic Frontier Foundation (EFF) and its allies. Using technology is how we learn...
+Deeplinks Blog  by Rindala Alajaji  | August 31, 2026
+EFF to Governor Newsom: Veto California’s AB 1709
+The California legislature passed Assembly Bill 1709 (A.B. 1709) today, which functions as a sweeping ban on social media use for young people under the age of 16. This well-intentioned, but deeply flawed piece of legislation, cuts young people off from essential information and experiences, particularly harming vulnerable youth...
+Deeplinks Blog  by David Greene  | August 26, 2026
+EFF Statement on Meta Settlement
+The settlement enshrines Meta's harmful surveillance into law, and it will compromise users' privacy and anonymity while increasing their exposure to data breaches and government data requests.
+Deeplinks Blog  by Paige Collings  | August 26, 2026
+French Top Court Gets It Right, Strikes Down Social Media Ban For Youths
+In a welcome win for free expression, France’s top court has struck down the country’s legislation that banned social media use for people under 15 years old, which had been scheduled to take effect in January 2027.
+Deeplinks Blog  by Daly Barnett  | August 18, 2026
+Zero-Knowledge Proofs Aren’t Age Verification Silver Bullets
+Age verification (laws and regulations requiring platforms and websites to assure or estimate that a user seeking to use an online service is of a certain age) is everywhere. At the time of writing, about half the states in the US have some internet age verification law in...
+Deeplinks Blog  by India McKinney  | August 4, 2026
+Tomorrow’s U.S. Senate Vote: Four Internet Bills, One Wrong Direction
+The Senate Commerce Committee will vote this week on several censorious and privacy invasive bills: KOSA, the SCREEN Act, Youth AI Privacy Act, and CHATBOT Act. While we appreciate that the Committee is taking the time to look at these bills separately, it’s...
+Deeplinks Blog  by Joe Mullin  | August 3, 2026
+The Senate Should Reject KOSA's Privacy Risks
+**Update:** The Senate Commerce Committee voted to advance this bill on August 5, 2026. EFF continues to oppose the bill, which still needs approval from the full Senate. The Senate Commerce Committee is once again considering legislation that would dramatically expand age verification, and undermine privacy for everyone. Alongside the...
+Deeplinks Blog  by Rindala Alajaji  | July 31, 2026
+Amending AB 1709 Doesn’t Fix It: California’s Social Media Ban Still Threatens Free Speech and Privacy
+California lawmakers have amended A.B. 1709, but the core problem remains: the bill is still a ban on social media access for youth under 16, and it still threatens the privacy and First Amendment rights of all Californians.Proponents of the bill may argue that the recent...
+Deeplinks Blog  by India McKinney  | July 31, 2026
+The SCREEN Act Threatens Privacy Far Beyond Adult Websites
+**Update:** On August 5, 2026, The Senate Commerce Committee voted 15-13 to advance this bill, but the bill did not advance because of a lack of Senators in attendance. EFF continues to oppose the bill. The Senate Commerce Committee is set to consider S. 737, the SCREEN Act,...
+Deeplinks Blog  by Rindala Alajaji  | July 15, 2026
+California Steps Back From Dangerous Expansion of its Age-Gating Law
+The California legislature has stepped back from a plan that would have expanded its age-gating law, removing language that could have compounded serious threats to users’ speech, privacy and security just to browse the internet. A.B. 1856, authored by Assemblymember Buffy Wicks, will now move forward through the legislature without...
+Share on MastodonShare on BlueskyShare on Facebook
+Related Issues
+Age Verification and Age Gating: Resource Hub
+Back to top
+Follow EFF:
+- mastodon
+- facebook
+- instagram
+- Blue Sky
+- youtube
+- flicker
+- linkedin
+- tiktok
+- threads
+Check out our 4-star rating on Charity Navigator.
+Contact
+- General
+- Legal
+- Security
+- Membership
+- Press
+About
+- Calendar
+- Volunteer
+- Victories
+- History
+- Internships
+- Jobs
+- Staff
+- Diversity & Inclusion
+Issues
+- Free Speech
+- Privacy
+- Creativity & Innovation
+- Transparency
+- International
+- Security
+Updates
+- Blog
+- Press Releases
+- Events
+- Legal Cases
+- Whitepapers
+- EFFector Newsletter
+Press
+- Press Contact
+Donate
+- Join or Renew Membership Online
+- One-Time Donation Online
+- Giving Societies
+- Corporate Giving and Sponsorship
+- Shop
+- Other Ways to Give
+- Copyright (CC BY)
+- Trademark
+- Privacy Policy
+- Thanks

@@ -163,12 +163,30 @@
     }
     if (!node) return '';
     const base = opts.baseUrl || (node.ownerDocument && node.ownerDocument.baseURI) || SS.__baseUrl;
-    const ctx = { base, keepImages: opts.keepImages !== false, keepLinks: opts.keepLinks !== false, skip: opts.skipSelector || null, seenImages: new Set(), dropHero: opts.dropHeroUrl ? SS.normalizeImageUrl(opts.dropHeroUrl) : null, listDepth: 0 };
+    const ctx = { base, keepImages: opts.keepImages !== false, keepLinks: opts.keepLinks !== false, skip: opts.skipSelector || null, seenImages: new Set(), dropHero: opts.dropHeroUrl ? SS.normalizeImageUrl(opts.dropHeroUrl) : null, dropHeroSrc: opts.dropHeroUrl || null, listDepth: 0 };
     let md = walk(node, ctx);
     return SS.tidyMarkdown(md);
   };
 
   SS.normalizeImageUrl = (u) => { try { const x = new URL(u); return (x.origin + x.pathname).toLowerCase().replace(/-\d+x\d+(\.\w+)$/, '$1'); } catch (e) { return String(u || '').toLowerCase(); } };
+  // Basename of an image URL with CDN size/crop decorations stripped ("gettyimages-2294747269.jpg"), or '' when it is too generic to compare.
+  SS.imageKey = (u) => {
+    try {
+      const x = new URL(u);
+      // Thumbor / proxy URLs embed the origin URL at the end: use that part.
+      const m = x.pathname.match(/\/(https?:\/\/.+)$/) || (x.search.match(/[?&](?:url|src|image|u)=([^&]+)/) || [null, null]);
+      const inner = m && m[1] ? decodeURIComponent(m[1]) : null;
+      if (inner && /^https?:\/\//.test(inner) && inner !== u) return SS.imageKey(inner);
+      const segs = x.pathname.split('/').filter(Boolean);
+      let base = segs.length ? segs[segs.length - 1] : '';
+      // Wagtail/Gothamist-style "fill-2100x1401|format-webp" or trailing size dirs: take the last segment that looks like a file name.
+      for (let i = segs.length - 1; i >= 0 && !/\.(jpe?g|png|gif|webp|avif)$/i.test(base); i--) base = segs[i];
+      base = decodeURIComponent(base).toLowerCase().replace(/\.(jpe?g|png|gif|webp|avif)$/i, '').replace(/(?:[-_](?:\d{2,4}x\d{2,4}|w\d{2,4}|h\d{2,4}|\d{3,4}w|\d{1,4}|scaled|thumb|thumbnail|large|medium|small|orig|original|cropped))+$/, '');
+      if (base.length < 10 || /^(image|img|photo|picture|default|placeholder|hero|thumb|logo|banner|file|untitled|screenshot|screen-shot)[-_\d]*$/.test(base)) return '';
+      return base;
+    } catch (e) { return ''; }
+  };
+  SS.sameImage = (a, b) => { if (!a || !b) return false; if (SS.normalizeImageUrl(a) === SS.normalizeImageUrl(b)) return true; const ka = SS.imageKey(a); return !!ka && ka === SS.imageKey(b); };
 
   SS.tidyMarkdown = function (md) {
     return md
@@ -181,7 +199,13 @@
 
   function isHidden(el) {
     if (!el.getAttribute) return false;
-    if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') return true;
+    if (el.hasAttribute('hidden')) return true;
+    // aria-hidden hides from assistive tech, not from sight; some paywalls stamp it on every body paragraph. Only trust it on small elements.
+    if (el.getAttribute('aria-hidden') === 'true') {
+      const t = SS.ws(el.textContent); if (t.length < 120 || !/[.!?…]/.test(t)) return true;
+      let linkLen = 0; for (const a of el.querySelectorAll('a')) linkLen += SS.ws(a.textContent).length;
+      if (linkLen / t.length > 0.3) return true;
+    }
     const st = el.getAttribute('style');
     if (st && /display\s*:\s*none|visibility\s*:\s*hidden/i.test(st)) return true;
     return false;
@@ -258,7 +282,7 @@
         const src = SS.imgSrc(el, ctx.base);
         if (!src) return '';
         const n = SS.normalizeImageUrl(src);
-        if (ctx.dropHero && n === ctx.dropHero) { ctx.dropHero = null; return ''; }
+        if (ctx.dropHero && (n === ctx.dropHero || SS.sameImage(src, ctx.dropHeroSrc))) { ctx.dropHero = null; return ''; }
         if (ctx.seenImages.has(n)) return '';
         ctx.seenImages.add(n);
         const alt = SS.ws(el.getAttribute('alt') || '').replace(/[\[\]]/g, '');
@@ -476,7 +500,9 @@
     for (const e of feed.items.slice(0, opts.maxItems || 100)) {
       const item = { id: e.id || e.url, url: e.url, mainText: SS.cleanTitle(e.title, opts.siteNames), images: e.images.slice(), publishedAt: e.date || undefined, author: e.author || undefined, commentsUrl: e.commentsUrl || undefined, commentsCount: e.commentsCount };
       const html = e.contentHtml || e.summaryHtml || '';
-      const hasBody = !!(e.contentHtml && e.contentHtml.length > 200) || (opts.isFullText && html.length > 0);
+      // Treat feed content as the full article only when the rule says so, or when it is clearly more than a teaser.
+      const teaser = e.contentHtml ? /(read more|continue reading|read the full|full story|the post .* appeared first on|…|\.\.\.)\s*(<[^>]+>\s*)*$/i.test(e.contentHtml) : true;
+      const hasBody = opts.isFullText === false ? false : ((opts.isFullText && html.length > 0) || !!(e.contentHtml && (e.contentHtml.length > 1500 || (e.contentHtml.length > 200 && !teaser))));
       if (html) {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const b = doc.createElement('base'); b.setAttribute('href', e.url); doc.head.prepend(b);

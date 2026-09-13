@@ -1,0 +1,13 @@
+{
+  "notes": "The Cut: the only live feed is the legacy feedburner one (excerpts). Articles via anyarticle.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?thecut\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.feedburner.com/nymag/fashion",
+        "isFullText": false
+      }
+    }
+  ]
+}

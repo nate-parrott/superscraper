@@ -1,0 +1,154 @@
+- SUNSET:
+- MOON: 90% Waxing Gibbous
+Marketplace Interactive sky Chart Get Started
+Login Current Issue Renew Shop at Sky SEARCH
+The Essential Guide to Astronomy
+News Observing Tools
+The Essential Guide to Astronomy
+Clubs & Events Tours Subscribe Current Issue Renew Get Started
+Login Shop at Sky
+Astronomy & Observing News
+Scientists Found a Potential Dark Matter Particle — What Happens Now?
+By:       Hannah Richter        September 11, 2026   1
+Get Articles like this sent to your inbox
+Email (required) \*
+Constant Contact Use. Please leave this field blank.
+---
+By submitting this form, you are consenting to receive marketing emails from: Sky & Telescope. You can revoke your consent to receive emails at any time by using the SafeUnsubscribe® link, found at the bottom of every email. Emails are serviced by Constant Contact
+*LUX-ZEPLIN’s central detector sits in a surface lab clean room before its delivery to the Sanford Underground Research Facility. One mile underground, the experiment is gathering data while stationed in a South Dakota cavern within the former Homestake gold mine. *Matthew Kapust /Sanford Underground Research Facility**
+Nearly 1,500 meters (4,900 feet) beneath the ground, in a former gold mine in South Dakota, a single particle has drawn attention to itself. As it passed through a tank containing seven tons of liquid xenon, it struck the nucleus of one of these large atoms, sending it pinging off with an energy of 248 kiloelectron volts (keV) — about four times the energy used in a CT scan, but a bit less than most gamma rays.
+Even after accounting for other particles that might cause such a signal, the particle stood out — and made headlines around the world. For, if the team can spot more similarly energetic particles, they might confirm our first direct detection of mysterious dark matter.
+“If you had asked me two weeks ago what I thought about direct-detection signals for \[this energy\], I would say ‘Oh, but that’s basically impossible to see,’” says particle physicist Tracy Slatyer (MIT). “It is early days,” they continue, “but at the same time, it’s true that for any really rare process, the way that you would discover the process probably starts with seeing one event.”
+Understanding the nature of dark matter is one of the most pressing questions in all of physics and cosmology. Scientists have solid evidence that dark matter accounts for 85% of all the mass in the universe. Yet we’ve never detected these particles directly. Instead, researchers have inferred its existence in several ways, such as by watching how its gravity tugs and warps observable objects, including galaxies.
+Efforts to detect the particles that make up dark matter abound. Several hyper-sensitive particle detectors have been built deep underground to exclude background signals such as neutrinos and cosmic rays and make dark matter detections more likely.
+One such detector, the LUX-ZEPLIN (LZ) experiment located at South Dakota’s Sanford Underground Research Facility, began taking data in 2021. It operates on the principle that, if Earth is indeed swimming through a sea of dark matter, every now and then one of these particles should collide with the nucleus of large-enough atoms (hence the large tank of pure liquid xenon at LZ’s heart). The resulting ricochet, like two billiard balls bouncing off one another, would produce small flashes of light and cascades of electrons, both of which LZ can detect using arrays of detectors that surround the tank.
+*This array of photomultiplier tubes was designed to detect signals from particle interactions occurring within LZ’s liquid xenon detector. *Matthew Kapust / Sanford Underground Research Facility**
+A Heavy WIMP
+While the exact kind of particle dark matter could be is still unknown, many theorists put their money on *weakly interacting massive particles* (WIMPs). They are typically 10 to 100 times more massive than protons and might move at a sluggish pace. Slow-moving, massive WIMP interactions with xenon atoms would create ricochets on the order of 50 keV. But a search through LZ’s first few months of data yielded no such events.
+So, the team decided to “look beyond just the most generic interaction that one could have between dark matter and the nucleus,” explains particle physicist Henning Flaecher (University of Bristol, UK). They used about four times as much data, taken in 2023 and 2024, and looked at energies up to 270 keV. Lo and behold, after accounting for the actions of all kinds of other, ordinary particles, a single particle interaction popped out.
+*The heart of the LZ detector is a five-foot-tall chamber filled with 7 tons of liquid xenon. A particle, potentially a dark matter particle, produced a flash of light as it traversed the detector. *SLAC National Accelerator Laboratory**
+The possible detection had a statistical significance too low for scientists to say with confidence that it is indeed a new kind of particle. And there may be other rare background processes that scientists didn’t know to exclude from their dark matter searches. But “if too many of the pieces of the puzzle line up in this coherent manner, then we start to really wonder if this could be it,” says cosmologist Vera Gluscevic (University of Southern California).
+“Of course we were very excited,” says Flaecher. “But then all the head scratching begins.” For one, this particle seems to be 200 times the mass of a proton — twice what we expected of WIMPs. And for another, if dark matter particles were normal WIMPs, we should expect to see lots of lower-energy detections and a small number of high-energy detections. So why did the team find hints of a particle with an energy so much higher than expected?
+“The one event that they’ve seen is not very well explained by the simplest story,” says Slatyer.
+In a flurry of preprints, including one by the LZ collaboration, researchers have proposed that the particle might match a theoretical WIMP called a *Higgsino*. Such a particle might exhibit “heavy” and “light” states but would only send a xenon atom zipping away when in the heavy state. If true, that would explain why LZ and so many other particle detectors haven’t found any hints of particles at lower energy bands, where they’ve been searching.
+But what might’ve set off a high-energy collision? The season, explains Flaecher. Earth’s speed through the galaxy depends on where it is in its revolution around the Sun. During summertime, our planet moves alongside the Sun as it orbits the galaxy. In winter, Earth moves against the Sun’s motion. The galactic background sea of dark matter should theoretically hit Earth the strongest on June 2nd; the LZ particle detection occurred on June 16th.
+However, even if the strange particle turns out to be a Higgsino, that doesn’t close the case on dark matter. Much like with observable matter, dark matter may comprise a whole family of particles, in which the Higgsino would be one member. “There’s just a lot of possibilities right now,” says Gluscevic. “If the LZ \[particle\] turns out to be dark matter, that would really narrow down what we’re looking for.”
+A Renewed Search
+The hunt is now on for more particles like the one LZ might have found. The collaboration has already collected three times as much data as they used in this search; if the particles appear at a steady rate, analysis should yield one to three more detections, says Flaecher. Researchers are already sifting through this treasure trove. Other similar experiments, such as Italy’s XENONnT and China’s PandaX, may also provide interesting results at higher energies.
+Still more experiments under construction will use alternatives to xenon, searching for other possible dark matter particles. Italy’s DarkSide-20k, for example, will use liquid argon, an element lighter than xenon, to search for less energetic particles. A proposal called RES-NOVA would use lead, a heavier element, to probe high energies. And a detector called DAMIC-M is being built in France to hunt for dark matter’s interaction with the electrons of silicon-rich CCDs, more typically found on astronomical telescopes.
+These new projects should improve the sensitivity of dark matter searches by orders of magnitude, says particle astrophysicist Paolo Privitera (University of Chicago), who is the principal investigator on DAMIC-M. “Whenever you make a huge jump \[in sensitivity\], there is the chance of serendipitous discovery.”
+*The gamma-ray glow from our galaxy's center, as seen by the Fermi telescope, is superimposed on a visible-light image of the Milky Way. *NASA / A. Mellinger / Central Michigan Univ. / T. Linden / Univ. of Chicago**
+And if “heavy” particles continue to appear, scientists must be able to confirm that they match our understanding of how dark matter should behave, rather than represent an unaccounted-for background process. To help confirm that, cosmologists are looking at where they think the strongest celestial signal would come: the center of the Milky Way. Dark matter particles ought to be most concentrated there and, if such heavy particles occasionally collide and annihilate one another, says Slatyer, those events would emit corresponding bursts of gamma rays. Ground-based telescopes such as the Cherenkov Telescope Array Observatory, set to come online in late 2026 or early 2027, will search for those signals. And the Fermi Gamma-ray Space Telescope has already been gathering such data, notes Gluscevic, with controversial hints of a gamma-ray excess emanating from the galactic center.
+Dark matter particles could also concentrate and annihilate within the Sun. While gamma rays would remain trapped within the core, high-energy neutrinos could escape, making their way to detectors such as the IceCube Neutrino Observatory in Antarctica or JUNO in China, says Gluscevic. “It will really be a matter of seeing the same signal consistently, in a variety of data sets, in order to actually really exclude all other possibilities.”
+In the meantime, scientists will continue to discuss the nature of LZ’s particle. And if, in the future, this particle does turn out to be our first glimpse of long-sought dark matter? “I’m sure it will be discussed in a speech at a Nobel Prize ceremony,” says Slatyer.
+Don't miss the latest sky events and astronomy news — sign up for our weekly newsletter!
+About Hannah Richter
+Hannah Richter is a freelance Earth, space, and science policy journalist based in Washington, D.C. In addition to Sky&Telescope, her work has appeared in Science, Nature, Scientific American, Popular Mechanics, Smithsonian, WIRED, Science News, Ars Technica, and Sierra, among others. She has also written an e-book for NASA's Fermi Gamma-ray Space Telescope and is an alumna of MIT's Graduate Program in Science Writing.
+Tags
+dark matter
+Comments
+Anthony Barreiro
+September 12, 2026 at 12:02 am
+"Earth’s speed through the galaxy depends on where it is in its revolution around the Sun. During summertime, our planet moves alongside the Sun as it orbits the galaxy. In winter, Earth moves against the Sun’s motion. The galactic background sea of dark matter should theoretically hit Earth the strongest on June 2nd; the LZ particle detection occurred on June 16th."
+I can't quite picture this. An illustration of the Earth's orbit around the Sun relative to the Sun's orbit around the center of the Milky Way would be very helpful.
+I hope this flash of light was the first detection of a dark matter particle. Time will tell.
+Log in to Reply
+You must be logged in to post a comment.
+You must be logged in to post a comment.
+Related Posts
+---
+This Week's Sky at a Glance, September 11 – 20
+By:  September 11, 2026
+Webb Telescope Discovers Surprising Changes in an Asteroid’s Rings
+By:  September 10, 2026
+This Week's Sky at a Glance, September 4 – 13
+By:  September 4, 2026
+Gaps in Stellar Streams May be Common — and Not a Sign of Dark Matter
+By:  September 3, 2026
+Tuesday's Daytime Jupiter Occultation a Warm-Up for the "Big One"
+By:  September 2, 2026
+I Spy the Moon
+By:  September 2, 2026
+September Podcast: Vega & Its Vicinity
+By:  September 1, 2026
+Star Feels Spin of Milky Way’s Black Hole
+By:  August 31, 2026
+NASA Launches Nancy Grace Roman Space Telescope
+By:  August 30, 2026
+Previous    Next
+Subscribe to Sky & Telescope Magazine
+Subscribe
+About S&T
+- About Us
+- Meet the Staff
+- Job Opportunities
+- Shop at Sky / Swag Store
+- Contact Us
+- Subscription Help
+- Email Newsletters
+- Help & Resources
+- Privacy Policy
+- Manage Cookies
+- Website Paywall FAQ
+For Contributors
+- Writing for S&T
+- Image Submission FAQ
+- Tips for Submitting Images
+For Media
+- S&T Press Releases
+- Permission Requests
+For Advertisers
+- Advertising Information
+- Contact Advertising
+Sky & Telescope is part of AAS Sky Publishing, LLC, a wholly owned subsidiary of the American Astronomical Society. Sky & Telescope, Night Sky, and skyandtelescope.org are registered trademarks of AAS Sky Publishing LLC. Sky & Telescope maintains a strict policy of editorial independence from the AAS and its research publications in reporting developments in astronomy to readers.
+Copyright ©2026 AAS Sky Publishing LLC. All rights reserved.
+About S&T
+- About Us
+- Meet the Staff
+- Job Opportunities
+- Shop at Sky / Swag Store
+- Contact Us
+- Subscription Help
+- Email Newsletters
+- Help & Resources
+- Privacy Policy
+- Manage Cookies
+- Website Paywall FAQ
+Join Our Newsletter
+Manage your privacy
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+**Functional Functional Always active**
+The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+**Preferences Preferences**
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+**Statistics Statistics**
+The technical storage or access that is used exclusively for statistical purposes. The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+**Marketing Marketing**
+The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+Statistics
+Marketing
+Features
+Always active
+Always active
+Manage options Manage services Manage {vendor\_count} vendors Read more about these purposes
+Manage options
+{title} {title} {title}
+Manage your privacy
+To provide the best experiences, we and our partners use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us and our partners to process personal data such as browsing behavior or unique IDs on this site and show (non-) personalized ads. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+Click below to consent to the above or make granular choices. Your choices will be applied to this site only. You can change your settings at any time, including withdrawing your consent, by using the toggles on the Cookie Policy, or by clicking on the manage consent button at the bottom of the screen.
+**Functional Functional Always active**
+The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+**Preferences Preferences**
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+**Statistics Statistics**
+The technical storage or access that is used exclusively for statistical purposes. The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+**Marketing Marketing**
+The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+Statistics
+Marketing
+Features
+Always active
+Always active
+Manage options Manage services Manage {vendor\_count} vendors Read more about these purposes
+Manage options
+{title} {title} {title}

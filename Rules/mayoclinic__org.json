@@ -1,0 +1,11 @@
+{
+  "notes": "Mayo Clinic: the article lives inside <form id=mayoform> > article#main-content > .content, which anyarticle strips (form), so select it directly and drop the site chrome around it.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?mayoclinic\\.org/(?:diseases-conditions|tests-procedures|drugs-supplements|healthy-lifestyle|symptoms|first-aid)/[^?#]+",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractor": "const el = dom.querySelector('#main-content .content') || dom.querySelector('article#main-content'); if (!el) return SS.failure('no #main-content .content'); const cleaned = SS.clean(el, ['.thin-content-bar', '.contentbox', '.mayoad', '.sidebar', '.care-at-mayo-clinic', '.requestappt', '.sectionnav', '.pubdate', '.print', '.references', '.acces-list-container', '.tableofcontents', 'nav', 'button', 'script', 'style']); const a = SS.articleFromElement(dom, url, cleaned); if (!a.markdown || a.markdown.split(/\\s+/).length < 80) return SS.failure('article body too short'); return SS.success(a);"
+    }
+  ]
+}

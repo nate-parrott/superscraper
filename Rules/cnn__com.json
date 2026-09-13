@@ -1,21 +1,12 @@
 {
-  "notes": "CNN.",
+  "notes": "CNN: every rss.cnn.com feed stopped updating in April 2023 and the site advertises no feed. Listings come from the Google News sitemap (titles, dates, images). Articles via anyarticle.",
   "rules": [
     {
       "urlRegex": "^https?://(?:www\\.|edition\\.)?cnn\\.com/?(?:\\?.*)?$",
       "target": "stories_list",
-      "rssUrlScheme": {
-        "urlTemplate": "http://rss.cnn.com/rss/cnn_topstories.rss",
-        "isFullText": false
-      }
-    },
-    {
-      "urlRegex": "^https?://(?:www\\.|edition\\.)?cnn\\.com/(world|us|politics|business|health|entertainment|tech|travel|style|sport)/?(?:\\?.*)?$",
-      "target": "stories_list",
-      "rssUrlScheme": {
-        "urlTemplate": "http://rss.cnn.com/rss/cnn_$1.rss",
-        "isFullText": false
-      }
+      "extractMode": "static_html",
+      "fetch": { "urlTemplate": "https://www.cnn.com/sitemap/news.xml" },
+      "staticExtractor": "const dec = (s) => s.replace(/<!\\[CDATA\\[(.*?)\\]\\]>/gs, '$1').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").replace(/&apos;/g, \"'\").trim(); const items = []; for (const m of html.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)) { const b = m[1]; const loc = /<loc>\\s*([^<]+?)\\s*<\\/loc>/.exec(b); const title = /<news:title>([\\s\\S]*?)<\\/news:title>/.exec(b); const date = /<news:publication_date>([^<]+)<\\/news:publication_date>/.exec(b); const img = /<image:loc>\\s*([^<]+?)\\s*<\\/image:loc>/.exec(b); if (!loc || !title) continue; const u = dec(loc[1]); if (/\\/(videos?|live-news|gallery)\\//.test(u)) continue; items.push({ id: u, url: u, mainText: dec(title[1]), publishedAt: date ? date[1] : undefined, images: img ? [{ url: dec(img[1]) }] : [] }); } if (!items.length) return SS.failure('no urls in sitemap'); items.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '')); return SS.success(SS.listing(items, { title: 'CNN' }));"
     }
   ]
 }

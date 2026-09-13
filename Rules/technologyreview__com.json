@@ -1,0 +1,21 @@
+{
+  "notes": "MIT Technology Review: full-text WordPress feeds for the front page and topics. Articles via anyarticle (drops the first paragraphs as of 2026-09; feed content is complete).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?technologyreview\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.technologyreview.com/feed/",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?technologyreview\\.com/topic/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.technologyreview.com/topic/$1/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

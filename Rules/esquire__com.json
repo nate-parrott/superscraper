@@ -1,0 +1,13 @@
+{
+  "notes": "Esquire: headline-only RSS (no feed link in the page HTML). Articles via anyarticle.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?esquire\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.esquire.com/rss/all.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

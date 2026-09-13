@@ -1,5 +1,7 @@
 # Why Do These Fossil Shells Flip Their Spirals Every Few Millennia?
 
+The mystery of the flipping foraminifera may conceal a rarely observed evolutionary process playing out across the planet.
+
 ![](https://www.quantamagazine.org/wp-content/uploads/2026/09/FlippingForams-cr-Ada-Zejun-Shen-Lede-scaled.webp)
 
 *Ada Zejun Shen for *Quanta Magazine**

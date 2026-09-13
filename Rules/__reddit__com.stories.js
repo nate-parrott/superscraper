@@ -1,8 +1,11 @@
-const posts = Array.from(document.querySelectorAll('shreddit-post'));
+let posts = Array.from(document.querySelectorAll('shreddit-post'));
 if (!posts.length) {
   if (/blocked|access denied|too many requests/i.test(document.title) || document.querySelector('shreddit-blocked')) return SS.failure('reddit blocked the request');
   return SS.loading();
 }
+// The first poll often sees only the first few server-rendered posts; give the feed a few polls to fill in (and nudge lazy loading).
+window.__ssRedditPolls = (window.__ssRedditPolls || 0) + 1;
+if (posts.length < 10 && window.__ssRedditPolls < 5) { window.scrollTo(0, Math.min(document.body.scrollHeight, 2500 * window.__ssRedditPolls)); await SS.sleep(600); posts = Array.from(document.querySelectorAll('shreddit-post')); if (posts.length < 10) return SS.loading(); }
 const items = posts.map((p) => {
   const a = (n) => p.getAttribute(n);
   const permalink = SS.absUrl(a('permalink'), url);

@@ -1,5 +1,9 @@
 # OpenAI delaying IPO amid AI safety concerns, Sam Altman says
 
+[OpenAI](https://www.axios.com/2026/09/10/openai-hugging-face-senate-investigation-hawley) will not go public this year given all the safety work it needs to do, CEO Sam Altman said in a [Fortune interview](https://www.youtube.com/watch?v=2my-NU6LuCM&list=PLS8YLn_6PU1nBYKC_QRMkbmFk6zpSN7Iy&index=2) released Saturday.
+
+**Why it matters:** Altman's comments come as fears over [doomsday AI scenarios](https://www.axios.com/2026/09/12/anthropic-ai-amodei-pacing) have ramped up since an Anthropic [employee resigned](https://www.axios.com/2026/09/09/anthropic-researcher-ai-warning-interview) and issued a dire warning about AI's capabilities.
+
 **What they're saying:** "Right now would be an ill-advised moment to go public," Altman [said](https://www.youtube.com/watch?v=2my-NU6LuCM&list=PLS8YLn_6PU1nBYKC_QRMkbmFk6zpSN7Iy&index=2).
 
 - "I would say not 2026, yeah. We got a lot of stuff to do," Altman told Fortune editor-in-chief Alyson Shontell.

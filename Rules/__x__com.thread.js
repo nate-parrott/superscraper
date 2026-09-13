@@ -1,6 +1,8 @@
 function xIsSignedOut() {
   if (document.querySelector('[data-testid="AppTabBar_Profile_Link"], [data-testid="SideNav_AccountSwitcher_Button"], a[href="/compose/post"]')) return false;
-  if (document.querySelector('[data-testid="loginButton"], a[href="/login"], a[href="/i/flow/login"], [data-testid="signupButton"], a[href="/i/flow/signup"]')) return true;
+  if (document.querySelector('[data-testid="loginButton"], a[href="/login"], a[href="/i/flow/login"], [data-testid="signupButton"], a[href="/i/flow/signup"], a[href*="onboarding/web?mode=login"]')) return true;
+  const landing = (document.body && document.body.innerText) || '';
+  if (!document.querySelector('article[data-testid="tweet"]') && /continue with (google|apple|phone)/i.test(landing) && /email or username/i.test(landing)) return true; // anonymous x.com landing page
   const t = (document.body && document.body.innerText) || '';
   return /\bLog in\b/.test(t) && /\bSign up\b/i.test(t) && !document.querySelector('article[data-testid="tweet"]');
 }

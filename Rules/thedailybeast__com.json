@@ -1,0 +1,19 @@
+{
+  "notes": "The Daily Beast: Arc feed for listings. Short 'cheat sheet' article URLs render a page stacking many items (anyarticle picks the wrong one); the extractor locates ours by slug. Regular articles use .b-article-body.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?thedailybeast\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.thedailybeast.com/arc/outboundfeeds/rss/",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?thedailybeast\\.com/(?:[a-z-]+/)?[a-z0-9-]+/?(?:\\?.*)?$",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractorFile": "thedailybeast__com.article.js"
+    }
+  ]
+}

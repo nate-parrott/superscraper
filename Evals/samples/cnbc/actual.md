@@ -1,5 +1,10 @@
 # Musk, Altman support Anthropic’s Amodei as he shares plan to ‘slow the pace’ of advancing AI capabilities
 
+- Anthropic CEO Dario Amodei published an essay on Saturday urging AI companies to intentionally pace how quickly they improve model capabilities.
+- Amodei proposed a three-step plan that he said will help temper the pace of development without "sacrificing commercial advantage or the United States' lead in AI."
+- Amodei's essay landed after an Anthropic researcher set off a firestorm on social media this week by announcing he quit his job at the company.
+- Elon Musk and Sam Altman signaled their support of Amodei’s proposal, with the SpaceX CEO saying on social media platform X, “Dario is right.”
+
 Dario Amodei, co-founder and chief executive officer of Anthropic, during an interview on "The Circuit with Emily Chang" at Anthropic's headquarters in San Francisco, California, US, on Thursday, April 30, 2026.
 
 Jason Henry | Bloomberg | Getty Images
@@ -25,13 +30,6 @@ The essay landed after an Anthropic researcher set off a [firestorm on social me
 While extreme, concerns about the potential for AI to cause human extinction or other catastrophic events are not new in AI research circles. In 2023, for instance, prominent AI researchers and executives, including Amodei and OpenAI's [Altman](https://www.cnbc.com/sam-altman/), [signed a statement](https://aistatement.com/work/statement-on-ai-extinction-risk) that said, "Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war."
 
 Amodei said Saturday that while pausing or slowing AI development has been floated since 2023, it made "little sense" to do so at that time. He said models were not powerful enough to take action in the real world at that point, and they were also not yet capable of "significant deception, manipulation, cheating, or cyberattacks."
-
-## Read more CNBC tech news
-
-- [Apple event live updates: First foldable iPhone, new watch series expected as Ternus makes debut](https://www.cnbc.com/2026/09/09/apple-event-today-live-updates.html)
-- [Andreessen- and Thiel-backed defense startup opens U.S. missile factory as it exits stealth](https://www.cnbc.com/2026/09/09/defense-tech-covenant-anthem-missile.html)
-- [Anthropic researcher says AI has more than 10% chance of 'killing all humans' after colleague quits](https://www.cnbc.com/2026/09/09/anthropic-researcher-quits-ai-safety.html)
-- [How one hedge-fund manager built his firm to be powered entirely by AI agents](https://www.cnbc.com/2026/09/08/brian-kelly-bracket22-ai-agents.html)
 
 "I continue to believe that AI can enormously improve the quality of human life. My desire to achieve these benefits is undimmed," Amodei wrote. "But the benefits will only be achieved if we build the technology in the right way, and — so long as we use the time we gain well — it is worth taking unusually deliberate care to get it right."
 

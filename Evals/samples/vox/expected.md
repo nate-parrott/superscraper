@@ -20,10 +20,6 @@ Giuliani’s rant, to be clear, is not really news in its own right; 25 years on
 
 But Giuliani’s remarks are, unfortunately, emblematic of a disturbing trend in Republican politics, where [open, aggressive Islamophobia is on the rise](https://x.com/rozina_ali/status/2098100121497940002?s=20) — 25 years after a particularly ugly brand of it emerged in response to 9/11. One major difference between then and now? In 2001, many politicians tried to tamp it down rather than inflame it.
 
-### Related
-
-- [Islamophobia is getting worse in Texas. One strange movie is helping drive it.](https://www.vox.com/politics/500726/muslim-documentary-texas-michigan-republican-evangelical-christian-activist-islamophobia)
-
 As Nathan Lean, an assistant teaching professor at North Carolina State University and author of the book *The Islamophobia Industry*, [explained to my colleague Christian Paz last month](https://www.vox.com/politics/500726/muslim-documentary-texas-michigan-republican-evangelical-christian-activist-islamophobia): “Islamophobia has passed the dinner table test. You can say things about Muslims with basic impunity today. And it’s institutionalized in the way that prejudice that targets other marginalized communities is not.”
 
 ## The GOP is running on Islamophobia in 2026
@@ -36,19 +32,11 @@ At another point in Cruz’s speech, [attendees screamed](https://x.com/BulwarkC
 
 [As Christian reports](https://www.vox.com/politics/500726/muslim-documentary-texas-michigan-republican-evangelical-christian-activist-islamophobia), Michigan and especially Texas have both been on the front lines of rising Islamophobia.
 
-### Related
-
-- [What an Abdul El-Sayed win means for Muslim voters](https://www.vox.com/politics/498273/michigan-arab-muslim-abdul-el-sayed-win-dearborn-abdullah-hammoud-voters)
-
 Michigan has a large Muslim population in cities like [Dearborn](https://www.vox.com/politics/498273/michigan-arab-muslim-abdul-el-sayed-win-dearborn-abdullah-hammoud-voters) and Hamtramck, and El-Sayed has drawn particular vitriol; Rep. Nancy Mace (R-SC) [wrote last month](https://apnews.com/article/abdul-el-sayed-anti-muslim-backlash-mosques-655b2bdeee93207fdffcc248f5928c80) that “Every single Muslim holding public office in America is a Trojan horse, and a threat to both national security and our republic.”
 
 And in Texas, as the New York Times [reported at length last month](https://www.nytimes.com/2026/08/17/us/politics/islamophobia-texas.html), Islamophobia has become a matter of policy as well as rhetoric from Republican Gov. Greg Abbott and other politicians in the state.
 
 El-Sayed, in Michigan, has described the attacks as an attempt to distract voters from other issues. “They’re going to point at me, they’re going to point at my name, like, ‘Wow, he’s different,’” [he said last month](https://www.c-span.org/clip/campaign-2026/el-sayed-my-name-is-not-raising-your-gas-prices/5204057). “My name is not raising your gas prices. My name is not taking us to war. My name is not the reason you can’t afford your groceries.”
-
-### Related
-
-- [Trump keeps telling voters he doesn’t care much about affordability](https://www.vox.com/politics/502567/trump-iran-gas-prices-republican-midterm-convention)
 
 Without [much else to run on](https://www.vox.com/politics/502567/trump-iran-gas-prices-republican-midterm-convention), though, Republicans seem to have decided they’re all-in on Islamophobia.
 

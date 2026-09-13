@@ -13,7 +13,7 @@
 ![No tracking](https://camo.githubusercontent.com/8e5d6709fa42cff22cba411bc5b5867d81b18d14aec994e847e35213620e0d24/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f747261636b696e672d6e6f6e652d3164396266303f7374796c653d666c61742d737175617265)
 
 **Read one X post and leave.**
- A Chrome (Manifest V3) extension that opens x.com and twitter.com post links in a popup instead of sending you to the full site.
+A Chrome (Manifest V3) extension that opens x.com and twitter.com post links in a popup instead of sending you to the full site.
 
 ![Add to Chrome](https://camo.githubusercontent.com/03636d987359c6ec6f2fd90907539ac3be4dd0a111175a8c8fbbb3d21f0c6c7a/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f416464253230746f2532304368726f6d652d3164396266303f7374796c653d666f722d7468652d6261646765266c6f676f3d676f6f676c656368726f6d65266c6f676f436f6c6f723d7768697465)
 

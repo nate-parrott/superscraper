@@ -1,0 +1,1859 @@
+
+	<!doctype html>
+<html class="no-js" lang="en-US" >
+<head>
+	<meta charset="utf-8" />
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+			<script>
+				dataLayer = [ {"post_id":"103515","canonicalUrl":"https:\/\/undark.org\/2026\/09\/11\/book-review-lethal-autonomy\/","publishDate":"09112026","pageType":"post","category":[{"term_id":354,"name":"Books","slug":"books","term_group":0,"term_taxonomy_id":354,"taxonomy":"category","description":"Reviews, excerpts, interviews, and Undark's signature feature, \"What I Left Out.\"","parent":0,"count":433,"filter":"raw","cat_ID":354,"category_count":433,"category_description":"Reviews, excerpts, interviews, and Undark's signature feature, \"What I Left Out.\"","cat_name":"Books","category_nicename":"books","category_parent":0}],"tags":[{"term_id":1086,"name":"Science Policy","slug":"science-policy","term_group":0,"term_taxonomy_id":1086,"taxonomy":"post_tag","description":"","parent":0,"count":428,"filter":"raw"},{"term_id":5151,"name":"Technology &amp; Innovation","slug":"technology-innovation","term_group":0,"term_taxonomy_id":5151,"taxonomy":"post_tag","description":"","parent":0,"count":277,"filter":"raw"}],"author":"Sarah Scoles","numberOfComments":0}]
+			</script>
+				<!-- Google Tag Manager -->
+		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-TRJR2MW');</script>
+		<!-- End Google Tag Manager -->
+		
+	<!-- This site is optimized with the Yoast SEO Premium plugin v28.2 (Yoast SEO v28.2) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>Review: A Vision of a Future Where Machines Fight Wars</title>
+	<meta name="description" content="Former Defense official Frank Kendall envisions a battlefield where vehicles and weapons operate largely on their own." />
+	<link rel="canonical" href="https://undark.org/2026/09/11/book-review-lethal-autonomy/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Review: A Vision of a Future Where Machines Fight Wars" />
+	<meta property="og:description" content="Former Defense official Frank Kendall envisions a battlefield where vehicles and weapons operate largely on their own." />
+	<meta property="og:url" content="https://undark.org/2026/09/11/book-review-lethal-autonomy/" />
+	<meta property="og:site_name" content="Undark Magazine" />
+	<meta property="article:publisher" content="https://www.facebook.com/undarkmagazine/" />
+	<meta property="article:published_time" content="2026-09-11T07:36:32+00:00" />
+	<meta property="og:image" content="https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop.jpg" />
+	<meta property="og:image:width" content="1920" />
+	<meta property="og:image:height" content="1080" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="author" content="Sarah Scoles" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:creator" content="@undarkmag" />
+	<meta name="twitter:site" content="@undarkmag" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/undark.org\/2026\/09\/11\/book-review-lethal-autonomy\/#article","url":"https:\/\/undark.org\/2026\/09\/11\/book-review-lethal-autonomy\/","name":"Review: A Vision of a Future Where Machines Fight Wars","isPartOf":{"@id":"https:\/\/undark.org\/#website"},"image":{"@type":"ImageObject","@id":"https:\/\/undark.org\/wp-content\/uploads\/2026\/09\/GettyImages-2264957955_crop.jpg","url":"https:\/\/undark.org\/wp-content\/uploads\/2026\/09\/GettyImages-2264957955_crop.jpg","width":"1920","height":"1080"},"thumbnailUrl":"https:\/\/undark.org\/wp-content\/uploads\/2026\/09\/GettyImages-2264957955_crop.jpg","datePublished":"2026-09-11T07:36:32+00:00","description":"Former Defense official Frank Kendall envisions a battlefield where vehicles and weapons operate largely on their own.","inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/undark.org\/2026\/09\/11\/book-review-lethal-autonomy\/"]}],"headline":"Review: A Vision of a Future Where Machines Fight Wars","mainEntityofPage":{"@type":"WebPage","breadcrumb":{"@id":"https:\/\/undark.org\/2026\/09\/11\/book-review-lethal-autonomy\/#breadcrumb"}},"author":[{"@id":"https:\/\/undark.org\/#\/schema\/person\/image\/79b771d437851d6c1199364025b89271"}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/undark.org\/2026\/09\/11\/book-review-lethal-autonomy\/#primaryimage","url":"https:\/\/undark.org\/wp-content\/uploads\/2026\/09\/GettyImages-2264957955_crop.jpg","contentUrl":"https:\/\/undark.org\/wp-content\/uploads\/2026\/09\/GettyImages-2264957955_crop.jpg","width":1920,"height":1080,"caption":"In Kyiv, Ukraine, FPV training drones — which have human operators — are seen on a wall at the Killhouse Academy drone training center on March 4, 2026."},{"@type":"BreadcrumbList","@id":"https:\/\/undark.org\/2026\/09\/11\/book-review-lethal-autonomy\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/undark.org\/"},{"@type":"ListItem","position":"2","name":"Books","item":"https:\/\/undark.org\/category\/books\/"},{"@type":"ListItem","position":3,"name":"Review: A Vision of a Future Where Machines Fight Wars"}]},{"@type":"WebSite","@id":"https:\/\/undark.org\/#website","url":"https:\/\/undark.org\/","name":"Undark Magazine","description":"Truth, Beauty, Science.","publisher":{"@id":"https:\/\/undark.org\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/undark.org\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/undark.org\/#organization","name":"Undark Magazine","alternateName":"Undark","url":"https:\/\/undark.org\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/undark.org\/#\/schema\/logo\/image\/","url":"https:\/\/undark.org\/wp-content\/uploads\/2019\/09\/undark-logo-black@2x.png","contentUrl":"https:\/\/undark.org\/wp-content\/uploads\/2019\/09\/undark-logo-black@2x.png","width":1058,"height":173,"caption":"Undark Magazine"},"image":{"@id":"https:\/\/undark.org\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/undarkmagazine\/","https:\/\/x.com\/undarkmag","https:\/\/www.instagram.com\/undarkmagazine\/","https:\/\/www.linkedin.com\/company\/undark-magazine\/"],"description":"Undark is a non-profit, editorially independent digital magazine exploring the intersection of science and society. It is published with generous funding from the John S. and James L. Knight Foundation, through its Knight Science Journalism Fellowship Program at MIT.","email":"editorial@undark.org","foundingDate":"2016-01-01","numberOfEmployees":{"@type":"QuantitativeValue","minValue":"1","maxValue":"10"},"publishingPrinciples":"https:\/\/undark.org\/editorial-independence\/","ownershipFundingInfo":"https:\/\/undark.org\/funding-transparency\/","actionableFeedbackPolicy":"https:\/\/undark.org\/meet-our-team\/","correctionsPolicy":"https:\/\/undark.org\/corrections-policy\/","ethicsPolicy":"https:\/\/undark.org\/editorial-independence\/"},{"@type":"Person","@id":"https:\/\/undark.org\/#\/schema\/person\/image\/79b771d437851d6c1199364025b89271","name":"Sarah Scoles","description":"Sarah Scoles is a science journalist based in Colorado, and a senior contributor to Undark. She is the author of “Making Contact,” “They Are Already Here,” and “Countdown: The Blinding Future of 21st Century Nuclear Weapons.”","url":"https:\/\/undark.org\/author\/sarah-scoles\/"}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//www.googleoptimize.com' />
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel='dns-prefetch' href='//v0.wordpress.com' />
+<link rel="alternate" type="application/rss+xml" title="Undark Magazine &raquo; Feed" href="https://undark.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Undark Magazine &raquo; Comments Feed" href="https://undark.org/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Undark Magazine &raquo; Review: A Vision of a Future Where Machines Fight Wars Comments Feed" href="https://undark.org/2026/09/11/book-review-lethal-autonomy/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://undark.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fundark.org%2F2026%2F09%2F11%2Fbook-review-lethal-autonomy%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://undark.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fundark.org%2F2026%2F09%2F11%2Fbook-review-lethal-autonomy%2F&#038;format=xml" />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/heldane-text-regular.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/heldane-text-bold.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/heldane-text-regular-italic.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/heldane-text-bold-italic.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/heldane-display-regular.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/heldane-display-bold.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/heldane-display-regular-italic.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/heldane-display-bold-italic.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+			<link rel="preload" href="https://undark.org/wp-content/themes/undark-theme-2019/dist/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin />
+		<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='jetpack_related-posts-css' href='https://undark.org/wp-content/plugins/jetpack/modules/related-posts/related-posts.css?ver=20240116' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://undark.org/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-pullquote-inline-css">
+.wp-block-pullquote{box-sizing:border-box;margin:0 0 1em;overflow-wrap:break-word;padding:4em 0;text-align:center}.wp-block-pullquote blockquote,.wp-block-pullquote p{color:inherit}.wp-block-pullquote blockquote{margin:0}.wp-block-pullquote p{margin-top:0}.wp-block-pullquote p:last-child{margin-bottom:0}.wp-block-pullquote.alignleft,.wp-block-pullquote.alignright{max-width:420px}.wp-block-pullquote cite,.wp-block-pullquote footer{position:relative}.wp-block-pullquote .has-text-color a{color:inherit}.wp-block-pullquote.has-text-align-left blockquote{text-align:left}.wp-block-pullquote.has-text-align-right blockquote{text-align:right}.wp-block-pullquote.has-text-align-center blockquote{text-align:center}.wp-block-pullquote.is-style-solid-color{border:none}.wp-block-pullquote.is-style-solid-color blockquote{margin-left:auto;margin-right:auto;max-width:60%}.wp-block-pullquote.is-style-solid-color blockquote p{font-size:2em;margin-bottom:0;margin-top:0}.wp-block-pullquote.is-style-solid-color blockquote cite{font-style:normal;text-transform:none}.wp-block-pullquote :where(cite){color:inherit;display:block}
+/*# sourceURL=https://undark.org/wp-includes/blocks/pullquote/style.min.css */
+</style>
+
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #0a0a0a;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--shady-peacock: #101f21;--wp--preset--color--peacock: #1b3437;--wp--preset--color--forest: #1e352a;--wp--preset--color--steel: #5c6670;--wp--preset--color--sage: #7f948d;--wp--preset--color--opal: #a8c4bb;--wp--preset--color--leaf: #c1d4cd;--wp--preset--color--beige: #f9f6f3;--wp--preset--color--bone: #faf6f2;--wp--preset--color--seashell: #f1f1ef;--wp--preset--color--brick: #b06d52;--wp--preset--color--gold: #cba17d;--wp--preset--color--yellow: #f0e68c;--wp--preset--color--pure-black: #000000;--wp--preset--color--dark-gray: #8a8a8a;--wp--preset--color--medium-gray: #bfbfbf;--wp--preset--color--green-gray: #cbd4d1;--wp--preset--color--light-gray: #e6e6e6;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 1rem;--wp--preset--font-size--medium: inherit;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--h-6: 1rem;--wp--preset--font-size--h-5: clamp(1.0625rem, 1.063rem + ((1vw - 0.2rem) * 0.234), 1.25rem);--wp--preset--font-size--h-4: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.547), 1.5625rem);--wp--preset--font-size--h-3: clamp(0.5rem, 0.5rem + ((1vw - 0.2rem) * 1.797), 1.9375rem);--wp--preset--font-size--h-2: clamp(1.875rem, 1.875rem + ((1vw - 0.2rem) * 0.781), 2.5rem);--wp--preset--font-size--h-1: clamp(2.25rem, 2.25rem + ((1vw - 0.2rem) * 2.688), 4.4rem);--wp--preset--font-family--sans-serif: "Inter", Arial, sans-serif;--wp--preset--font-family--serif: "Heldane Text", 'Times New Roman', serif;--wp--preset--spacing--20: 1rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 20px;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 40px;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 1500px;--wp--style--global--wide-size: 1500px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: var(--wp--preset--spacing--20); margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: var(--wp--preset--spacing--20); }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: var(--wp--preset--spacing--20);margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: var(--wp--preset--spacing--20);margin-block-end: 0;}:root :where(.is-layout-flex){gap: var(--wp--preset--spacing--20);}:root :where(.is-layout-grid){gap: var(--wp--preset--spacing--20);}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{font-family: var(--wp--preset--font-family--serif);padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: var(--wp--preset--color--green-gray);border-radius: 0;border-width: 0;color: var(--wp--preset--color--black);font-family: var(--wp--preset--font-family--sans-serif);font-size: inherit;font-style: inherit;font-weight: bold;letter-spacing: 1px;line-height: inherit;padding-top: 12px;padding-right: 26px;padding-bottom: 12px;padding-left: 26px;text-decoration: none !important;text-transform: uppercase;}:root :where(.wp-element-caption, .wp-block-audio figcaption, .wp-block-embed figcaption, .wp-block-gallery figcaption, .wp-block-image figcaption, .wp-block-table figcaption, .wp-block-video figcaption){font-size: 0.875rem;line-height: 1.3rem;margin-top: var(--wp--preset--spacing--30);margin-right: 0;margin-bottom: 0;margin-left: 0;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-shady-peacock-color{color: var(--wp--preset--color--shady-peacock) !important;}.has-peacock-color{color: var(--wp--preset--color--peacock) !important;}.has-forest-color{color: var(--wp--preset--color--forest) !important;}.has-steel-color{color: var(--wp--preset--color--steel) !important;}.has-sage-color{color: var(--wp--preset--color--sage) !important;}.has-opal-color{color: var(--wp--preset--color--opal) !important;}.has-leaf-color{color: var(--wp--preset--color--leaf) !important;}.has-beige-color{color: var(--wp--preset--color--beige) !important;}.has-bone-color{color: var(--wp--preset--color--bone) !important;}.has-seashell-color{color: var(--wp--preset--color--seashell) !important;}.has-brick-color{color: var(--wp--preset--color--brick) !important;}.has-gold-color{color: var(--wp--preset--color--gold) !important;}.has-yellow-color{color: var(--wp--preset--color--yellow) !important;}.has-pure-black-color{color: var(--wp--preset--color--pure-black) !important;}.has-dark-gray-color{color: var(--wp--preset--color--dark-gray) !important;}.has-medium-gray-color{color: var(--wp--preset--color--medium-gray) !important;}.has-green-gray-color{color: var(--wp--preset--color--green-gray) !important;}.has-light-gray-color{color: var(--wp--preset--color--light-gray) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-shady-peacock-background-color{background-color: var(--wp--preset--color--shady-peacock) !important;}.has-peacock-background-color{background-color: var(--wp--preset--color--peacock) !important;}.has-forest-background-color{background-color: var(--wp--preset--color--forest) !important;}.has-steel-background-color{background-color: var(--wp--preset--color--steel) !important;}.has-sage-background-color{background-color: var(--wp--preset--color--sage) !important;}.has-opal-background-color{background-color: var(--wp--preset--color--opal) !important;}.has-leaf-background-color{background-color: var(--wp--preset--color--leaf) !important;}.has-beige-background-color{background-color: var(--wp--preset--color--beige) !important;}.has-bone-background-color{background-color: var(--wp--preset--color--bone) !important;}.has-seashell-background-color{background-color: var(--wp--preset--color--seashell) !important;}.has-brick-background-color{background-color: var(--wp--preset--color--brick) !important;}.has-gold-background-color{background-color: var(--wp--preset--color--gold) !important;}.has-yellow-background-color{background-color: var(--wp--preset--color--yellow) !important;}.has-pure-black-background-color{background-color: var(--wp--preset--color--pure-black) !important;}.has-dark-gray-background-color{background-color: var(--wp--preset--color--dark-gray) !important;}.has-medium-gray-background-color{background-color: var(--wp--preset--color--medium-gray) !important;}.has-green-gray-background-color{background-color: var(--wp--preset--color--green-gray) !important;}.has-light-gray-background-color{background-color: var(--wp--preset--color--light-gray) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-shady-peacock-border-color{border-color: var(--wp--preset--color--shady-peacock) !important;}.has-peacock-border-color{border-color: var(--wp--preset--color--peacock) !important;}.has-forest-border-color{border-color: var(--wp--preset--color--forest) !important;}.has-steel-border-color{border-color: var(--wp--preset--color--steel) !important;}.has-sage-border-color{border-color: var(--wp--preset--color--sage) !important;}.has-opal-border-color{border-color: var(--wp--preset--color--opal) !important;}.has-leaf-border-color{border-color: var(--wp--preset--color--leaf) !important;}.has-beige-border-color{border-color: var(--wp--preset--color--beige) !important;}.has-bone-border-color{border-color: var(--wp--preset--color--bone) !important;}.has-seashell-border-color{border-color: var(--wp--preset--color--seashell) !important;}.has-brick-border-color{border-color: var(--wp--preset--color--brick) !important;}.has-gold-border-color{border-color: var(--wp--preset--color--gold) !important;}.has-yellow-border-color{border-color: var(--wp--preset--color--yellow) !important;}.has-pure-black-border-color{border-color: var(--wp--preset--color--pure-black) !important;}.has-dark-gray-border-color{border-color: var(--wp--preset--color--dark-gray) !important;}.has-medium-gray-border-color{border-color: var(--wp--preset--color--medium-gray) !important;}.has-green-gray-border-color{border-color: var(--wp--preset--color--green-gray) !important;}.has-light-gray-border-color{border-color: var(--wp--preset--color--light-gray) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-h-6-font-size{font-size: var(--wp--preset--font-size--h-6) !important;}.has-h-5-font-size{font-size: var(--wp--preset--font-size--h-5) !important;}.has-h-4-font-size{font-size: var(--wp--preset--font-size--h-4) !important;}.has-h-3-font-size{font-size: var(--wp--preset--font-size--h-3) !important;}.has-h-2-font-size{font-size: var(--wp--preset--font-size--h-2) !important;}.has-h-1-font-size{font-size: var(--wp--preset--font-size--h-1) !important;}.has-sans-serif-font-family{font-family: var(--wp--preset--font-family--sans-serif) !important;}.has-serif-font-family{font-family: var(--wp--preset--font-family--serif) !important;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='cookie-notice-front-css' href='https://undark.org/wp-content/plugins/cookie-notice/css/front.min.css?ver=3.1.4' media='all' />
+<link rel='stylesheet' id='ep_general_styles-css' href='https://undark.org/wp-content/plugins/elasticpress/dist/css/general-styles.css?ver=66295efe92a630617c00' media='all' />
+<link rel='stylesheet' id='undark-styles-css' href='https://undark.org/wp-content/themes/undark-theme-2019/dist/css/undark-styles.css?ver=a14856ae11586b986b20' media='all' />
+<link rel='stylesheet' id='print-styles-css' href='https://undark.org/wp-content/themes/undark-theme-2019/dist/css/print-styles.css?ver=f3f746879a0d600a4cb5' media='print' />
+<link rel='stylesheet' id='slick-styles-css' href='https://undark.org/wp-content/themes/undark-theme-2019/dist/css/slick-styles.css?ver=427a3d9acadb09c2ce89' media='all' />
+<link rel='stylesheet' id='lightbox-css-css' href='https://undark.org/wp-content/themes/undark-theme-2019/other/css/lightbox.min.css?ver=1.8.1' media='all' />
+<link rel='stylesheet' id='sharedaddy-css' href='https://undark.org/wp-content/plugins/jetpack/modules/sharedaddy/sharing.css?ver=16.0.1' media='all' />
+<link rel='stylesheet' id='social-logos-css' href='https://undark.org/wp-content/plugins/jetpack/_inc/build/social-logos/social-logos.css?ver=16.0.1' media='all' />
+<script id="jetpack_related-posts-js-extra">
+var related_posts_js_options = {"post_heading":"h4"};
+//# sourceURL=jetpack_related-posts-js-extra
+</script>
+<script id="jetpack_related-posts-js" src="https://undark.org/wp-content/plugins/jetpack/_inc/build/related-posts/related-posts.min.js?ver=20240116"></script>
+<script id="cookie-notice-front-js-before">
+var cnArgs = {"ajaxUrl":"https:\/\/undark.org\/wp-admin\/admin-ajax.php","nonce":"5f7855e457","hideEffect":"fade","position":"bottom","onScroll":false,"onScrollOffset":100,"onClick":false,"cookieName":"cookie_notice_accepted","cookieTime":2592000,"cookieTimeRejected":2592000,"globalCookie":false,"redirection":false,"cache":true,"revokeCookies":false,"revokeCookiesOpt":"automatic"};
+
+//# sourceURL=cookie-notice-front-js-before
+</script>
+<script id="cookie-notice-front-js" src="https://undark.org/wp-content/plugins/cookie-notice/js/front.min.js?ver=3.1.4"></script>
+<script id="jquery-core-js" src="https://undark.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://undark.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="imagesloaded-js" src="https://undark.org/wp-includes/js/imagesloaded.min.js?ver=5.0.0"></script>
+<script id="inview-js" src="https://undark.org/wp-content/themes/undark-theme-2019/other/js/jquery.inview.min.js?ver=1.1.2"></script>
+<script id="undark-googleoptimize-js" src="https://www.googleoptimize.com/optimize.js?id=OPT-54FVF63"></script>
+<script async data-wp-strategy="async" id="undark-googletagmanager-js" src="https://www.googletagmanager.com/gtag/js?id=AW-847935500"></script>
+<link rel="https://api.w.org/" href="https://undark.org/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://undark.org/wp-json/wp/v2/posts/103515" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://undark.org/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://wp.me/p770gF-qVB' />
+<!-- Stream WordPress user activity plugin v4.3.0 -->
+	<style>img#wpstats{display:none}</style>
+		<script>
+	!function(f,b,e,v,n,t,s)
+	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+	n.queue=[];t=b.createElement(e);t.async=!0;
+	t.src=v;s=b.getElementsByTagName(e)[0];
+	s.parentNode.insertBefore(t,s)}(window, document,'script',
+	'https://connect.facebook.net/en_US/fbevents.js');
+	fbq('init', '268725617353173');
+	fbq('track', 'PageView');
+</script>
+		<!-- Google tag (gtag.js) -->
+		<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-847935500'); </script>
+		<link rel="icon" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-180x180.png" />
+<meta name="msapplication-TileImage" content="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-270x270.png" />
+<link rel="apple-touch-icon" sizes="57x57" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-57x57.png" />
+<link rel="apple-touch-icon" sizes="60x60" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-60x60.png" />
+<link rel="apple-touch-icon" sizes="72x72" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-72x72.png" />
+<link rel="apple-touch-icon" sizes="76x76" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-76x76.png" />
+<link rel="apple-touch-icon" sizes="114x114" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-114x114.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-120x120.png" />
+<link rel="apple-touch-icon" sizes="144x144" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-144x144.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-152x152.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-180x180.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-114x114.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="https://undark.org/wp-content/uploads/2019/09/cropped-Favicon-192x192.png" />
+<style id="wp-custom-css">
+/* Please do not remove or alter custom CSS without discussing wtih Tom first. */
+
+
+#unleashed-middle {
+	background-image: url(https://undark.org/wp-content/uploads/2024/11/radium.svg);
+	background-size:180%;
+	background-blend-mode: screen;
+	background-position: 1% -50%;
+background-repeat:no-repeat;
+}
+
+.unleashed-subhead {
+	font-style:normal !important;
+	font-family:heldane,serif;
+	font-size:2em;
+	color:#a38265;
+}
+
+.unleashed-subhead2 {
+	font-size:1.3em !important;
+	padding-left:10%;
+	padding-right:10%;
+	color:#a38265;
+}
+
+.unleashed-credits {
+	font-size: 0.785em !important;
+	font-family: inter, sans-serif !important;
+	padding-left:10%;
+	padding-right:10%;
+	font-style: normal !important;
+}
+
+.grid-container .post-archive-container {
+	background-image: url("https://undark.org/wp-content/uploads/2025/01/radium.png");
+}
+
+.scroll-page p {
+	color:white; 
+}
+
+body.noscroll {
+            overflow: hidden;
+            padding-right: 17px; /* Adjust this value based on your scrollbar width */
+        }
+        .content {
+            height: 2000px; /* Just for demonstration */
+        }
+        .visual {
+            margin: 1px;
+        }
+
+@media (max-width: 768px) {
+
+  .desktop-only {
+
+    display: none;
+
+  }
+}
+
+/* Styles for screens 768px and larger */
+@media (min-width: 769px) {
+    .mobile-only-rs {
+        display: none !important;
+    }
+}
+
+}
+#ssq-page-0-0 #ssq-page-0-1 #ssq-page-0-2 {
+	scroll-snap-type: y mandatory;
+}
+
+@media only screen and (max-width:1299px) {
+	.no-scroll {
+	display:none;
+	}
+}
+
+@media only screen and (min-width: 1300px) {
+	.is-widescreen {
+		display: none;
+	}
+}
+
+@media only screen and (max-width: 599px) {
+	.scroll-page  {
+		margin-left: 3%;
+		margin-right: 3%; 
+		margin-top: 5%; 
+		margin-bottom: 5%;
+	}
+}
+
+.infogram-embed {
+	padding-top: 0px !important;
+	padding-bottom: 0px !important;
+	-webkit-font-smoothing:subpixel-antialiased !important;}
+}
+
+.infogram-caption {
+	margin-top: -1.3rem; 
+}
+
+
+/* Dropdown Button */
+.dropbtn {
+  background-color: #FFFFFF;
+  color: black;
+  padding: 0px;
+  border: none;
+}
+
+/* The container needed to position the dropdown content */
+.dropdown {
+  position: inline;
+  display: block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+  display: block;
+  position: relative;
+	top: -20px;
+  background-color: white;
+	opacity: .9; 
+  min-width: 160px;
+	padding-top:10px;
+	padding-left: 10px;
+	padding-bottom:10px;
+  box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.0);
+  z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+  color: black;
+  padding-left: 10px;
+  text-decoration: none;
+  display: contents;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {background-color: gray;}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {display: inherit;
+
+}
+
+
+
+/* fixes glitch in special projects and breathtaking page templates that rendered the newsletter signup in white text instead of black */
+
+#footer .newsletter-signup .newsletter-signup-title {
+	color:#0a0a0a !important;
+}
+
+/* styling gform titles */
+.gform_legacy_markup_wrapper .gsection .gfield_label, .gform_legacy_markup_wrapper h2.gsection_title, .gform_legacy_markup_wrapper h3.gform_title  {
+	font-size: 1.8em;
+	font-family: inter, sans-serif;
+}
+
+/* added to eliminate secondary transition at end of hover */
+:root {
+	--undark-featured-content-easing: 
+	cubic-bezier(0.175,0.885,0.32,1) !important;
+}
+
+/* added to improve headline size on article pages */
+
+@media screen and (min-width: 64em) {
+h1  {
+    font-size: 4.4rem;
+  }
+}
+
+/* added to achieve the various transition elements asked for on the homepage, but that dev described as being too complicated to get to within scope */
+
+.wp-block-undark-featured-content__aside {
+	transition: background-color .3s ease-out 10ms !important;
+}
+
+.wp-block-undark-featured-content__aside:hover {
+	background-color: #90482c !important;
+}
+
+.undark-featured-content-teaser__image {
+	-webkit-filter: brightness(100%);
+-webkit-transition: all .3s ease;
+-moz-transition: all .3s ease;
+-o-transition: all .3s ease;
+-ms-transition: all .3s ease;
+transition: all .3s ease;
+}
+
+.undark-featured-content-teaser__image:hover {
+	-webkit-filter: brightness(50%) sepia(50%) saturate(1.7);
+}
+
+/* added to improve spacing of homepage menus */
+.undark-featured-content-header__title {
+    line-height: .9 !important;
+}
+
+/* added as special separator for RSV packaging */
+.wp-block-separator.is-style-wide {
+background: transparent !important;
+border-bottom: 2px solid #f0d6bf !important;
+height: auto !important;
+width: 10% !important;
+	border-style: solid !important; 
+}
+
+.wp-caption {
+	background:rgba(0,0,0,0.0) !important;
+}
+
+.wp-block-undark-featured-content a { 
+	text-decoration-thickness:auto !important;
+	text-underline-offset: inherit !important;
+	transition:none !important;
+}
+
+.undark-featured-content-menu__menu
+{
+	line-height:1.0 !important;
+}
+
+/* added to enhance RSV-style posts */
+.rsv-story  {
+    padding-left: 20% !important;
+	  padding-right: 20% !important;
+  }
+}
+
+/* improves pullquote styling */
+
+.undark-inline-quote .undark-quote p strong, .undark-pull-quote .undark-quote p strong, .wp-block-pullquote .undark-quote p strong  {
+	color: #cba17d !important;
+}
+
+.wp-block-pullquote blockquote p {
+    color: #cba17d !important;
+}
+
+/* allows for embedding infogram graphics in the wide format that exceeds text column-width */
+@media (min-width: 769px) {
+	.wide-panel {	 
+		margin-left: -8vw;	 
+		margin-right: -8vw;	 
+		padding-top: 2rem;	 
+		padding-bottom:2rem;	 
+}
+}
+
+/* allows for embedding infogram graphics in the wide format that exceeds text column-width */
+
+@media (min-width: 1200px) {
+	.wide-panel-small {	 
+margin-left: -8vw;	 
+margin-right: -8vw;	 
+padding-top: 2rem;	 
+padding-bottom:2rem;	 
+}
+
+@media (max-width: 1199px) {
+	.wide-panel-small {	  
+padding-top: 2rem;	 
+padding-bottom:2rem;	 
+}
+
+/* allows for embedding infogram graphics in the wide format that exceeds text column-width */
+.wide-scroll {	 
+margin-left: -18vw;	 
+margin-right: -12vw;	 
+padding-top: 2rem;	 
+padding-bottom:2rem;	 
+}
+
+
+/* improves styling for subheads */
+.post-header-subtitle {
+	font-style: normal !important;
+	font-weight: 100 !important;
+	color: #CBA17D !important;
+}
+
+.medium-lead {	 
+ font-size: 1.0rem;	 
+ line-height: 1.3 !important;	 
+} 	
+
+.undark-inline-quote, .undark-pull-quote, .wp-block-pullquote {
+	margin-top:2.3em;
+	margin-bottom: 2.3em;
+}
+
+/* adds air to separators */
+.hr-separator, .wp-block-separator.is-style-dots {
+	margin-top:2.3em;
+	margin-bottom:2.3em;
+}
+
+/*
+.search-label {
+	color:#0A0A0A;
+}
+*/
+</style>
+	<link rel='stylesheet' id='gforms_reset_css-css' href='https://undark.org/wp-content/plugins/gravityforms/legacy/css/formreset.min.css?ver=3.1.0.2' media='all' />
+<link rel='stylesheet' id='gforms_formsmain_css-css' href='https://undark.org/wp-content/plugins/gravityforms/legacy/css/formsmain.min.css?ver=3.1.0.2' media='all' />
+<link rel='stylesheet' id='gforms_ready_class_css-css' href='https://undark.org/wp-content/plugins/gravityforms/legacy/css/readyclass.min.css?ver=3.1.0.2' media='all' />
+<link rel='stylesheet' id='gforms_browsers_css-css' href='https://undark.org/wp-content/plugins/gravityforms/legacy/css/browsers.min.css?ver=3.1.0.2' media='all' />
+<link rel='stylesheet' id='gform_apc_theme-css' href='https://undark.org/wp-content/plugins/gravityformsadvancedpostcreation/assets/css/dist/theme.min.css?ver=1.6.1' media='all' />
+
+</head>
+<body class="wp-singular post-template-default single single-post postid-103515 single-format-standard wp-embed-responsive wp-theme-undark-theme-2019 cookies-not-set page-id-103515 tld-org header-static default-background">
+			<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TRJR2MW"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+		<script id='jetpack-search-theme-token-sampler'>(function(){try{var c=getComputedStyle(document.body),r=document.documentElement,ink=c.color,bg=c.backgroundColor;if(ink){r.style.setProperty('--jp-search-page-ink',ink);}if(bg&&bg!==ink&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent'){r.style.setProperty('--jp-search-page-surface',bg);}}catch(e){}})();</script><noscript>
+	<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=268725617353173&ev=PageView&noscript=1" />
+</noscript>
+<div class="off-canvas position-left padding-all-small color-white" id="comments-panel" data-off-canvas tabindex="-1" aria-label="Comments">
+	<div class="padding-bottom">
+		<button class="display-heading color-white" aria-label="Close menu" type="button" data-close>
+			<span class="icon-arrow-left"></span> Close		</button>
+	</div>
+
+	<div class="padding-all">
+		
+	
+<div id="comments" class="comments-area">
+		<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title">Join the Discussion <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2026/09/11/book-review-lethal-autonomy/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://undark.org/wp-comments-post.php?wpe-comment-post=undark2" method="post" id="commentform" class="comment-form"><p class="comment-form-comment"><label for="comment">Add a Comment</label> <textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" maxlength="245" autocomplete="name" required="required" /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" maxlength="100" autocomplete="email" required="required" /></p>
+<p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" /><label for="wp-comment-cookies-consent">Save my information</label></p>
+<p class="form-submit"><button name="submit" type="submit" id="submit" class="button">Post Comment</button> <input type='hidden' name='comment_post_ID' value='103515' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="7eb9fe9393" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="55"/><script>
+document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>	</div><!-- #respond -->
+	
+	
+	</div>
+
+		</div>
+</div>
+<div class="off-canvas position-left padding-all-small color-white" id="republish-panel" data-off-canvas>
+	<div class="padding-bottom">
+		<button class="display-heading color-white" aria-label="Close menu" type="button" data-close>
+			<span class="icon-arrow-left"></span> Close		</button>
+	</div>
+
+	<div class="padding-all">
+		<h3>Republish</h3>
+
+		<div id="republish-modal-container"></div>
+	</div>
+</div>
+	
+	
+<nav id="desktop-menu-overlay" class="padding-top padding-left padding-right">
+	<div class="grid-x grid-margin-x padding-bottom align-middle">
+		<div class="cell auto">
+							<img class="logo" src="https://undark.org/wp-content/uploads/2019/09/undark-logo-white@2x.png"
+					alt="Undark Magazine"/>
+					</div>
+
+		<div class="cell shrink">
+			<button class="menu-close-button color-white menu-overlay-trigger" aria-label="Close menu" type="button">
+				<span class="icon-close"></span>
+			</button>
+		</div>
+	</div>
+
+	<div class="grid-x grid-padding-x">
+		<div class="site-menu__searchform ">
+	<form role="search" id="searchform" class="site-menu__search-form grid-x grid-margin-x" method="get" action="/">
+		<div class="site-menu__search-form-input small-11 cell">
+			<input type="search" name="s" placeholder="Search here.." value="">
+		</div>
+		<div class="small-1 cell search-form-submit-button-wrapper">
+			<button class="search-form-submit-button" type="submit"></button>
+		</div>
+	</form>
+</div>
+	</div>
+
+	<div class="grid-x grid-padding-x align-justify" data-equalizer data-equalize-on="medium">
+		<div class="small-12 ipad-8 large-7 cell">
+			<div data-equalizer-watch>
+				<ul id="menu-overlay" class="menu-overlay menu vertical"><li id="menu-item-53890" class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-53890"><a href="https://undark.org/latest-from-undark/" data-gtm="navigation"><span class="cell auto">The Latest</span> <span class="menu-overlay-item-subtitle cell shrink">Explore</span></a></li>
+<li id="menu-item-53891" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-53891"><a href="https://undark.org/stories/" data-gtm="navigation"><span class="cell auto">Stories</span> <span class="menu-overlay-item-subtitle cell shrink">Read</span></a></li>
+<li id="menu-item-53892" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-53892"><a href="https://undark.org/multimedia/" data-gtm="navigation"><span class="cell auto">Multimedia</span> <span class="menu-overlay-item-subtitle cell shrink">Look</span></a></li>
+<li id="menu-item-92149" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-92149"><a href="https://undark.org/podcast/" data-gtm="navigation"><span class="cell auto">The Podcast</span> <span class="menu-overlay-item-subtitle cell shrink">Listen</span></a></li>
+</ul>
+				<div class="newsletter-signup background-white color-black padding-all-small medium-padding-all">
+					<div class="newsletter-content">
+	<h6 class="newsletter-signup-title">Get Our Newsletter</h6>
+	<span class="newsletter-tagline">
+		<img class="newsletter-signup-logo" src="https://undark.org/wp-content/themes/undark-theme-2019/dist/img/undark-u.png" alt="Undark Logo" />
+	</span>
+
+	
+                <div class='gf_browser_chrome gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework newsletter-signup-form_wrapper' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_8' ><style>#gform_wrapper_8[data-form-index="0"].gform-theme{--gf-color-primary: #204ce5;--gf-color-primary-rgb: 32, 76, 229;--gf-color-primary-contrast: #fff;--gf-color-primary-contrast-rgb: 255, 255, 255;--gf-color-primary-darker: #001AB3;--gf-color-primary-lighter: #527EFF;--gf-color-secondary: #fff;--gf-color-secondary-rgb: 255, 255, 255;--gf-color-secondary-contrast: #112337;--gf-color-secondary-contrast-rgb: 17, 35, 55;--gf-color-secondary-darker: #F5F5F5;--gf-color-secondary-lighter: #FFFFFF;--gf-color-out-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-out-ctrl-light-rgb: 17, 35, 55;--gf-color-out-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-out-ctrl-light-lighter: #F5F5F5;--gf-color-out-ctrl-dark: #585e6a;--gf-color-out-ctrl-dark-rgb: 88, 94, 106;--gf-color-out-ctrl-dark-darker: #112337;--gf-color-out-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-color-in-ctrl: #fff;--gf-color-in-ctrl-rgb: 255, 255, 255;--gf-color-in-ctrl-contrast: #112337;--gf-color-in-ctrl-contrast-rgb: 17, 35, 55;--gf-color-in-ctrl-darker: #F5F5F5;--gf-color-in-ctrl-lighter: #FFFFFF;--gf-color-in-ctrl-primary: #204ce5;--gf-color-in-ctrl-primary-rgb: 32, 76, 229;--gf-color-in-ctrl-primary-contrast: #fff;--gf-color-in-ctrl-primary-contrast-rgb: 255, 255, 255;--gf-color-in-ctrl-primary-darker: #001AB3;--gf-color-in-ctrl-primary-lighter: #527EFF;--gf-color-in-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-in-ctrl-light-rgb: 17, 35, 55;--gf-color-in-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-in-ctrl-light-lighter: #F5F5F5;--gf-color-in-ctrl-dark: #585e6a;--gf-color-in-ctrl-dark-rgb: 88, 94, 106;--gf-color-in-ctrl-dark-darker: #112337;--gf-color-in-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-radius: 3px;--gf-font-size-secondary: 14px;--gf-font-size-tertiary: 13px;--gf-icon-ctrl-number: url("data:image/svg+xml,%3Csvg width='8' height='14' viewBox='0 0 8 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4 0C4.26522 5.96046e-08 4.51957 0.105357 4.70711 0.292893L7.70711 3.29289C8.09763 3.68342 8.09763 4.31658 7.70711 4.70711C7.31658 5.09763 6.68342 5.09763 6.29289 4.70711L4 2.41421L1.70711 4.70711C1.31658 5.09763 0.683417 5.09763 0.292893 4.70711C-0.0976311 4.31658 -0.097631 3.68342 0.292893 3.29289L3.29289 0.292893C3.48043 0.105357 3.73478 0 4 0ZM0.292893 9.29289C0.683417 8.90237 1.31658 8.90237 1.70711 9.29289L4 11.5858L6.29289 9.29289C6.68342 8.90237 7.31658 8.90237 7.70711 9.29289C8.09763 9.68342 8.09763 10.3166 7.70711 10.7071L4.70711 13.7071C4.31658 14.0976 3.68342 14.0976 3.29289 13.7071L0.292893 10.7071C-0.0976311 10.3166 -0.0976311 9.68342 0.292893 9.29289Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-select: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.292893 0.292893C0.683417 -0.097631 1.31658 -0.097631 1.70711 0.292893L5 3.58579L8.29289 0.292893C8.68342 -0.0976311 9.31658 -0.0976311 9.70711 0.292893C10.0976 0.683417 10.0976 1.31658 9.70711 1.70711L5.70711 5.70711C5.31658 6.09763 4.68342 6.09763 4.29289 5.70711L0.292893 1.70711C-0.0976311 1.31658 -0.0976311 0.683418 0.292893 0.292893Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-search: url("data:image/svg+xml,%3Csvg width='640' height='640' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M256 128c-70.692 0-128 57.308-128 128 0 70.691 57.308 128 128 128 70.691 0 128-57.309 128-128 0-70.692-57.309-128-128-128zM64 256c0-106.039 85.961-192 192-192s192 85.961 192 192c0 41.466-13.146 79.863-35.498 111.248l154.125 154.125c12.496 12.496 12.496 32.758 0 45.254s-32.758 12.496-45.254 0L367.248 412.502C335.862 434.854 297.467 448 256 448c-106.039 0-192-85.962-192-192z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-label-space-y-secondary: var(--gf-label-space-y-md-secondary);--gf-ctrl-border-color: #686e77;--gf-ctrl-size: var(--gf-ctrl-size-md);--gf-ctrl-label-color-primary: #112337;--gf-ctrl-label-color-secondary: #112337;--gf-ctrl-choice-size: var(--gf-ctrl-choice-size-md);--gf-ctrl-checkbox-check-size: var(--gf-ctrl-checkbox-check-size-md);--gf-ctrl-radio-check-size: var(--gf-ctrl-radio-check-size-md);--gf-ctrl-btn-font-size: var(--gf-ctrl-btn-font-size-md);--gf-ctrl-btn-padding-x: var(--gf-ctrl-btn-padding-x-md);--gf-ctrl-btn-size: var(--gf-ctrl-btn-size-md);--gf-ctrl-btn-border-color-secondary: #686e77;--gf-ctrl-btn-bg-color-hover-tertiary: #EBEBEB;--gf-field-img-choice-size: var(--gf-field-img-choice-size-md);--gf-field-img-choice-card-space: var(--gf-field-img-choice-card-space-md);--gf-field-img-choice-check-ind-size: var(--gf-field-img-choice-check-ind-size-md);--gf-field-img-choice-check-ind-icon-size: var(--gf-field-img-choice-check-ind-icon-size-md);--gf-field-pg-steps-number-color: rgba(17, 35, 55, 0.8);}</style><div id='gf_8' class='gform_anchor' tabindex='-1'></div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_8' id='gform_8' class='newsletter-signup-form' action='/2026/09/11/book-review-lethal-autonomy/#gf_8' data-formid='8' novalidate>
+                        <div class='gform-body gform_body'><ul id='gform_fields_8' class='gform_fields top_label form_sublabel_below description_below validation_below'><li id="field_8_2" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_8_2'><span class='gform-field-label__text'>Comments</span></label><div class='ginput_container'><input name='input_2' id='input_8_2' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_8_2'>This field is for validation purposes and should be left unchanged.</div></li><li id="field_8_1" class="gfield gfield--type-email gfield--input-type-email gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_8_1'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_1' id='input_8_1' type='email' value='' class='large'   placeholder='Your Email Address' aria-required="true" aria-invalid="false"  />
+                        </div></li></ul></div>
+        <div class='gform-footer gform_footer top_label'> <button class='button gform_button' id='gform_submit_button_8'><span>Submit</span></button> <input type='hidden' name='gform_ajax' value='form_id=8&amp;title=&amp;description=&amp;tabindex=0&amp;theme=legacy&amp;hash=c97cf989315ba13ce349096afcfb7452' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_8' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_8' id='gform_theme_8' value='legacy' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_8' id='gform_style_settings_8' value='' />
+            <input type='hidden' class='gform_hidden' name='is_submit_8' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='8' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='x0lES+JfHCJ+IdhIiTY5knQ+dGNArQSssr6bINcC9qvU8ulgwAjHvjO3nuEsUrj+EkosQQrZn1vnB06S6SM0Tka1XaaApm9Xkd+d7c24FSz4Igw=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_8' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjE1MmVhODVhOTBjYTNlNmVmNGJmMDQwYmI2OWY4ZDQxXCIsXCJmMjBkYmZmYTZmZTYyZjNhMjVkZTEyY2Q1MDUxZmJiZVwiLFwiNzk3OGVmODY3OTljOTAyMGJiODljZDNjODBlZGI0YjNcIl0sXCJnZm9ybV90aGVtZVwiOlwiNTk5NmE2Y2Q0NmExMTVlYTQ3OGRiMDI5MTE2MTE0MWRcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCI4NWViYzZlZDFjNDJmMjNmMDc1NjQzYmNmYWU3ZDE0YlwiLFwiZm9ybV9pZFwiOlwiNDlmNWRhNmFiZjFlZDMwMGYxZmZmYTg4ZjE0ZjNiOTFcIixcInVybFwiOlwiNTI3ZDQ1MmE5MDIxYjc0NjhiY2I5OGNjMmNiYzEyZTVcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiZTg4MjUyNTdmNjIwYzQ3YzAzYTE4NDRmYjdjNWI2MzhcIn0iLCIxMTRiNTkyYzAxN2E0YTZiZjY1MWI1YjA2MGViYjAxNSIsMTc4OTI3MjI1OF0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_8' id='gform_target_page_number_8' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_8' id='gform_source_page_number_8' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        <p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_2" name="ak_js" value="44"/><script>
+document.getElementById( "ak_js_2" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_8' id='gform_ajax_frame_8' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
+		                <script>
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_8').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_8');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_8').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_8').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_8').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_8').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */ jQuery(document).scrollTop(jQuery('#gform_wrapper_8').offset().top - mt); }, 50 );var current_page = jQuery('#gform_source_page_number_8').val();jQuery(document).trigger('gform_page_loaded', [8, current_page]);window['gf_submitting_8'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_8').replaceWith(confirmation_content);jQuery(document).scrollTop(jQuery('#gf_8').offset().top - mt);jQuery(document).trigger('gform_confirmation_loaded', [8]);window['gf_submitting_8'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_8').text());}else{jQuery('#gform_8').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "8", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_8" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_8";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_8" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 8, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script>
+</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="small-12 ipad-4 large-3 cell">
+			<div class="menu-overlay-sidebar grid-y padding-bottom margin-top ipad-margin-top-none" data-equalizer-watch>
+				<ul id="category-menu" class="category-menu menu vertical"><li id="menu-item-73915" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73915"><a href="https://undark.org/tag/academia/" data-gtm="navigation">Academia</a></li>
+<li id="menu-item-73910" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73910"><a href="https://undark.org/tag/climate-change/" data-gtm="navigation">Climate Change</a></li>
+<li id="menu-item-75812" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-75812"><a href="https://undark.org/tag/covid19/" data-gtm="navigation">Coronavirus</a></li>
+<li id="menu-item-73919" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73919"><a href="https://undark.org/tag/drugs-addiction/" data-gtm="navigation">Drugs &#038; Addiction</a></li>
+<li id="menu-item-73907" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73907"><a href="https://undark.org/tag/environment-conservation/" data-gtm="navigation">Environment &#038; Conservation</a></li>
+<li id="menu-item-73909" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73909"><a href="https://undark.org/tag/fish-wildlife/" data-gtm="navigation">Fish &#038; Wildlife</a></li>
+<li id="menu-item-73906" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73906"><a href="https://undark.org/tag/health-medicine/" data-gtm="navigation">Health &#038; Medicine</a></li>
+<li id="menu-item-73920" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73920"><a href="https://undark.org/tag/math-physics/" data-gtm="navigation">Math &#038; Physics</a></li>
+<li id="menu-item-73913" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73913"><a href="https://undark.org/tag/natural-sciences/" data-gtm="navigation">Natural Sciences</a></li>
+<li id="menu-item-73918" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73918"><a href="https://undark.org/tag/science-policy/" data-gtm="navigation">Science Policy</a></li>
+<li id="menu-item-73912" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73912"><a href="https://undark.org/tag/social-sciences/" data-gtm="navigation">Social Sciences</a></li>
+<li id="menu-item-73914" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73914"><a href="https://undark.org/tag/space-astronomy/" data-gtm="navigation">Space &#038; Astronomy</a></li>
+<li id="menu-item-73911" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-73911"><a href="https://undark.org/tag/technology-innovation/" data-gtm="navigation">Technology &#038; Innovation</a></li>
+</ul>
+				<ul id="user-menu" class="user-menu menu vertical cell large-auto"><li id="menu-item-102897" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-102897"><a href="https://undark.org/support/" data-gtm="navigation">Make a Donation</a></li>
+<li id="menu-item-103464" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-103464"><a href="https://undark.qrsts.com/MITKnightScienceJournalism/shop/home" data-gtm="navigation">Buy Undark Swag</a></li>
+<li id="menu-item-74652" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-74652"><a href="https://undark.org/meet-our-team/" data-gtm="navigation">Meet Our Team</a></li>
+<li id="menu-item-100335" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-100335"><a href="https://undark.org/newsletters/" data-gtm="navigation">Newsletters</a></li>
+<li id="menu-item-53906" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53906"><a href="https://undark.org/contact/" data-gtm="navigation">Contact Us</a></li>
+<li id="menu-item-53905" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53905"><a href="https://undark.org/submission-guidelines/" data-gtm="navigation">Submit a Proposal</a></li>
+<li id="menu-item-102730" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-102730"><a href="https://undark.org/ai-policy/" data-gtm="navigation">AI Policy</a></li>
+<li id="menu-item-57740" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-57740"><a href="https://undark.org/republishing-guidelines/" data-gtm="navigation">Using Our Stories</a></li>
+<li id="menu-item-85690" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-85690"><a href="https://undark.org/corrections-policy/" data-gtm="navigation">Corrections</a></li>
+<li id="menu-item-85696" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-85696"><a href="https://undark.org/funding-transparency/" data-gtm="navigation">Funding</a></li>
+</ul>
+				<ul id="social" class="social menu vertical links-white cell large-shrink"><li id="menu-item-53894" class="facebook menu-item menu-item-type-custom menu-item-object-custom menu-item-53894"><a href="https://www.facebook.com/undarkmagazine/" data-gtm="navigation">Facebook</a></li>
+<li id="menu-item-53895" class="twitter menu-item menu-item-type-custom menu-item-object-custom menu-item-53895"><a href="https://twitter.com/undarkmag/" data-gtm="navigation">Twitter</a></li>
+<li id="menu-item-53896" class="vimeo menu-item menu-item-type-custom menu-item-object-custom menu-item-53896"><a href="https://vimeo.com/undarkmag/" data-gtm="navigation">Vimeo</a></li>
+</ul>			</div>
+		</div>
+	</div>
+</nav>
+
+	<div class="off-canvas-wrapper">
+		<nav class="off-canvas position-right" id="offCanvas" data-off-canvas>
+					</nav>
+
+		<main class="inner-wrap off-canvas-content" data-off-canvas-content>
+
+			
+			
+			
+<header id="main-menu" data-parent="post">
+	<div class="top-bar grid-x align-top" data-topbar="">
+		<div class="cell auto show-for-medium">
+			<div class="top-bar-left">
+				<ul id="story-menu" class="menu show-for-large"><li id="menu-item-53897" class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-53897"><a href="https://undark.org/latest-from-undark/" data-gtm="navigation">Explore</a></li>
+<li id="menu-item-53898" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-53898"><a href="https://undark.org/stories/" data-gtm="navigation">Read</a></li>
+<li id="menu-item-53899" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-53899"><a href="https://undark.org/multimedia/" data-gtm="navigation">Look</a></li>
+<li id="menu-item-92151" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-92151"><a href="https://undark.org/podcast/" data-gtm="navigation">Listen</a></li>
+</ul>			</div>
+		</div>
+
+		<div class="cell shrink text-center">
+			<div class="top-bar-title">
+				<a href="https://undark.org">
+											<img class="logo" src="https://undark.org/wp-content/uploads/2019/09/undark-logo-white@2x.png" alt="Undark Magazine" />
+						<img class="logo alt-logo" src="https://undark.org/wp-content/uploads/2019/09/undark-logo-black@2x.png" alt="Undark Magazine" />
+									</a>
+			</div>
+		</div>
+
+		<div class="cell auto">
+			<div class="top-bar-right grid-x align-right">
+
+				<div class="site-header__searchform grid-x align-middle">
+	<button class="site-header__search-toggle site-header__search-toggle--open">
+		<span class="search-label">Search</span>
+	</button>
+
+	<form role="search" id="searchform" class="site-header__search-form" method="get" action="/">
+		<div class="site-header__search-form-input">
+			<input type="search" name="s" placeholder="Search here.." value="">
+			<button type="submit"></button>
+		</div>
+	</form>
+
+	<button class="site-header__search-toggle site-header__search-toggle--close" aria-hidden="true">
+		Close	</button>
+</div>
+				<ul id="primary-menu" class="menu align-right"><li id="menu-item-53901" class="menu-overlay-trigger menu-item menu-item-type-custom menu-item-object-custom menu-item-53901"><a href="#" data-gtm="navigation">Menu</a></li>
+<li id="menu-item-53902" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53902"><a href="https://undark.org/who-is-undark/" data-gtm="navigation">About</a></li>
+</ul>			</div>
+		</div>
+	</div>
+</header>
+
+			
+			<section role="document">
+
+	<div id="single-image-header-template" class="grid-container full">
+		<div class="grid-x background-black color-white align-right">
+			<div class="small-12 medium-10 large-11 cell">
+				
+<div class="latest-posts-container hide-for-small-only">
+	<div class="grid-container full">
+		<div class="grid-x align-middle">
+			<div class="cell shrink padding-right display-heading color-gold">
+				The Latest			</div>
+
+			<div class="cell auto latest-posts-slider links-white">
+															<div class="latest-post">
+	<div class="grid-x align-middle">
+		<div class="cell shrink">
+							<img width="150" height="150" src="https://undark.org/wp-content/uploads/2026/09/GettyImages-1252736231_edit-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="Crumpled Paper light bulb on blue background." decoding="async" />					</div>
+
+		<div class="cell auto padding-horizontal-small entry-title">
+			<a class="sans-link" href="https://undark.org/2026/09/04/book-review-lost-in-curiosity/">Book Review: The Messy Business of Making Science</a>		</div>
+	</div>
+</div>
+											<div class="latest-post">
+	<div class="grid-x align-middle">
+		<div class="cell shrink">
+							<img width="150" height="150" src="https://undark.org/wp-content/uploads/2026/07/GettyImages-2282750528_edit-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="Applying sun cream from a bottle. Mixed media comp." decoding="async" />					</div>
+
+		<div class="cell auto padding-horizontal-small entry-title">
+			<a class="sans-link" href="https://undark.org/2026/08/28/book-review-in-defense-of-sunlight/">Review: Our Conflicted Relationship with the Sun</a>		</div>
+	</div>
+</div>
+											<div class="latest-post">
+	<div class="grid-x align-middle">
+		<div class="cell shrink">
+							<img width="150" height="150" src="https://undark.org/wp-content/uploads/2026/08/GettyImages-912015114_crop-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="Group of young adults, photographed from above, on various painted tarmac surface, at sunrise." decoding="async" />					</div>
+
+		<div class="cell auto padding-horizontal-small entry-title">
+			<a class="sans-link" href="https://undark.org/2026/08/27/opinion-student-visa-policy-science/">Opinion: New Student Visa Rules Don’t Add Up</a>		</div>
+	</div>
+</div>
+											<div class="latest-post">
+	<div class="grid-x align-middle">
+		<div class="cell shrink">
+							<img width="150" height="150" src="https://undark.org/wp-content/uploads/2026/08/GettyImages-2244696556_crop-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" decoding="async" />					</div>
+
+		<div class="cell auto padding-horizontal-small entry-title">
+			<a class="sans-link" href="https://undark.org/2026/08/07/book-review-beasts-of-the-east/">Review: How Wildlife Is Returning to the East</a>		</div>
+	</div>
+</div>
+											<div class="latest-post">
+	<div class="grid-x align-middle">
+		<div class="cell shrink">
+							<img width="150" height="150" src="https://undark.org/wp-content/uploads/2026/07/GettyImages-2101268361_websize-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="Global Network and Planet Earth." decoding="async" />					</div>
+
+		<div class="cell auto padding-horizontal-small entry-title">
+			<a class="sans-link" href="https://undark.org/2026/07/31/book-review-the-god-test/">Review: The Case for the AI-Driven Global Brain</a>		</div>
+	</div>
+</div>
+											<div class="latest-post">
+	<div class="grid-x align-middle">
+		<div class="cell shrink">
+							<img width="150" height="150" src="https://undark.org/wp-content/uploads/2026/07/GettyImages-1227710509_crop-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" decoding="async" />					</div>
+
+		<div class="cell auto padding-horizontal-small entry-title">
+			<a class="sans-link" href="https://undark.org/2026/07/23/interview-mikkael-sekeres/">Interview: How Tragedy Changed the FDA</a>		</div>
+	</div>
+</div>
+											<div class="latest-post">
+	<div class="grid-x align-middle">
+		<div class="cell shrink">
+							<img width="150" height="150" src="https://undark.org/wp-content/uploads/2026/07/GettyImages-2264310800_crop-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="Artificial Intelligence in Medicine Robotic Arm with Medical Stethoscope" decoding="async" />					</div>
+
+		<div class="cell auto padding-horizontal-small entry-title">
+			<a class="sans-link" href="https://undark.org/2026/07/15/medicare-prior-authorization-ai/">Will AI Fix Prior Authorization, or Make It Worse?</a>		</div>
+	</div>
+</div>
+											<div class="latest-post">
+	<div class="grid-x align-middle">
+		<div class="cell shrink">
+							<img width="150" height="150" src="https://undark.org/wp-content/uploads/2026/06/GettyImages-2189472651_crop-150x150.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="The AI symbol sits at the heart of a circle formed by bright yellow foldable caution signs adorned with exclamation marks. This image creatively conveys the urgent need for awareness and careful consideration of AI&#039;s rapid growth and its implications. The design&#039;s high impact, with its strong contrast and focal point, makes it an effective tool for raising awareness or sparking conversations around technology, security, and innovation. Perfect for customizable content with plenty of space for additional messaging or branding." decoding="async" />					</div>
+
+		<div class="cell auto padding-horizontal-small entry-title">
+			<a class="sans-link" href="https://undark.org/2026/07/02/opinion-biologists-leiden-declaration/">Opinion: Biologists Should Take a Stand on AI</a>		</div>
+	</div>
+</div>
+												</div>
+		</div>
+	</div>
+</div>
+
+			</div>
+		</div>
+
+		<div class="grid-x">
+			
+<div class="small-12 medium-2 large-1 cell background-black color-white article-sidebar-actions" id="article-sidebar">
+	<div class="sticky-container" data-sticky-container>
+		<div class="sticky" data-sticky data-anchor="article-sidebar" data-stick-to="bottom" data-sticky-on="medium">
+			<div class="article-sidebar grid-y">
+
+				<div class="article-progress vertical cell auto hide-for-small-only">
+	<div class="article-progress-percent percent-0 active">
+		<span class="screen-reader-text">0%</span>
+	</div>
+
+	<div class="article-progress-percent percent-25">
+		<span class="screen-reader-text">25%</span>
+	</div>
+	<div class="article-progress-percent percent-50">
+		<span class="screen-reader-text">50%</span>
+	</div>
+	<div class="article-progress-percent percent-75">
+		<span class="screen-reader-text">75%</span>
+	</div>
+	<div class="article-progress-percent percent-100">
+		<span class="screen-reader-text">100%</span>
+	</div>
+</div>
+
+				<div class="article-sidebar-action sidebar-action-share cell ">
+					<span class="display-heading" data-open="shareModal">Share <span class="icon-arrow-right"></span></span>
+				</div>
+
+									<div class="article-sidebar-action cell">
+						<div class="comments-cta" data-toggle="comments-panel">
+															Comment													</div>
+					</div>
+							</div>
+		</div>
+	</div>
+</div>
+
+<div class="reveal" id="shareModal" data-reveal>
+	<div class="background-black color-white links-white padding-all-large text-center">
+		<button class="close-button" data-close aria-label="Close modal" type="button">
+			<span class="icon-close"></span>
+		</button>
+
+		<h3>Share this Story</h3>
+
+		<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><div class="sd-content"><ul><li class="share-facebook"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-facebook-103515"
+				class="share-facebook sd-button share-icon no-text"
+				href="https://undark.org/2026/09/11/book-review-lethal-autonomy/?share=facebook"
+				target="_blank"
+				aria-labelledby="sharing-facebook-103515"
+				>
+				<span id="sharing-facebook-103515" hidden>Share on Facebook (Opens in new window)</span>
+				<span>Facebook</span>
+			</a></li><li class="share-twitter"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-twitter-103515"
+				class="share-twitter sd-button share-icon no-text"
+				href="https://undark.org/2026/09/11/book-review-lethal-autonomy/?share=twitter"
+				target="_blank"
+				aria-labelledby="sharing-twitter-103515"
+				>
+				<span id="sharing-twitter-103515" hidden>Share on X (Opens in new window)</span>
+				<span>X</span>
+			</a></li><li class="share-reddit"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-reddit-103515"
+				class="share-reddit sd-button share-icon no-text"
+				href="https://undark.org/2026/09/11/book-review-lethal-autonomy/?share=reddit"
+				target="_blank"
+				aria-labelledby="sharing-reddit-103515"
+				>
+				<span id="sharing-reddit-103515" hidden>Share on Reddit (Opens in new window)</span>
+				<span>Reddit</span>
+			</a></li><li class="share-custom share-custom-flipboard"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-custom-103515"
+				class="share-custom share-custom-flipboard sd-button share-icon no-text"
+				href="https://undark.org/2026/09/11/book-review-lethal-autonomy/?share=custom-1571833157"
+				target="_blank"
+				aria-labelledby="sharing-custom-103515"
+				>
+				<span id="sharing-custom-103515" hidden>Share on FlipBoard (Opens in new window)</span>
+				<span class="custom-sharing-span" style="background-image:url(&quot;https://undark.org/wp-content/uploads/2019/10/flipboard-icon.png&quot;);">FlipBoard</span>
+			</a></li><li class="share-end"></li></ul></div></div></div>
+		<div class="share-url">
+			<form id="share-url-form">
+				<input type="text" name="post-share-url post-action" id="post-share-url"  data-post-action="share" value="https://undark.org/2026/09/11/book-review-lethal-autonomy/" readonly />
+				<button type="submit" class="display-heading post-action"  data-post-action="share">Copy</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+			<div class="small-12 medium-10 large-11 cell" role="main">
+					<div class="image-header-container">
+		<img width="1920" height="1080" src="https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop.jpg" class="image-header wp-post-image" alt="FPV training drones hang on a plywood wall. One is illuminated in red." decoding="async" fetchpriority="high" srcset="https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop.jpg 1920w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-300x169.jpg 300w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-1024x576.jpg 1024w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-768x432.jpg 768w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-1536x864.jpg 1536w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-1480x833.jpg 1480w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-639x358.jpg 639w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-524x294.jpg 524w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-316x177.jpg 316w, https://undark.org/wp-content/uploads/2026/09/GettyImages-2264957955_crop-1200x675.jpg 1200w" sizes="(max-width: 1920px) 100vw, 1920px" />	</div>
+
+				
+				
+					
+<article class="padding-horizontal-small large-padding-horizontal padding-bottom article-content-container post-103515 post type-post status-publish format-standard has-post-thumbnail hentry category-books tag-science-policy tag-technology-innovation post_group-news-features wpautop end" id="post-103515">
+	
+<header class="padding-bottom">
+	<div class="grid-x">
+		<div class="small-12 cell">
+			<div class="grid-x">
+				<div class="cell shrink">
+					
+	<div class="post-category">
+		<a href="https://undark.org/category/books/">Books</a>	</div>
+				</div>
+
+				<div class="cell auto text-right show-for-medium">
+					
+<div class="display-heading display-heading-small post-actions">
+						<a href="#" class="republish display-heading republish-post margin-right-small show-for-ipad-up" data-toggle="republish-panel">Republish</a>
+			
+	<a href="#" class="post-action" data-post-action="print">Print</a>
+</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="small-12 cell">
+			<div class="grid-x margin-bottom-small">
+				<div class="small-12 medium-auto large-9 cell small-order-2 medium-order-1">
+					<h1 class="entry-title" itemprop="name">Review: A Vision of a Future Where Machines Fight Wars</h1>				</div>
+
+				<div class="small-12 medium-shrink large-3 cell small-order-1 medium-order-2 hide-for-ipad-down">
+					
+	<div class="republish display-heading republish-post float-center" data-toggle="republish-panel">
+		Republish	</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+			<div class="grid-x split-entry-meta">
+			<div class="cell large-9 large-padding-right">
+				<h2 class="post-header-subtitle h4">Former Defense official Frank Kendall envisions a battlefield where vehicles and weapons operate largely on their own.</h2>
+
+									<div class="featured-image-caption undark-caption margin-top-small">
+						<p><em>Top: In Kyiv, Ukraine, FPV training drones — which have human operators — are seen on a wall at the Killhouse Academy drone training center on March 4, 2026. Visual: Chris McGrath/Getty Images</em></p>
+					</div>
+							</div>
+
+			<div class="cell large-3">
+				
+<div id="entry-meta-container" class="container">
+	<div class="grid-x">
+		<div class="cell small-12 display-heading meta-container-byline padding-vertical-small large-padding-all">
+			<div class="byline byline-entry-meta">
+	
+<div class="loop-post-byline">
+	<div class="display-heading byline-item byline-author"><span class="byline-label">By</span> <a href="https://undark.org/author/sarah-scoles/" title="Posts by Sarah Scoles" class="author url fn" rel="author">Sarah Scoles</a></div>
+	<div class="display-heading byline-item byline-date byline-label">09.11.2026</div>
+
+	</div>
+</div>
+		</div>
+	</div>
+
+	</div>
+			</div>
+		</div>
+	
+	<div class="grid-x">
+		<div class="cell auto show-for-small-only">
+			
+<div class="display-heading display-heading-small post-actions">
+						<a href="#" class="republish display-heading republish-post margin-right-small show-for-ipad-up" data-toggle="republish-panel">Republish</a>
+			
+	<a href="#" class="post-action" data-post-action="print">Print</a>
+</div>
+		</div>
+	</div>
+</header>
+
+			<div class="grid-x">
+			<div class="small-12 cell" itemprop="image">
+			</div>
+		</div>
+	
+	<div class="grid-x align-center">
+		<div class="small-12 large-8 cell">
+			<div class="entry-content">
+				
+				
+<div class="article-share-actions">
+
+  <a href="#" id="share-by-email" class="share-email" aria-label="Share by email">
+    <span class="bolded email-label">EMAIL</span>
+    <span class="email-icon-wrap">
+      <img decoding="async"
+        src="https://undark.org/wp-content/uploads/2026/03/52221.png"
+        alt="Email this article"
+      >
+    </span>
+  </a>
+
+  <div class="article-sidebar-action cell">
+    <div
+      class="comments-cta share-comment"
+      data-toggle="comments-panel"
+      aria-expanded="false"
+      aria-controls="comments-panel"
+      role="button"
+      tabindex="0"
+      aria-label="Add comment"
+    >
+      <span class="bolded comment-label">ADD COMMENT</span>
+      <img decoding="async"
+        src="https://undark.org/wp-content/uploads/2026/03/comment.png"
+        alt="Add comment"
+      >
+    </div>
+  </div>
+
+</div>
+
+<div style="clear: both; height: 20px;"></div>
+
+<style>
+  .article-share-actions {
+    float: right;
+    padding-right: 5%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .share-email,
+  .share-email:hover,
+  .share-email:focus,
+  .share-email:active {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #000 !important;
+    text-decoration: none !important;
+    line-height: 1;
+  }
+
+  .share-email .email-label,
+  .share-comment .comment-label {
+    display: inline !important;
+    margin: 0;
+    padding: 0;
+    color: #000 !important;
+    text-decoration: none !important;
+    line-height: 1;
+  }
+
+  .email-icon-wrap {
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .email-icon-wrap img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    object-fit: cover;
+    clip-path: inset(2px 0 2px 0);
+  }
+
+  .article-share-actions .article-sidebar-action.cell {
+    display: flex;
+    align-items: center;
+    margin-left: 12px;
+    padding-left: 12px;
+    border-left: 1px solid #000;
+  }
+
+  .share-comment {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #000 !important;
+    text-decoration: none !important;
+    line-height: 1;
+  }
+
+  .share-comment img {
+    width: 25px;
+    height: 25px;
+    display: block;
+    object-fit: contain;
+  }
+</style>
+
+<script>
+  document.getElementById('share-by-email').addEventListener('click', function (e) {
+    e.preventDefault();
+
+    const articleTitle =
+      document.querySelector('meta[property="og:title"]')?.content ||
+      document.querySelector('h1')?.innerText?.trim() ||
+      document.title;
+
+    const articleSubtitle =
+      document.querySelector('meta[property="og:description"]')?.content ||
+      document.querySelector('.article-subtitle, .dek, .entry-subtitle, .subtitle')?.innerText?.trim() ||
+      '';
+
+    const articleLink = window.location.href;
+    const subject = 'Sharing this Undark article';
+
+    const body = [
+      "I thought you'd like this story:",
+      '',
+      articleTitle,
+      articleSubtitle,
+      articleLink
+    ].filter(Boolean).join('\r\n');
+
+    window.location.href =
+      `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  document.querySelector('.share-comment').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      this.click();
+    }
+  });
+</script>
+
+
+
+<p class="wp-block-paragraph"><span class="dropcap">T</span><span class="bolded">welve years</span> ago, Frank Kendall, then under secretary of defense for acquisition, technology, and logistics at the Department of Defense, pulled up a PowerPoint slide to show a group of senior military officials who deliberate over budgets. It showed the choices he thought the military had to make in space, since China and Russia were working on weapons to take down American satellites that provide everything from intelligence to communications to navigation.</p>
+
+
+
+<p class="wp-block-paragraph">
+  The country, Kendall said, could either keep building the relatively few hyper-expensive satellites of yore, easily attacked and hard to defend; dream up a more resilient satellite infrastructure; or lean back from dependence on satellites. “Business as usual was not a viable choice,” Kendall writes in “<a href="https://www.simonandschuster.com/books/Lethal-Autonomy/Frank-Kendall/9798895656679">Lethal Autonomy: The Future of Warfare Whether We Like It or Not</a>,” an account of a <a href="https://undark.org/2024/11/26/unleashed-autonomous-weapons/">military future</a> where vehicles and weapons operate largely on their own — including making some decisions to strike people or infrastructure. Spacecraft, living in orbit as they do, already work more independently than other systems. 
+</p>
+
+
+<div class="trigger-in-view in-view-delay-200">		<div class="wp-caption small-12 medium-5 large-4 alignright no-lightbox-images">
+			<div class="trigger-in-view in-view-delay-200">
+																<img decoding="async" alt="" src="https://undark.org/wp-content/uploads/2026/07/lethal-autonomy-cover.jpg" />
+														<div class="undark-caption">
+					<p><a href="//undark.org/category/books/”">BOOK REVIEW</a></span><strong> — </strong> “Lethal Autonomy: The Future of Warfare Whether We Like It or Not,” by Frank Kendall (Knox Press, 288 pages).</p>				</div>
+			</div>
+		</div>
+		</div>
+
+
+<p class="wp-block-paragraph">
+  Ultimately, a study recommended reimagining military space, primarily through creating smaller, cheaper satellites that collaborate and can continue their job if a few are taken out, or can be relaunched quickly. The military is still working on that plan, and in Kendall’s view, it’s necessary: Conflict is coming for <a href="https://undark.org/2018/11/23/the-uneasy-alliance-between-astrophysics-and-warfare/">space.</a> 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  Conflict, though, is also changing on the ground, and should change even more, Kendall’s book argues. “We are living in an age of exponential technology development that is certain to have a profound effect on how any future conflicts will be fought,” he writes. “We are also living in an age in which a brief period of American dominance in conventional warfare may be coming to an end.” 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  The U.S. must change to maintain military superiority, Kendall argues, and in the book he lays out a way to reconstitute a military focused on what the book’s title implies: vehicles and weapons that can operate mostly on their own, able to take lives and destroy other robots and infrastructure, while also saving human lives by subtracting soldiers from the battlefield. 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  “I continue to believe that the appropriate response is to master technological change rather than resist it,” writes Kendall, who was secretary of the Air Force from 2021 to 2025. But the issues of whether that mastery is something U.S. residents and the military want, whether it’s ethical, and how such a shift would change the nature of war, aren’t settled yet.
+</p>
+
+
+<div class="trigger-in-view in-view-delay-200">
+<figure class="wp-block-pullquote"><blockquote><p>Kendall envisions a future where vehicles and weapons operate largely on their own — including making some decisions to strike people or infrastructure.</p></blockquote></figure>
+</div>
+
+
+<p class="wp-block-paragraph">
+  As innovations like self-navigating technology and automated image analysis have increased, the ability for weapons <a href="https://www.nytimes.com/2026/08/24/world/europe/russia-drones-autonomous-ai-kill-ukraine-war.html">to kill</a> or destroy under their own power has become a nonfictional reality.  According to Kendall, the U.S. military has been reluctant to embrace and move forward with those possibilities.
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  There are many arguments against lethally autonomous weapons: flaws in targeting, the potential for rogue behavior, and a lack of accountability for such mistakes. But humans also make those mistakes. “Is there some good reason,” Kendall argues, “why we’d prefer that humans kill and be killed in war as opposed to machines assuming these functions?”
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  After all, he continues, history is full of unpleasant tasks being relegated to machines. “It may sound fanciful, but if we have to resolve our conflicts through competitive violence, why not let our machines do that for us?” he writes. “This might strike some as ridiculous, but what is really ridiculous to me is that we still have a preference for sending humans out to kill each other to resolve our differences.”
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  If weapons systems are as reliable or more reliable than humans in war, and if human officials are held accountable when machines make mistakes, there is, Kendall argues, an ethical case for a largely robotic military, aided by humans.
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  In “Lethal Autonomy,” Kendall lays out what such a bot military would look like. The book is not pleasure reading — it parses more like a how-to manual. It’s structured according to how different domains of the military would look, were it not centered around human combatants, then laying out the complications in each case. Its pages seem meant primarily for military strategists or those interested in the details of that strategy, and also, likely, as a warning for those in other countries, who can also buy books and see how retired American leaders envision the future of the world’s most powerful military.
+</p>
+
+
+<div class="trigger-in-view in-view-delay-200">
+<figure class="wp-block-pullquote"><blockquote><p>“I continue to believe that the appropriate response is to master technological change rather than resist it.&#8221;</p></blockquote></figure>
+</div>
+
+
+<p class="wp-block-paragraph">
+  On land, for instance, Kendall envisions crewless aerial systems that can take off and land vertically. These drones, working together in small units, gather data for automated decision-making, detecting and identifying things the data suggests they should destroy, and then doing so. They’re launched from a driverless ground vehicle that itself contains units of such aircraft.
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  The ability to identify appropriate to-be-destroyed objects and people, while avoiding collateral damage, Kendall writes, should be testably at least as good and probably better than human-driven intelligence. And it wouldn’t be suitable for all situations — a no-go for, say, a place where children are throwing grenades. In that case, a remote human could get involved; in most of Kendall’s plans, in fact, humans retain some decision-making power. 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  On the sea surface, Kendall asks for the military to rethink what big ships are even for, since airplanes, satellites, and oceanic monitoring stations can do surveillance, and because land-based weapons can now reach enemy navies. 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  Under the ocean, Kendall believes crewed submarines are not long for this world, as new detectors make it harder for them to stay stealthy. “Time and technology do not seem to be on the side of the submarines,” he writes.
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  Instead, Kendall suggests groups of medium-sized autonomous, stealthy subs that can engage an enemy’s submarine together, and — unpeopled — take more damage without loss of life while <em>doing</em> damage. 
+</p>
+
+
+<div class="trigger-in-view in-view-delay-200 wp-block-undark-fade-in">
+		<div class="newsletter-block-shortcode">
+			<div class="newsletter-signup background-light-gray padding-all large-padding-all-large">
+				<div class="newsletter-content">
+	<h6 class="newsletter-signup-title">Get Our Newsletter</h6>
+	<span class="newsletter-tagline">
+		<img decoding="async" class="newsletter-signup-logo" src="https://undark.org/wp-content/themes/undark-theme-2019/dist/img/undark-u.png" alt="Undark Logo" />
+	</span>
+
+	
+                <div class='gf_browser_chrome gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework newsletter-signup-form_wrapper' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_9' ><style>#gform_wrapper_9[data-form-index="0"].gform-theme{--gf-color-primary: #204ce5;--gf-color-primary-rgb: 32, 76, 229;--gf-color-primary-contrast: #fff;--gf-color-primary-contrast-rgb: 255, 255, 255;--gf-color-primary-darker: #001AB3;--gf-color-primary-lighter: #527EFF;--gf-color-secondary: #fff;--gf-color-secondary-rgb: 255, 255, 255;--gf-color-secondary-contrast: #112337;--gf-color-secondary-contrast-rgb: 17, 35, 55;--gf-color-secondary-darker: #F5F5F5;--gf-color-secondary-lighter: #FFFFFF;--gf-color-out-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-out-ctrl-light-rgb: 17, 35, 55;--gf-color-out-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-out-ctrl-light-lighter: #F5F5F5;--gf-color-out-ctrl-dark: #585e6a;--gf-color-out-ctrl-dark-rgb: 88, 94, 106;--gf-color-out-ctrl-dark-darker: #112337;--gf-color-out-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-color-in-ctrl: #fff;--gf-color-in-ctrl-rgb: 255, 255, 255;--gf-color-in-ctrl-contrast: #112337;--gf-color-in-ctrl-contrast-rgb: 17, 35, 55;--gf-color-in-ctrl-darker: #F5F5F5;--gf-color-in-ctrl-lighter: #FFFFFF;--gf-color-in-ctrl-primary: #204ce5;--gf-color-in-ctrl-primary-rgb: 32, 76, 229;--gf-color-in-ctrl-primary-contrast: #fff;--gf-color-in-ctrl-primary-contrast-rgb: 255, 255, 255;--gf-color-in-ctrl-primary-darker: #001AB3;--gf-color-in-ctrl-primary-lighter: #527EFF;--gf-color-in-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-in-ctrl-light-rgb: 17, 35, 55;--gf-color-in-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-in-ctrl-light-lighter: #F5F5F5;--gf-color-in-ctrl-dark: #585e6a;--gf-color-in-ctrl-dark-rgb: 88, 94, 106;--gf-color-in-ctrl-dark-darker: #112337;--gf-color-in-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-radius: 3px;--gf-font-size-secondary: 14px;--gf-font-size-tertiary: 13px;--gf-icon-ctrl-number: url("data:image/svg+xml,%3Csvg width='8' height='14' viewBox='0 0 8 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4 0C4.26522 5.96046e-08 4.51957 0.105357 4.70711 0.292893L7.70711 3.29289C8.09763 3.68342 8.09763 4.31658 7.70711 4.70711C7.31658 5.09763 6.68342 5.09763 6.29289 4.70711L4 2.41421L1.70711 4.70711C1.31658 5.09763 0.683417 5.09763 0.292893 4.70711C-0.0976311 4.31658 -0.097631 3.68342 0.292893 3.29289L3.29289 0.292893C3.48043 0.105357 3.73478 0 4 0ZM0.292893 9.29289C0.683417 8.90237 1.31658 8.90237 1.70711 9.29289L4 11.5858L6.29289 9.29289C6.68342 8.90237 7.31658 8.90237 7.70711 9.29289C8.09763 9.68342 8.09763 10.3166 7.70711 10.7071L4.70711 13.7071C4.31658 14.0976 3.68342 14.0976 3.29289 13.7071L0.292893 10.7071C-0.0976311 10.3166 -0.0976311 9.68342 0.292893 9.29289Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-select: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.292893 0.292893C0.683417 -0.097631 1.31658 -0.097631 1.70711 0.292893L5 3.58579L8.29289 0.292893C8.68342 -0.0976311 9.31658 -0.0976311 9.70711 0.292893C10.0976 0.683417 10.0976 1.31658 9.70711 1.70711L5.70711 5.70711C5.31658 6.09763 4.68342 6.09763 4.29289 5.70711L0.292893 1.70711C-0.0976311 1.31658 -0.0976311 0.683418 0.292893 0.292893Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-search: url("data:image/svg+xml,%3Csvg width='640' height='640' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M256 128c-70.692 0-128 57.308-128 128 0 70.691 57.308 128 128 128 70.691 0 128-57.309 128-128 0-70.692-57.309-128-128-128zM64 256c0-106.039 85.961-192 192-192s192 85.961 192 192c0 41.466-13.146 79.863-35.498 111.248l154.125 154.125c12.496 12.496 12.496 32.758 0 45.254s-32.758 12.496-45.254 0L367.248 412.502C335.862 434.854 297.467 448 256 448c-106.039 0-192-85.962-192-192z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-label-space-y-secondary: var(--gf-label-space-y-md-secondary);--gf-ctrl-border-color: #686e77;--gf-ctrl-size: var(--gf-ctrl-size-md);--gf-ctrl-label-color-primary: #112337;--gf-ctrl-label-color-secondary: #112337;--gf-ctrl-choice-size: var(--gf-ctrl-choice-size-md);--gf-ctrl-checkbox-check-size: var(--gf-ctrl-checkbox-check-size-md);--gf-ctrl-radio-check-size: var(--gf-ctrl-radio-check-size-md);--gf-ctrl-btn-font-size: var(--gf-ctrl-btn-font-size-md);--gf-ctrl-btn-padding-x: var(--gf-ctrl-btn-padding-x-md);--gf-ctrl-btn-size: var(--gf-ctrl-btn-size-md);--gf-ctrl-btn-border-color-secondary: #686e77;--gf-ctrl-btn-bg-color-hover-tertiary: #EBEBEB;--gf-field-img-choice-size: var(--gf-field-img-choice-size-md);--gf-field-img-choice-card-space: var(--gf-field-img-choice-card-space-md);--gf-field-img-choice-check-ind-size: var(--gf-field-img-choice-check-ind-size-md);--gf-field-img-choice-check-ind-icon-size: var(--gf-field-img-choice-check-ind-icon-size-md);--gf-field-pg-steps-number-color: rgba(17, 35, 55, 0.8);}</style><div id='gf_9' class='gform_anchor' tabindex='-1'></div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_9' id='gform_9' class='newsletter-signup-form' action='/2026/09/11/book-review-lethal-autonomy/#gf_9' data-formid='9' novalidate>
+                        <div class='gform-body gform_body'><ul id='gform_fields_9' class='gform_fields top_label form_sublabel_below description_below validation_below'><li id="field_9_2" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_9_2'><span class='gform-field-label__text'>Instagram</span></label><div class='ginput_container'><input name='input_2' id='input_9_2' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_9_2'>This field is for validation purposes and should be left unchanged.</div></li><li id="field_9_1" class="gfield gfield--type-email gfield--input-type-email gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_9_1'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_1' id='input_9_1' type='email' value='' class='large'   placeholder='Your Email Address' aria-required="true" aria-invalid="false"  />
+                        </div></li></ul></div>
+        <div class='gform-footer gform_footer top_label'> <button class='button gform_button' id='gform_submit_button_9'><span>Submit</span></button> <input type='hidden' name='gform_ajax' value='form_id=9&amp;title=&amp;description=&amp;tabindex=0&amp;theme=legacy&amp;hash=2468040b285874cc56dd566ead29c71f' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_9' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_9' id='gform_theme_9' value='legacy' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_9' id='gform_style_settings_9' value='' />
+            <input type='hidden' class='gform_hidden' name='is_submit_9' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='9' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='i78Dg//JzheCy0+hRb+QWE1AakNSIo337bh5Akxk9kW6L92JzmtJTokLksdwx+b+tfjPTjLe9E3yFm4kCrEW/9Pc21Ic+igcdeF9QpH5SUbpkMw=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_9' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjE1MmVhODVhOTBjYTNlNmVmNGJmMDQwYmI2OWY4ZDQxXCIsXCJmMjBkYmZmYTZmZTYyZjNhMjVkZTEyY2Q1MDUxZmJiZVwiLFwiNzk3OGVmODY3OTljOTAyMGJiODljZDNjODBlZGI0YjNcIl0sXCJnZm9ybV90aGVtZVwiOlwiNTk5NmE2Y2Q0NmExMTVlYTQ3OGRiMDI5MTE2MTE0MWRcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCI4NWViYzZlZDFjNDJmMjNmMDc1NjQzYmNmYWU3ZDE0YlwiLFwiZm9ybV9pZFwiOlwiZDE2NzZkMDIwMWYzZjM2MWNmMWJmODIyZDZiYTBhMjZcIixcInVybFwiOlwiNTI3ZDQ1MmE5MDIxYjc0NjhiY2I5OGNjMmNiYzEyZTVcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiZTg4MjUyNTdmNjIwYzQ3YzAzYTE4NDRmYjdjNWI2MzhcIn0iLCIyNjYxMjY2YjM4MWNhMDkyNDc2NDNiMDQ3OGNjMzQ0YiIsMTc4OTI3MjI1OF0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_9' id='gform_target_page_number_9' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_9' id='gform_source_page_number_9' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        <p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_3" name="ak_js" value="206"/><script>
+document.getElementById( "ak_js_3" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_9' id='gform_ajax_frame_9' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
+		                <script>
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_9').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_9');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_9').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_9').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_9').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_9').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */ jQuery(document).scrollTop(jQuery('#gform_wrapper_9').offset().top - mt); }, 50 );var current_page = jQuery('#gform_source_page_number_9').val();jQuery(document).trigger('gform_page_loaded', [9, current_page]);window['gf_submitting_9'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_9').replaceWith(confirmation_content);jQuery(document).scrollTop(jQuery('#gf_9').offset().top - mt);jQuery(document).trigger('gform_confirmation_loaded', [9]);window['gf_submitting_9'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_9').text());}else{jQuery('#gform_9').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "9", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_9" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_9";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_9" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 9, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script>
+</div>
+			</div>
+		</div>
+
+		
+
+</div>
+
+
+<p class="wp-block-paragraph">
+  Kendall’s true expertise, though, flies through the air. When he was secretary of the Air Force, he initiated the Collaborative Combat Aircraft program, which is developing drones that autonomously fly next to piloted fighter jets and can take direction from the nearby pilot. It’s a start, but Kendall depicts a future with even fewer pilots — focused partly on “unmanned stealthy tactical aircraft” that can take off without long runways and work together.
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  The difficulty there, he notes, is that automated flight systems are mostly used and will continue to be developed in a commercial or peace-like context. “Combat-related automated behaviors will be much harder to verify,” he admits. 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  In the air, in and on the sea, and on land, Kendall’s ideas for a robot military are obviously different from the status quo. But they also are basically new versions of conventional warfare. Where “Lethal Autonomy”<em> </em>gets truly interesting is when it veers into orbit, a place Kendall also oversaw in the 2020s since the Space Force is overseen by the Department of the Air Force. 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  Space, as noted, is pretty autonomous already. But so far, there hasn’t been much <em>lethality </em>in orbit. And there, lethality means killing capabilities that are key to life on Earth, harming satellites that provide essential data, communications, and navigation.
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  The country, in Kendall’s view, should be space-lethal to adversaries’ satellites when necessary, and able to protect its own spacecraft from attacks. For the former, he recommends anti-satellite weapons;  for the latter, perhaps a wartime reserve of satellites, ready to launch at a moment’s notice if something bad happens to their cousins.
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  The book’s<em> </em>final, and even less conventional, domain is cyber, where Kendall explores the idea of a new, focused, and independent organization. “Unlike everything else I’ve discussed so far for other domains, where autonomy removes emotion from the equation, this form of future warfare is all about psychological impact on the enemy’s population and leadership,” he writes. 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  The effectiveness of different kinds of attacks would be different in different countries. In China, for instance, the government is concerned about control of information. Decisions about what’s most effective could be helped by an “AI-aided psychological analysis of the targeted society and leadership.” 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  That, for sure, sounds dystopian. But so does a group of men sitting in a stuffy conference room deciding on operations themselves, as has happened for much of military history. 
+</p>
+
+
+<div class="trigger-in-view in-view-delay-200">
+<figure class="wp-block-pullquote"><blockquote><p>“I hate war,” Kendall writes. “It is the most wasteful and cruel of human endeavors.”</p></blockquote></figure>
+</div>
+
+
+<p class="wp-block-paragraph">
+  Flying, floating, submerging, orbiting, rolling, killing machines sound dystopian too. But Kendall’s implied counterpoint has a point: Does a world full of similar vehicles operated by young people, making their own lethal decisions or carrying out those made above them, sound less dystopian — or just more familiar?
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  In some ways, the concept of an autonomously lethal military demonstrates the ridiculousness of war: Machines owned by one country assert dominance over another country by killing its machines and people, demonstrating a power that perhaps has nothing to do with the substance of the actual conflict. 
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  And, in that, Kendall would agree with you. “I hate war,” he writes. “It is the most wasteful and cruel of human endeavors.”
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  In fact, he ends the book with the hope that his blueprint is not needed “and the future of warfare is a null set.”
+</p>
+
+
+
+<p class="wp-block-paragraph">
+  Where might machine-on-machine conflict take us? Kendall asks near the end of the book. “Perhaps the folly and irrationality of using violence to resolve our differences will become clearer and more compelling,” he writes. “I fear, however, that the result will be the opposite.”
+</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+							</div>
+		</div>
+	</div>
+</article>
+
+				
+				
+<div id="article-footer">
+	<div class="sharing-container grid-x align-center padding-all-small large-padding-all">
+		<div class="small-12 large-8 cell text-center post-article-share">
+			<h4 class="display-heading">Share This Story</h4>
+
+			<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><div class="sd-content"><ul><li class="share-facebook"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-facebook-103515"
+				class="share-facebook sd-button share-icon no-text"
+				href="https://undark.org/2026/09/11/book-review-lethal-autonomy/?share=facebook"
+				target="_blank"
+				aria-labelledby="sharing-facebook-103515"
+				>
+				<span id="sharing-facebook-103515" hidden>Share on Facebook (Opens in new window)</span>
+				<span>Facebook</span>
+			</a></li><li class="share-twitter"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-twitter-103515"
+				class="share-twitter sd-button share-icon no-text"
+				href="https://undark.org/2026/09/11/book-review-lethal-autonomy/?share=twitter"
+				target="_blank"
+				aria-labelledby="sharing-twitter-103515"
+				>
+				<span id="sharing-twitter-103515" hidden>Share on X (Opens in new window)</span>
+				<span>X</span>
+			</a></li><li class="share-reddit"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-reddit-103515"
+				class="share-reddit sd-button share-icon no-text"
+				href="https://undark.org/2026/09/11/book-review-lethal-autonomy/?share=reddit"
+				target="_blank"
+				aria-labelledby="sharing-reddit-103515"
+				>
+				<span id="sharing-reddit-103515" hidden>Share on Reddit (Opens in new window)</span>
+				<span>Reddit</span>
+			</a></li><li class="share-custom share-custom-flipboard"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-custom-103515"
+				class="share-custom share-custom-flipboard sd-button share-icon no-text"
+				href="https://undark.org/2026/09/11/book-review-lethal-autonomy/?share=custom-1571833157"
+				target="_blank"
+				aria-labelledby="sharing-custom-103515"
+				>
+				<span id="sharing-custom-103515" hidden>Share on FlipBoard (Opens in new window)</span>
+				<span class="custom-sharing-span" style="background-image:url(&quot;https://undark.org/wp-content/uploads/2019/10/flipboard-icon.png&quot;);">FlipBoard</span>
+			</a></li><li class="share-end"></li></ul></div></div></div>		</div>
+	</div>
+
+	<div class="grid-x align-middle background-light-gray padding-all-large">
+		<div class="large-2 cell show-for-large">
+			
+	<div class="republish display-heading republish-post float-center" data-toggle="republish-panel">
+		Republish	</div>
+		</div>
+
+		<div class="small-12 large-8 cell">
+							<p>Sarah Scoles is a science journalist based in Colorado, and a senior contributor to Undark. She is the author of <a href="https://www.simonandschuster.com/books/Making-Contact/Sarah-Scoles/9781681778020">“Making Contact,”</a> <a href="https://www.simonandschuster.com/books/They-Are-Already-Here/Sarah-Scoles/9781643137650">“They Are Already Here,”</a> and <a href="https://tradeshow.hachettebookgroup.com/titles/sarah-scoles/countdown/9781645030058/">“Countdown: The Blinding Future of 21st Century Nuclear Weapons.”</a> 
+</p>
+						</div>
+	</div>
+</div>
+			</div>
+		</div>
+
+	</div>
+
+
+				</section>
+
+				
+				<footer id="footer">
+					<div class="main-footer container background-black color-white">
+						<div class="grid-container">
+							
+															<div class="grid-x grid-padding-x align-justify links-gold padding-vertical large-padding-vertical-large">
+	<div class="has-vertical-label small-12 medium-3 cell margin-bottom medium-margin-bottom-none">
+		<div class="grid-x" style="height: 100%;">
+			<div class="vertical-label cell medium-shrink margin-bottom-small">
+				<span class="background-black">Read Next</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="single-related small-12 medium-9 cell">
+		<div class="grid-x grid-padding-x">
+			
+						
+												<div class="cell small-12 medium-6">
+						<div class="article-tease article">
+	
+<div class="loop-post-inner">
+	<div class="loop-post-image">
+									<img width="1024" height="576" srcset="https://undark.org/wp-content/uploads/2026/07/GettyImages-2282750528_edit-524x294.jpg 639w, https://undark.org/wp-content/uploads/2026/07/GettyImages-2282750528_edit.jpg 1023w, https://undark.org/wp-content/uploads/2026/07/GettyImages-2282750528_edit-524x294.jpg 1920w" sizes="(max-width: 639px) 524px, (max-width: 1023px) 450px, 1920px" src="https://undark.org/wp-content/uploads/2026/07/GettyImages-2282750528_edit-1024x576.jpg" class="truss-srcset-image" />
+			
+					
+	<div class="post-category">
+		<a href="https://undark.org/category/books/">Books</a>	</div>
+			</div>
+
+	<div class="loop-post-content">
+		<h5 class="loop-post-title"><a href="https://undark.org/2026/08/28/book-review-in-defense-of-sunlight/">Review: Our Conflicted Relationship with the Sun</a></h5>
+		<div class="byline byline-stacked">
+	
+<div class="loop-post-byline">
+	<div class="display-heading byline-item byline-author"><span class="byline-label">By</span> <a href="https://undark.org/author/lina-zeldovich/" title="Posts by Lina Zeldovich" class="author url fn" rel="author">Lina Zeldovich</a></div>
+	<div class="display-heading byline-item byline-date byline-label">08.28.2026</div>
+
+	</div>
+</div>
+	</div>
+</div>
+</div>
+					</div>
+									<div class="cell small-12 medium-6">
+						<div class="article-tease article">
+	
+<div class="loop-post-inner">
+	<div class="loop-post-image">
+									<img width="1024" height="576" srcset="https://undark.org/wp-content/uploads/2026/07/GettyImages-2101268361_websize-524x294.jpg 639w, https://undark.org/wp-content/uploads/2026/07/GettyImages-2101268361_websize.jpg 1023w, https://undark.org/wp-content/uploads/2026/07/GettyImages-2101268361_websize-524x294.jpg 1920w" sizes="(max-width: 639px) 524px, (max-width: 1023px) 450px, 1920px" src="https://undark.org/wp-content/uploads/2026/07/GettyImages-2101268361_websize-1024x576.jpg" class="truss-srcset-image" />
+			
+					
+	<div class="post-category">
+		<a href="https://undark.org/category/brain-trust/">Brain Trust</a>	</div>
+			</div>
+
+	<div class="loop-post-content">
+		<h5 class="loop-post-title"><a href="https://undark.org/2026/07/31/book-review-the-god-test/">Review: The Case for the AI-Driven Global Brain</a></h5>
+		<div class="byline byline-stacked">
+	
+<div class="loop-post-byline">
+	<div class="display-heading byline-item byline-author"><span class="byline-label">By</span> <a href="https://undark.org/author/anil-ananthaswamy/" title="Posts by Anil Ananthaswamy" class="author url fn" rel="author">Anil Ananthaswamy</a></div>
+	<div class="display-heading byline-item byline-date byline-label">07.31.2026</div>
+
+	</div>
+</div>
+	</div>
+</div>
+</div>
+					</div>
+										</div>
+	</div>
+</div>
+							
+							<div class="grid-x grid-padding-x">
+								<nav class="small-12 medium-4 large-3 cell">
+									<ul id="menu-social-links" class="social menu links-white"><li class="facebook menu-item menu-item-type-custom menu-item-object-custom menu-item-53894"><a href="https://www.facebook.com/undarkmagazine/" data-gtm="navigation">Facebook</a></li>
+<li class="twitter menu-item menu-item-type-custom menu-item-object-custom menu-item-53895"><a href="https://twitter.com/undarkmag/" data-gtm="navigation">Twitter</a></li>
+<li class="vimeo menu-item menu-item-type-custom menu-item-object-custom menu-item-53896"><a href="https://vimeo.com/undarkmag/" data-gtm="navigation">Vimeo</a></li>
+</ul>									<img class="footer-social-logo" src="https://undark.org/wp-content/themes/undark-theme-2019/dist/img/logo-white@2x.png" alt="Undark Magazine" />
+								</nav>
+							</div>
+
+													</div>
+					</div>
+
+					<div class="bottom-footer container background-white">
+						<div class="grid-container">
+							<div class="grid-x grid-padding-x align-bottom">
+								<div class="small-12 medium-8 large-9 cell margin-bottom medium-margin-bottom-none medium-order-2">
+									<div class="newsletter-signup background-light-gray padding-all large-padding-all-large">
+										<div class="newsletter-content">
+	<h6 class="newsletter-signup-title">Get Our Newsletter</h6>
+	<span class="newsletter-tagline">
+		<img class="newsletter-signup-logo" src="https://undark.org/wp-content/themes/undark-theme-2019/dist/img/undark-u.png" alt="Undark Logo" />
+	</span>
+
+	
+                <div class='gf_browser_chrome gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework newsletter-signup-form_wrapper' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_4' ><style>#gform_wrapper_4[data-form-index="0"].gform-theme{--gf-color-primary: #204ce5;--gf-color-primary-rgb: 32, 76, 229;--gf-color-primary-contrast: #fff;--gf-color-primary-contrast-rgb: 255, 255, 255;--gf-color-primary-darker: #001AB3;--gf-color-primary-lighter: #527EFF;--gf-color-secondary: #fff;--gf-color-secondary-rgb: 255, 255, 255;--gf-color-secondary-contrast: #112337;--gf-color-secondary-contrast-rgb: 17, 35, 55;--gf-color-secondary-darker: #F5F5F5;--gf-color-secondary-lighter: #FFFFFF;--gf-color-out-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-out-ctrl-light-rgb: 17, 35, 55;--gf-color-out-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-out-ctrl-light-lighter: #F5F5F5;--gf-color-out-ctrl-dark: #585e6a;--gf-color-out-ctrl-dark-rgb: 88, 94, 106;--gf-color-out-ctrl-dark-darker: #112337;--gf-color-out-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-color-in-ctrl: #fff;--gf-color-in-ctrl-rgb: 255, 255, 255;--gf-color-in-ctrl-contrast: #112337;--gf-color-in-ctrl-contrast-rgb: 17, 35, 55;--gf-color-in-ctrl-darker: #F5F5F5;--gf-color-in-ctrl-lighter: #FFFFFF;--gf-color-in-ctrl-primary: #204ce5;--gf-color-in-ctrl-primary-rgb: 32, 76, 229;--gf-color-in-ctrl-primary-contrast: #fff;--gf-color-in-ctrl-primary-contrast-rgb: 255, 255, 255;--gf-color-in-ctrl-primary-darker: #001AB3;--gf-color-in-ctrl-primary-lighter: #527EFF;--gf-color-in-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-in-ctrl-light-rgb: 17, 35, 55;--gf-color-in-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-in-ctrl-light-lighter: #F5F5F5;--gf-color-in-ctrl-dark: #585e6a;--gf-color-in-ctrl-dark-rgb: 88, 94, 106;--gf-color-in-ctrl-dark-darker: #112337;--gf-color-in-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-radius: 3px;--gf-font-size-secondary: 14px;--gf-font-size-tertiary: 13px;--gf-icon-ctrl-number: url("data:image/svg+xml,%3Csvg width='8' height='14' viewBox='0 0 8 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4 0C4.26522 5.96046e-08 4.51957 0.105357 4.70711 0.292893L7.70711 3.29289C8.09763 3.68342 8.09763 4.31658 7.70711 4.70711C7.31658 5.09763 6.68342 5.09763 6.29289 4.70711L4 2.41421L1.70711 4.70711C1.31658 5.09763 0.683417 5.09763 0.292893 4.70711C-0.0976311 4.31658 -0.097631 3.68342 0.292893 3.29289L3.29289 0.292893C3.48043 0.105357 3.73478 0 4 0ZM0.292893 9.29289C0.683417 8.90237 1.31658 8.90237 1.70711 9.29289L4 11.5858L6.29289 9.29289C6.68342 8.90237 7.31658 8.90237 7.70711 9.29289C8.09763 9.68342 8.09763 10.3166 7.70711 10.7071L4.70711 13.7071C4.31658 14.0976 3.68342 14.0976 3.29289 13.7071L0.292893 10.7071C-0.0976311 10.3166 -0.0976311 9.68342 0.292893 9.29289Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-select: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.292893 0.292893C0.683417 -0.097631 1.31658 -0.097631 1.70711 0.292893L5 3.58579L8.29289 0.292893C8.68342 -0.0976311 9.31658 -0.0976311 9.70711 0.292893C10.0976 0.683417 10.0976 1.31658 9.70711 1.70711L5.70711 5.70711C5.31658 6.09763 4.68342 6.09763 4.29289 5.70711L0.292893 1.70711C-0.0976311 1.31658 -0.0976311 0.683418 0.292893 0.292893Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-search: url("data:image/svg+xml,%3Csvg width='640' height='640' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M256 128c-70.692 0-128 57.308-128 128 0 70.691 57.308 128 128 128 70.691 0 128-57.309 128-128 0-70.692-57.309-128-128-128zM64 256c0-106.039 85.961-192 192-192s192 85.961 192 192c0 41.466-13.146 79.863-35.498 111.248l154.125 154.125c12.496 12.496 12.496 32.758 0 45.254s-32.758 12.496-45.254 0L367.248 412.502C335.862 434.854 297.467 448 256 448c-106.039 0-192-85.962-192-192z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-label-space-y-secondary: var(--gf-label-space-y-md-secondary);--gf-ctrl-border-color: #686e77;--gf-ctrl-size: var(--gf-ctrl-size-md);--gf-ctrl-label-color-primary: #112337;--gf-ctrl-label-color-secondary: #112337;--gf-ctrl-choice-size: var(--gf-ctrl-choice-size-md);--gf-ctrl-checkbox-check-size: var(--gf-ctrl-checkbox-check-size-md);--gf-ctrl-radio-check-size: var(--gf-ctrl-radio-check-size-md);--gf-ctrl-btn-font-size: var(--gf-ctrl-btn-font-size-md);--gf-ctrl-btn-padding-x: var(--gf-ctrl-btn-padding-x-md);--gf-ctrl-btn-size: var(--gf-ctrl-btn-size-md);--gf-ctrl-btn-border-color-secondary: #686e77;--gf-ctrl-btn-bg-color-hover-tertiary: #EBEBEB;--gf-field-img-choice-size: var(--gf-field-img-choice-size-md);--gf-field-img-choice-card-space: var(--gf-field-img-choice-card-space-md);--gf-field-img-choice-check-ind-size: var(--gf-field-img-choice-check-ind-size-md);--gf-field-img-choice-check-ind-icon-size: var(--gf-field-img-choice-check-ind-icon-size-md);--gf-field-pg-steps-number-color: rgba(17, 35, 55, 0.8);}</style><div id='gf_4' class='gform_anchor' tabindex='-1'></div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_4' id='gform_4' class='newsletter-signup-form' action='/2026/09/11/book-review-lethal-autonomy/#gf_4' data-formid='4' novalidate>
+                        <div class='gform-body gform_body'><ul id='gform_fields_4' class='gform_fields top_label form_sublabel_below description_below validation_below'><li id="field_4_2" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_4_2'><span class='gform-field-label__text'>Name</span></label><div class='ginput_container'><input name='input_2' id='input_4_2' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_4_2'>This field is for validation purposes and should be left unchanged.</div></li><li id="field_4_1" class="gfield gfield--type-email gfield--input-type-email gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_4_1'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_1' id='input_4_1' type='email' value='' class='large'   placeholder='Your Email Address' aria-required="true" aria-invalid="false"  />
+                        </div></li></ul></div>
+        <div class='gform-footer gform_footer top_label'> <button class='button gform_button' id='gform_submit_button_4'><span>Submit</span></button> <input type='hidden' name='gform_ajax' value='form_id=4&amp;title=&amp;description=&amp;tabindex=0&amp;theme=legacy&amp;hash=edf0d27f878c47434aaddf2c1fa83747' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_4' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_4' id='gform_theme_4' value='legacy' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_4' id='gform_style_settings_4' value='' />
+            <input type='hidden' class='gform_hidden' name='is_submit_4' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='4' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='J5NTY4M5jqv3NnzZuLmEfZuuXLdWkJVYW2Ouul3/JbiqSyZqDC0howPvCuGt4F8O9U2r+//XCsMIeZbUPyCbwPZQpCPvf52pitxr8xpRi1lAtRc=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_4' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjE1MmVhODVhOTBjYTNlNmVmNGJmMDQwYmI2OWY4ZDQxXCIsXCJmMjBkYmZmYTZmZTYyZjNhMjVkZTEyY2Q1MDUxZmJiZVwiLFwiNzk3OGVmODY3OTljOTAyMGJiODljZDNjODBlZGI0YjNcIl0sXCJnZm9ybV90aGVtZVwiOlwiNTk5NmE2Y2Q0NmExMTVlYTQ3OGRiMDI5MTE2MTE0MWRcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCI4NWViYzZlZDFjNDJmMjNmMDc1NjQzYmNmYWU3ZDE0YlwiLFwiZm9ybV9pZFwiOlwiODE0MTY2YzRjZmJhNWE3NDM2YTE1Y2Q1NWZhNDM0NDNcIixcInVybFwiOlwiNTI3ZDQ1MmE5MDIxYjc0NjhiY2I5OGNjMmNiYzEyZTVcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiZjRhNzdhNjAyY2M3MzE1NGVhZDE1YTY2Mjk4YWE0MmRcIn0iLCJiYzQwZWE0MmZkOGFiYjgwNzY1MzZhNjZjYWY3OTEyYyIsMTc4OTI3MjI1OV0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_4' id='gform_target_page_number_4' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_4' id='gform_source_page_number_4' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        <p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_4" name="ak_js" value="187"/><script>
+document.getElementById( "ak_js_4" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_4' id='gform_ajax_frame_4' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
+		                <script>
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_4').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_4');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_4').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_4').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_4').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_4').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */ jQuery(document).scrollTop(jQuery('#gform_wrapper_4').offset().top - mt); }, 50 );var current_page = jQuery('#gform_source_page_number_4').val();jQuery(document).trigger('gform_page_loaded', [4, current_page]);window['gf_submitting_4'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_4').replaceWith(confirmation_content);jQuery(document).scrollTop(jQuery('#gf_4').offset().top - mt);jQuery(document).trigger('gform_confirmation_loaded', [4]);window['gf_submitting_4'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_4').text());}else{jQuery('#gform_4').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "4", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_4" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_4";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_4" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 4, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script>
+</div>
+									</div>
+								</div>
+
+								<div class="small-12 medium-4 large-3 cell medium-order-1">
+									<ul id="menu-footer" class="footer-menu menu vertical"><li id="menu-item-102903" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-102903"><a href="https://undark.org/support/" data-gtm="navigation">Support Undark</a></li>
+<li id="menu-item-53885" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53885"><a href="https://undark.org/republishing-guidelines/" data-gtm="navigation">Usage Guidelines</a></li>
+<li id="menu-item-53889" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53889"><a href="https://undark.org/contact/" data-gtm="navigation">Contact</a></li>
+<li id="menu-item-53888" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53888"><a href="https://undark.org/privacy-policy/" data-gtm="navigation">Privacy</a></li>
+<li id="menu-item-53886" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53886"><a href="https://undark.org/terms/" data-gtm="navigation">Terms &#038; Conditions</a></li>
+<li id="menu-item-85691" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-85691"><a href="https://undark.org/corrections-policy/" data-gtm="navigation">Corrections</a></li>
+<li id="menu-item-85695" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-85695"><a href="https://undark.org/funding-transparency/" data-gtm="navigation">Funding</a></li>
+<li id="menu-item-53887" class="has-button menu-item menu-item-type-post_type menu-item-object-page menu-item-53887"><a href="https://undark.org/submission-guidelines/" data-gtm="navigation">Submit a Proposal</a></li>
+</ul>								</div>
+							</div>
+						</div>
+
+						<div class="logo-background">
+							<img src="https://undark.org/wp-content/themes/undark-theme-2019/dist/img/u-outline@2x.png" class="logo-background-image" alt="Undark Magazine" />
+						</div>
+					</div>
+
+									</footer>
+
+				
+				<a class="exit-off-canvas"></a>
+
+							</main>
+		</div>
+
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/undark-theme-2019/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+																																																																																																																																																																																																																																																																																																																																																																								    <script>
+        jQuery(".ud-5w-content-tab-txt h4").on("click", function(){
+            jQuery(".ud-5w-content-tab-txt").not(this).removeClass("ud-5w-title-active");
+            jQuery(this).parent().toggleClass("ud-5w-title-active");
+			jQuery(".ud-5w-content-tab-txt").addClass("ud-5w-content-tab-txt-dim");
+            jQuery(this).parent().removeClass("ud-5w-content-tab-txt-dim");
+			jQuery(".img-dimmed").toggle();
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-brain h4").on("click", function(){
+			jQuery(".un-5w-lungs-highlight, .un-5w-heart-highlight, .un-5w-vascular-highlight, .un-5w-secondary-highlight, .un-5w-other-highlight").css("display","none");
+            jQuery(".img-dimmed").css("display","block");
+            jQuery(".un-5w-brain-highlight").toggle();
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-brain .ud-5w-content-tab-txt-interior").on("click", function(){
+			jQuery(this).parent().toggleClass("ud-5w-title-active");
+            jQuery(".img-dimmed").css("display","none");
+            jQuery(".un-5w-brain-highlight").toggle();
+			jQuery(".ud-5w-content-tab-txt").removeClass("ud-5w-content-tab-txt-dim");
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-lungs h4").on("click", function(){
+			jQuery(".un-5w-brain-highlight, .un-5w-heart-highlight, .un-5w-vascular-highlight, .un-5w-secondary-highlight, .un-5w-other-highlight").css("display","none");
+            jQuery(".img-dimmed").css("display","block");
+            jQuery(".un-5w-lungs-highlight").toggle();
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-lungs .ud-5w-content-tab-txt-interior").on("click", function(){
+			jQuery(this).parent().toggleClass("ud-5w-title-active");
+            jQuery(".img-dimmed").css("display","none");
+            jQuery(".un-5w-lungs-highlight").toggle();
+			jQuery(".ud-5w-content-tab-txt").removeClass("ud-5w-content-tab-txt-dim");
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-heart h4").on("click", function(){
+			jQuery(".un-5w-brain-highlight, .un-5w-lungs-highlight, .un-5w-vascular-highlight, .un-5w-secondary-highlight, .un-5w-other-highlight").css("display","none");
+            jQuery(".img-dimmed").css("display","block");
+            jQuery(".un-5w-heart-highlight").toggle();
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-heart .ud-5w-content-tab-txt-interior").on("click", function(){
+			jQuery(this).parent().toggleClass("ud-5w-title-active");
+            jQuery(".img-dimmed").css("display","none");
+			jQuery(".un-5w-heart-highlight").toggle();
+			jQuery(".ud-5w-content-tab-txt").removeClass("ud-5w-content-tab-txt-dim");
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-vascular h4").on("click", function(){
+			jQuery(".un-5w-brain-highlight, .un-5w-lungs-highlight, .un-5w-heart-highlight, .un-5w-secondary-highlight, .un-5w-other-highlight").css("display","none");
+            jQuery(".img-dimmed").css("display","block");
+            jQuery(".un-5w-vascular-highlight").toggle();
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-vascular .ud-5w-content-tab-txt-interior").on("click", function(){
+			jQuery(this).parent().toggleClass("ud-5w-title-active");
+            jQuery(".img-dimmed").css("display","none");
+            jQuery(".un-5w-vascular-highlight").toggle();
+			jQuery(".ud-5w-content-tab-txt").removeClass("ud-5w-content-tab-txt-dim");
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-secondary h4").on("click", function(){
+			jQuery(".un-5w-brain-highlight, .un-5w-lungs-highlight, .un-5w-heart-highlight, .un-5w-vascular-highlight, .un-5w-other-highlight").css("display","none");
+            jQuery(".img-dimmed").css("display","block");
+            jQuery(".un-5w-secondary-highlight").toggle();
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-secondary .ud-5w-content-tab-txt-interior").on("click", function(){
+			jQuery(this).parent().toggleClass("ud-5w-title-active");
+            jQuery(".img-dimmed").css("display","none");
+            jQuery(".un-5w-secondary-highlight").toggle();
+			jQuery(".ud-5w-content-tab-txt").removeClass("ud-5w-content-tab-txt-dim");
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-other h4").on("click", function(){
+			jQuery(".un-5w-brain-highlight, .un-5w-lungs-highlight, .un-5w-heart-highlight, .un-5w-vascular-highlight, .un-5w-secondary-highlight").css("display","none");
+            jQuery(".img-dimmed").css("display","block");
+            jQuery(".un-5w-other-highlight").toggle();
+        });
+        jQuery(".ud-5w-content-tab-txt.ud-5w-other .ud-5w-content-tab-txt-interior").on("click", function(){
+			jQuery(this).parent().toggleClass("ud-5w-title-active");
+            jQuery(".img-dimmed").css("display","none");
+            jQuery(".un-5w-other-highlight").toggle();
+			jQuery(".ud-5w-content-tab-txt").removeClass("ud-5w-content-tab-txt-dim");
+        });
+    </script>	
+																																																																																																																																																																																																																																																																																																																																			
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https://undark.org/2026/09/11/book-review-lethal-autonomy/":103515};
+	</script>
+				<script id="undarkajax-js-extra">
+var undarkajax = {"ajaxurl":"https://undark.org/wp-admin/admin-ajax.php"};
+//# sourceURL=undarkajax-js-extra
+</script>
+<script id="undarkajax-js" src="https://undark.org/wp-content/plugins/undark-functionality-2019//assets/js/undarkajax.js?ver=1.0.0"></script>
+<script id="undark-republish-js-extra">
+var undark_republish = {"modal":{"title":"Republish","description":"\u003Cp\u003EPlease use the HTML above to republish this article. It is pre-formatted to follow our \u003Ca href=\"https://undark.org/republishing-guidelines/\" target=\"_blank\"\u003Erepublication guidelines\u003C/a\u003E. Among other things, these require that the article not be edited; that the author's byline is included; that Undark Magazine is clearly credited as the original source; and that you include Undark's page view counter.\u003C/p\u003E\u003Cp\u003EPlease visit our \u003Ca href=\"https://undark.org/republishing-guidelines/\" target=\"_blank\"\u003Efull guidelines\u003C/a\u003E for more information. By republishing this article, you agree to these terms.\u003C/p\u003E","copy":"Copy Text"},"post_id":"103515"};
+//# sourceURL=undark-republish-js-extra
+</script>
+<script id="undark-republish-js" src="https://undark.org/wp-content/plugins/undark-functionality-2019//assets/js/undark.republish.js?ver=1.0.1"></script>
+<script id="slick-js-js" src="https://undark.org/wp-content/plugins/undark-functionality-2019//assets/js/slick.min.js?ver=1.6.0"></script>
+<script id="wp-dom-ready-js" src="https://undark.org/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="lightbox-js-js" src="https://undark.org/wp-content/themes/undark-theme-2019/other/js/jquery.lightbox.min.js?ver=2.0.46"></script>
+<script id="validate-js-js" src="https://undark.org/wp-content/themes/undark-theme-2019/other/js/jquery.validate.min.js?ver=1.19.1"></script>
+<script id="undark-script-js" src="https://undark.org/wp-content/themes/undark-theme-2019/dist/js/undark-script.js?ver=bd1d811e4857ae046773"></script>
+<script async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" src="https://undark.org/wp-includes/js/comment-reply.min.js?ver=7.1"></script>
+<script id="page-links-to-js" src="https://undark.org/wp-content/plugins/page-links-to/dist/new-tab.js?ver=3.4.1"></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"105103681","post":"103515","tz":"-4","srv":"undark.org","j":"1:16.0.1"} ]);
+_stq.push([ "clickTrackerInit", "105103681", "103515" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202637.js"></script>
+<script defer id="akismet-frontend-js" src="https://undark.org/wp-content/plugins/akismet/_inc/akismet-frontend.js?ver=1778660020"></script>
+<script id="wp-hooks-js" src="https://undark.org/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://undark.org/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-a11y-js" src="https://undark.org/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+<script id="gform_json-js" defer='defer' src="https://undark.org/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.1.0.2"></script>
+<script id="gform_gravityforms-js-extra">
+var gform_i18n = {"datepicker":{"wdOffset":1,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
+var gf_legacy_multi = [];
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://undark.org/wp-content/plugins/gravityforms/images"}};
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://undark.org/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"68903f805aa94d3d27dc26e1454293a7","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://undark.org/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"68903f805aa94d3d27dc26e1454293a7","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://undark.org/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"68903f805aa94d3d27dc26e1454293a7","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script id="gform_gravityforms-js" defer='defer' src="https://undark.org/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.1.0.2"></script>
+<script id="gform_placeholder-js" defer='defer' src="https://undark.org/wp-content/plugins/gravityforms/js/placeholders.jquery.min.js?ver=3.1.0.2"></script>
+<script id="gform_gravityforms_utils-js" defer='defer' src="https://undark.org/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=69a9db57304a9f86c3d1a0bea5fd2cf9"></script>
+<script id="gform_gravityforms_theme_vendors-js" defer='defer' src="https://undark.org/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=0c901cb641ce64b99c20ea1a4d208cc9"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"68903f805aa94d3d27dc26e1454293a7"},"ajax":{"ajaxurl":"https://undark.org/wp-admin/admin-ajax.php","ajax_submission_nonce":"e597c0fb8d","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"hmr_dev":"","public_path":"https://undark.org/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"778ec33659"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script id="gform_gravityforms_theme-js" defer='defer' src="https://undark.org/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=fff046cc68bff0467f80af78630b0987"></script>
+<script id="gform_apc_vendor_theme-js" defer='defer' src="https://undark.org/wp-content/plugins/gravityformsadvancedpostcreation/assets/js/dist/vendor-theme.min.js?ver=1.6.1"></script>
+<script id="gform_apc_shared-js-extra">
+var gform_apc_shared = {"i18n":{"untitledPost":"Untitled","published":"Published","draft":"Draft","columnTitle":"Title","columnStatus":"Status","columnDate":"Date","columnActions":"Actions","previousPage":"Previous Page","previousLabel":"Prev","nextPage":"Next Page","nextLabel":"Next","noPostsFoundMessage":"No Editable Posts Found"},"pagination":{"ajax_url":"https://undark.org/wp-admin/admin-ajax.php","nonce":"ff8f84fb7f"}};
+var gform_apc_shared = {"i18n":{"untitledPost":"Untitled","published":"Published","draft":"Draft","columnTitle":"Title","columnStatus":"Status","columnDate":"Date","columnActions":"Actions","previousPage":"Previous Page","previousLabel":"Prev","nextPage":"Next Page","nextLabel":"Next","noPostsFoundMessage":"No Editable Posts Found"},"pagination":{"ajax_url":"https://undark.org/wp-admin/admin-ajax.php","nonce":"ff8f84fb7f"}};
+var gform_apc_shared = {"i18n":{"untitledPost":"Untitled","published":"Published","draft":"Draft","columnTitle":"Title","columnStatus":"Status","columnDate":"Date","columnActions":"Actions","previousPage":"Previous Page","previousLabel":"Prev","nextPage":"Next Page","nextLabel":"Next","noPostsFoundMessage":"No Editable Posts Found"},"pagination":{"ajax_url":"https://undark.org/wp-admin/admin-ajax.php","nonce":"ff8f84fb7f"}};
+//# sourceURL=gform_apc_shared-js-extra
+</script>
+<script id="gform_apc_theme_script-js" defer='defer' src="https://undark.org/wp-content/plugins/gravityformsadvancedpostcreation/assets/js/dist/scripts-theme.min.js?ver=1.6.1"></script>
+<script id="sharing-js-js-extra">
+var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
+//# sourceURL=sharing-js-js-extra
+</script>
+<script id="sharing-js-js" src="https://undark.org/wp-content/plugins/jetpack/_inc/build/sharedaddy/sharing.min.js?ver=16.0.1"></script>
+<script id="sharing-js-js-after">
+var windowOpen;
+			( function () {
+				function matches( el, sel ) {
+					return !! (
+						el.matches && el.matches( sel ) ||
+						el.msMatchesSelector && el.msMatchesSelector( sel )
+					);
+				}
+
+				document.body.addEventListener( 'click', function ( event ) {
+					if ( ! event.target ) {
+						return;
+					}
+
+					var el;
+					if ( matches( event.target, 'a.share-facebook' ) ) {
+						el = event.target;
+					} else if ( event.target.parentNode && matches( event.target.parentNode, 'a.share-facebook' ) ) {
+						el = event.target.parentNode;
+					}
+
+					if ( el ) {
+						event.preventDefault();
+
+						// If there's another sharing window open, close it.
+						if ( typeof windowOpen !== 'undefined' ) {
+							windowOpen.close();
+						}
+						windowOpen = window.open( el.getAttribute( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+						return false;
+					}
+				} );
+			} )();
+var windowOpen;
+			( function () {
+				function matches( el, sel ) {
+					return !! (
+						el.matches && el.matches( sel ) ||
+						el.msMatchesSelector && el.msMatchesSelector( sel )
+					);
+				}
+
+				document.body.addEventListener( 'click', function ( event ) {
+					if ( ! event.target ) {
+						return;
+					}
+
+					var el;
+					if ( matches( event.target, 'a.share-twitter' ) ) {
+						el = event.target;
+					} else if ( event.target.parentNode && matches( event.target.parentNode, 'a.share-twitter' ) ) {
+						el = event.target.parentNode;
+					}
+
+					if ( el ) {
+						event.preventDefault();
+
+						// If there's another sharing window open, close it.
+						if ( typeof windowOpen !== 'undefined' ) {
+							windowOpen.close();
+						}
+						windowOpen = window.open( el.getAttribute( 'href' ), 'wpcomtwitter', 'menubar=1,resizable=1,width=600,height=350' );
+						return false;
+					}
+				} );
+			} )();
+//# sourceURL=sharing-js-js-after
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://undark.org/wp-includes/js/wp-emoji-release.min.js?ver=7.1"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://undark.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 8) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "8", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_8" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_8";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_8" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 8, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 9) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "9", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_9" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_9";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_9" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 9, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 4) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "4", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_4" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_4";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_4" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 4, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+
+		<!-- Compliance by Hu-manity.co plugin v3.1.4 https://hu-manity.co/ -->
+		<div id="cookie-notice" role="dialog" class="cookie-notice-hidden cookie-revoke-hidden cn-position-bottom" aria-label="Compliance by Hu-manity.co" style="background-color: rgba(50,50,58,1);"><div class="cookie-notice-container" style="color: #fff"><span id="cn-notice-text" class="cn-text-container">We use cookies to ensure that we give you the best experience on our website. If you continue to use this site we will assume that you are happy with it.</span><span id="cn-notice-buttons" class="cn-buttons-container"><button id="cn-accept-cookie" data-cookie-set="accept" class="cn-set-cookie cn-button" aria-label="Ok" style="background-color: #00a99d">Ok</button></span><button type="button" id="cn-close-notice" data-cookie-set="accept" class="cn-close-icon" aria-label="No" tabindex="0"></button></div>
+			
+		</div>
+		<!-- / Compliance by Hu-manity.co plugin -->
+		<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='//static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('init','nw5w2');
+twq('track','PageView');
+</script>
+	</body>
+</html>

@@ -1,5 +1,7 @@
 # Mercury Is Shrinking Way Faster Than We Thought, Scientists Discover
 
+The planet’s radius may have shrunk by between four and six miles since it was formed due to global cooling, a contraction that is up to 30 percent larger than previously estimated.
+
 Welcome back to the Abstract! Here are the studies this week that got dumped, went high, shrank in size, and got the blues.
 
 First, you’ve heard of getting a feather in your cap, but what about a feather in some crap? That’s the upshot of a new study about rare bird remains found in dino doodoo. Then: a walk on titanosaur eggshells, the contractions of Mercury, and a luxe fishpond painting.

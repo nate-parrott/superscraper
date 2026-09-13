@@ -1,32 +1,6 @@
 # Making “Social” Social Again
 
-Press enter or click to view image in full size
-
-![](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*NMXyOoeQu3L1ZAXqf8QIYw.jpeg)
-
-*[Moz](http://mozi.app/)i, our new (actually!) social app*
-
-[Social](https://medium.com/tag/social?source=post_page---header_tags--0126fa5c6ce8-----------------------------------------)
-
-[Relationships](https://medium.com/tag/relationships?source=post_page---header_tags--0126fa5c6ce8-----------------------------------------)
-
-[Startupş](https://medium.com/tag/startup%C5%9F?source=post_page---header_tags--0126fa5c6ce8-----------------------------------------)
-
 ## Announcing Mozi
-
-![Ev Williams](https://miro.medium.com/v2/resize:fill:64:64/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg)
-
-[Ev Williams](https://medium.com/?source=post_page---byline--0126fa5c6ce8-----------------------------------------)
-
-8 min readDec 12, 2024
-
---
-
-[## Ev Williams, Twitter and Medium Founder, Unveils New Social App
-
-### The serial internet entrepreneur, who co-founded Twitter and created Medium, was turning 50 and feeling detached from…
-
-www.nytimes.com](https://www.nytimes.com/2024/12/12/technology/ev-williams-twitter-medium-mozi.html?smid=nytcore-ios-share&referringSource=articleShare&source=post_page-----0126fa5c6ce8-----------------------------------------)
 
 I think it’s tough to appreciate how much relationships determine the course of our lives — and how randomly many of them come to be. A chance conversation turns into an introduction, turns into a job, turns into a life partner, turns into moving across the country.
 

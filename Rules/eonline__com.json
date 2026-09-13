@@ -1,0 +1,13 @@
+{
+  "notes": "E! Online top stories feed (homepage does not advertise it).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?eonline\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.eonline.com/syndication/feeds/rssfeeds/topstories.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

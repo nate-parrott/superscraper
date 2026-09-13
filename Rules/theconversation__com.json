@@ -1,0 +1,21 @@
+{
+  "notes": "The Conversation: full-text Atom feeds per edition (global, us, uk, au, ca, ...). Articles via anyarticle.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?theconversation\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://theconversation.com/articles.atom",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?theconversation\\.com/([a-z]{2}(?:-[a-z]+)?)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://theconversation.com/$1/articles.atom",
+        "isFullText": true
+      }
+    }
+  ]
+}

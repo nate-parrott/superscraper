@@ -1,12 +1,12 @@
 {
-  "notes": "The Verge: full-text RSS for the site and sections.",
+  "notes": "The Verge: RSS for the site and sections. The feed carries only the first few paragraphs, so items are not full text; scrape the article URL for the body.",
   "rules": [
     {
       "urlRegex": "^https?://(?:www\\.)?theverge\\.com/?(?:\\?.*)?$",
       "target": "stories_list",
       "rssUrlScheme": {
         "urlTemplate": "https://www.theverge.com/rss/index.xml",
-        "isFullText": true
+        "isFullText": false
       }
     },
     {
@@ -14,7 +14,7 @@
       "target": "stories_list",
       "rssUrlScheme": {
         "urlTemplate": "https://www.theverge.com/rss/$1/index.xml",
-        "isFullText": true
+        "isFullText": false
       }
     }
   ]

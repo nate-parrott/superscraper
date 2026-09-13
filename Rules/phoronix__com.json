@@ -1,0 +1,19 @@
+{
+  "notes": "Phoronix. Feed is summaries. Articles: anyarticle picks the author bio box, so select article.full > div.content and drop the category badge image, ad slots and the footer/pagination.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?phoronix\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.phoronix.com/rss.php",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?phoronix\\.com/(?:news|review)/[\\w.-]+",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractor": "const body = dom.querySelector('article.full > div.content') || dom.querySelector('article.full .content'); if (!body) return SS.failure('no article.full .content'); const el = SS.clean(body, ['script', 'iframe', 'ins', 'div[id*=\"leaderboard\"]', 'div[id^=\"phoronix_\"]', '.foot', '.pagination', 'img[src*=\"/assets/categories/\"]', 'div[style*=\"float\"]', 'div[style*=\"text-align: center\"]']); const author = SS.text(dom.querySelector('article.full .author a')) || undefined; return SS.success([SS.articleFromElement(dom, url, el, { author, siteNames: ['Phoronix'] })]);"
+    }
+  ]
+}
