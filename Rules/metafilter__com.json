@@ -1,0 +1,13 @@
+{
+  "notes": "MetaFilter (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?metafilter\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.metafilter.com/rss.php",
+        "isFullText": true
+      }
+    }
+  ]
+}

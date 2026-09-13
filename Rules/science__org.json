@@ -1,0 +1,13 @@
+{
+  "notes": "Science.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?science\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.science.org/rss/news_current.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

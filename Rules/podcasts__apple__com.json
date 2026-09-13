@@ -1,0 +1,14 @@
+{
+  "notes": "Apple Podcasts: resolves the show id to the podcast's own RSS via the iTunes lookup API.",
+  "rules": [
+    {
+      "urlRegex": "^https?://podcasts\\.apple\\.com/(?:[a-z]{2}/)?podcast/(?:[^/]+/)?id(\\d+)",
+      "target": "stories_list",
+      "extractMode": "static_html",
+      "fetch": {
+        "urlTemplate": "https://itunes.apple.com/lookup?id=$1&entity=podcast"
+      },
+      "staticExtractor": "let j; try { j = JSON.parse(html); } catch (e) { return SS.failure('lookup not json'); } const r = (j.results || [])[0]; if (!r || !r.feedUrl) return SS.failure('no feedUrl'); return SS.follow(r.feedUrl);"
+    }
+  ]
+}

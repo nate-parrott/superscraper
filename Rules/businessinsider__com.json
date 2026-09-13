@@ -1,0 +1,13 @@
+{
+  "notes": "Business Insider.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?businessinsider\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.businessinsider.com/custom/all",
+        "isFullText": false
+      }
+    }
+  ]
+}

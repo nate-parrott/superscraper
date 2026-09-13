@@ -1,0 +1,13 @@
+{
+  "notes": "Fortune.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?fortune\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://fortune.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

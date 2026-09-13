@@ -1,0 +1,13 @@
+{
+  "notes": "Slate.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?slate\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://slate.com/feeds/all.rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

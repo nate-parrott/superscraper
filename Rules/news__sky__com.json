@@ -1,0 +1,13 @@
+{
+  "notes": "Sky News.",
+  "rules": [
+    {
+      "urlRegex": "^https?://news\\.sky\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.skynews.com/feeds/rss/home.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

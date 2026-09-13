@@ -1,0 +1,4 @@
+{
+  "notes": "AP News: every feed URL (index.rss, hub?output=rss, rsshub) returns 403 to non-browser clients. No rule yet.",
+  "rules": []
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "The Hill.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?thehill\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://thehill.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "TIME.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?time\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://time.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "notes": "Bloomberg section feeds (summaries; paywalled articles).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?bloomberg\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.bloomberg.com/markets/news.rss",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?bloomberg\\.com/(markets|technology|politics|economics|industries|wealth|businessweek|opinion)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.bloomberg.com/$1/news.rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

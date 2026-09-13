@@ -1,0 +1,13 @@
+{
+  "notes": "Deadline.",
+  "rules": [
+    {
+      "urlRegex": "^https?://deadline\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://deadline.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

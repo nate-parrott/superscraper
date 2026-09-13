@@ -1,0 +1,13 @@
+{
+  "notes": "The Register.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?theregister\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.theregister.com/headlines.atom",
+        "isFullText": false
+      }
+    }
+  ]
+}

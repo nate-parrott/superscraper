@@ -1,0 +1,13 @@
+{
+  "notes": "Phys.org.",
+  "rules": [
+    {
+      "urlRegex": "^https?://phys\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://phys.org/rss-feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

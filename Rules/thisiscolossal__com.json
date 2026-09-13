@@ -1,0 +1,13 @@
+{
+  "notes": "Colossal (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?thisiscolossal\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.thisiscolossal.com/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

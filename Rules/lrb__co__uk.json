@@ -1,0 +1,13 @@
+{
+  "notes": "London Review of Books.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?lrb\\.co\\.uk/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.lrb.co.uk/feeds/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

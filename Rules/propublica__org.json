@@ -1,0 +1,13 @@
+{
+  "notes": "ProPublica.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?propublica\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.propublica.org/feeds/propublica/main",
+        "isFullText": false
+      }
+    }
+  ]
+}

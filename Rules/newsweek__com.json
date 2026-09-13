@@ -1,0 +1,13 @@
+{
+  "notes": "Newsweek.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?newsweek\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.newsweek.com/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

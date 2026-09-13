@@ -1,0 +1,13 @@
+{
+  "notes": "OpenAI news.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?openai\\.com/?(?:news|blog)?/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://openai.com/news/rss.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

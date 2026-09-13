@@ -1,0 +1,13 @@
+{
+  "notes": "Lifehacker.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?lifehacker\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://lifehacker.com/feed/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

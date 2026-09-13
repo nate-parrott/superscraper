@@ -1,0 +1,13 @@
+{
+  "notes": "Atlas Obscura.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?atlasobscura\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.atlasobscura.com/feeds/latest",
+        "isFullText": false
+      }
+    }
+  ]
+}

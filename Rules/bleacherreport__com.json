@@ -1,0 +1,13 @@
+{
+  "notes": "Bleacher Report.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?bleacherreport\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://bleacherreport.com/articles/feed",
+        "isFullText": false
+      }
+    }
+  ]
+}

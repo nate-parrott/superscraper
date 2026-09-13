@@ -1,0 +1,13 @@
+{
+  "notes": "GitHub Blog.",
+  "rules": [
+    {
+      "urlRegex": "^https?://github\\.blog/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://github.blog/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "The Hollywood Reporter.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?hollywoodreporter\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.hollywoodreporter.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

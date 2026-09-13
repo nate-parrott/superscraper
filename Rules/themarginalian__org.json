@@ -1,0 +1,13 @@
+{
+  "notes": "The Marginalian (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?themarginalian\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.themarginalian.org/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

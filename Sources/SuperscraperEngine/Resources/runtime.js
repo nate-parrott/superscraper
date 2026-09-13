@@ -367,13 +367,22 @@
   SS.parseFeed = function (text, baseUrl) {
     text = String(text || '').replace(/^\uFEFF/, '').trim();
     if (text.startsWith('{')) return parseJsonFeed(JSON.parse(text), baseUrl);
-    const doc = new DOMParser().parseFromString(text, 'text/xml');
+    let doc = new DOMParser().parseFromString(text, 'text/xml');
     if (doc.querySelector('parsererror')) {
-      // Some feeds are served with junk before the prolog; try to salvage.
-      const i = text.indexOf('<');
-      const doc2 = new DOMParser().parseFromString(text.slice(i), 'text/xml');
+      // Salvage common breakage: junk before the prolog, and namespace prefixes used without a declaration.
+      let fixed = text.slice(text.indexOf('<'));
+      const KNOWN = { media: 'http://search.yahoo.com/mrss/', content: 'http://purl.org/rss/1.0/modules/content/', dc: 'http://purl.org/dc/elements/1.1/', atom: 'http://www.w3.org/2005/Atom', itunes: 'http://www.itunes.com/dtds/podcast-1.0.dtd', slash: 'http://purl.org/rss/1.0/modules/slash/', wfw: 'http://wellformedweb.org/CommentAPI/', sy: 'http://purl.org/rss/1.0/modules/syndication/', georss: 'http://www.georss.org/georss', feedburner: 'http://rssnamespace.org/feedburner/ext/1.0', g: 'http://base.google.com/ns/1.0', yt: 'http://www.youtube.com/xml/schemas/2015', snf: 'http://www.smartnews.be/snf', nyt: 'http://www.nytimes.com/namespaces/rss/2.0', dcterms: 'http://purl.org/dc/terms/' };
+      const rootMatch = fixed.match(/<(rss|feed|rdf:RDF)\b[^>]*>/i);
+      if (rootMatch) {
+        const used = new Set(); for (const m of fixed.matchAll(/<\/?([A-Za-z][\w-]*):[A-Za-z]/g)) used.add(m[1]);
+        let root = rootMatch[0];
+        for (const p of used) { if (KNOWN[p] && !new RegExp('xmlns:' + p + '=').test(root)) root = root.replace(/>$/, ' xmlns:' + p + '="' + KNOWN[p] + '">'); }
+        fixed = fixed.replace(rootMatch[0], root);
+      }
+      fixed = fixed.replace(/&(?!(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);)/g, '&amp;'); // bare ampersands
+      const doc2 = new DOMParser().parseFromString(fixed, 'text/xml');
       if (doc2.querySelector('parsererror')) throw new Error('feed parse error: ' + SS.text(doc.querySelector('parsererror')).slice(0, 200));
-      return parseXmlFeed(doc2, baseUrl);
+      doc = doc2;
     }
     return parseXmlFeed(doc, baseUrl);
   };

@@ -1,0 +1,13 @@
+{
+  "notes": "Longreads.",
+  "rules": [
+    {
+      "urlRegex": "^https?://longreads\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://longreads.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

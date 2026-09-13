@@ -1,0 +1,13 @@
+{
+  "notes": "MacStories (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?macstories\\.net/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.macstories.net/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

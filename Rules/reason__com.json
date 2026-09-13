@@ -1,0 +1,13 @@
+{
+  "notes": "Reason.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?reason\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://reason.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

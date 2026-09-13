@@ -1,0 +1,13 @@
+{
+  "notes": "ZDNet.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?zdnet\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.zdnet.com/news/rss.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

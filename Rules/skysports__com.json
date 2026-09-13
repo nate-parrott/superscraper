@@ -1,0 +1,13 @@
+{
+  "notes": "Sky Sports.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?skysports\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.skysports.com/rss/12040",
+        "isFullText": false
+      }
+    }
+  ]
+}

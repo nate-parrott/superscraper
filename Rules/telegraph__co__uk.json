@@ -1,0 +1,13 @@
+{
+  "notes": "The Telegraph.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?telegraph\\.co\\.uk/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.telegraph.co.uk/rss.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

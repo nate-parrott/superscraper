@@ -1,0 +1,13 @@
+{
+  "notes": "Beehiiv newsletters (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://([\\w.-]+)\\.beehiiv\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://$1.beehiiv.com/feed",
+        "isFullText": true
+      }
+    }
+  ]
+}

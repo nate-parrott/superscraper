@@ -1,0 +1,13 @@
+{
+  "notes": "ABC News Australia.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?abc\\.net\\.au/?(?:news/?)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.abc.net.au/news/feed/51120/rss.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

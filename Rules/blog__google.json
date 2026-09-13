@@ -1,0 +1,13 @@
+{
+  "notes": "Google Keyword blog.",
+  "rules": [
+    {
+      "urlRegex": "^https?://blog\\.google/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://blog.google/rss/",
+        "isFullText": false
+      }
+    }
+  ]
+}

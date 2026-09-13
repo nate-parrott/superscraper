@@ -1,0 +1,13 @@
+{
+  "notes": "MarketWatch.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?marketwatch\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "isFullText": false
+      }
+    }
+  ]
+}

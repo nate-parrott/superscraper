@@ -1,0 +1,13 @@
+{
+  "notes": "Serious Eats.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?seriouseats\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.seriouseats.com/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

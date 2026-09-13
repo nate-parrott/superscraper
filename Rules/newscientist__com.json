@@ -1,0 +1,13 @@
+{
+  "notes": "New Scientist.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?newscientist\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.newscientist.com/feed/home/",
+        "isFullText": false
+      }
+    }
+  ]
+}

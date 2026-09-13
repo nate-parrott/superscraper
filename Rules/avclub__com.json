@@ -1,0 +1,13 @@
+{
+  "notes": "The A.V. Club.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?avclub\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.avclub.com/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

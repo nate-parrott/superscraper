@@ -1,0 +1,13 @@
+{
+  "notes": "Le Monde.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?lemonde\\.fr/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.lemonde.fr/rss/une.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

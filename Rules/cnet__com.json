@@ -1,0 +1,13 @@
+{
+  "notes": "CNET.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?cnet\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.cnet.com/rss/news/",
+        "isFullText": false
+      }
+    }
+  ]
+}

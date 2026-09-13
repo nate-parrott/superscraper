@@ -1,0 +1,13 @@
+{
+  "notes": "Der Spiegel.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?spiegel\\.de/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.spiegel.de/schlagzeilen/index.rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

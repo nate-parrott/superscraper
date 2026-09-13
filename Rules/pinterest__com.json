@@ -1,0 +1,13 @@
+{
+  "notes": "Pinterest user feeds.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?pinterest\\.com/([\\w.-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.pinterest.com/$1/feed.rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

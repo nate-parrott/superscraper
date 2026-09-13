@@ -1,0 +1,21 @@
+{
+  "notes": "arXiv listing pages by category (e.g. /list/cs.AI/recent) map to the category RSS.",
+  "rules": [
+    {
+      "urlRegex": "^https?://arxiv\\.org/list/([\\w.-]+)/",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://rss.arxiv.org/rss/$1",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://arxiv\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://rss.arxiv.org/rss/cs",
+        "isFullText": false
+      }
+    }
+  ]
+}

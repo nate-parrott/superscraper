@@ -1,0 +1,29 @@
+{
+  "notes": "Google News (top stories; topic/search pages map to their RSS).",
+  "rules": [
+    {
+      "urlRegex": "^https?://news\\.google\\.com/?(?:home)?/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://news.google.com/rss",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://news\\.google\\.com/search\\?q=([^&]+)",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://news.google.com/rss/search?q=$1",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://news\\.google\\.com/topics/([\\w-]+)",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://news.google.com/rss/topics/$1",
+        "isFullText": false
+      }
+    }
+  ]
+}

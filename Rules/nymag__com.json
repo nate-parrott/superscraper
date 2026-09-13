@@ -1,0 +1,13 @@
+{
+  "notes": "New York Magazine.",
+  "rules": [
+    {
+      "urlRegex": "^https?://nymag\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.feedburner.com/nymag/intelligencer",
+        "isFullText": false
+      }
+    }
+  ]
+}

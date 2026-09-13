@@ -1,0 +1,13 @@
+{
+  "notes": "Bon Appétit.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?bonappetit\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.bonappetit.com/feed/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

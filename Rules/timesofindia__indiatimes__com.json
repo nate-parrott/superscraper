@@ -1,0 +1,13 @@
+{
+  "notes": "Times of India.",
+  "rules": [
+    {
+      "urlRegex": "^https?://timesofindia\\.indiatimes\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "Mother Jones.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?motherjones\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.motherjones.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "Aeon.",
+  "rules": [
+    {
+      "urlRegex": "^https?://aeon\\.co/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://aeon.co/feed.rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

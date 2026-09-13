@@ -1,0 +1,13 @@
+{
+  "notes": "Smithsonian Magazine.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?smithsonianmag\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.smithsonianmag.com/rss/latest_articles/",
+        "isFullText": false
+      }
+    }
+  ]
+}

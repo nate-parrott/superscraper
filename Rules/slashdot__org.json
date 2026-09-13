@@ -1,0 +1,13 @@
+{
+  "notes": "Slashdot.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.|it\\.|tech\\.)?slashdot\\.org/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://rss.slashdot.org/Slashdot/slashdotMain",
+        "isFullText": false
+      }
+    }
+  ]
+}

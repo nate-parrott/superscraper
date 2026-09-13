@@ -1,0 +1,21 @@
+{
+  "notes": "ESPN (top news and per-sport).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?espn\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.espn.com/espn/rss/news",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?espn\\.com/(nfl|nba|mlb|nhl|soccer|college-football|mens-college-basketball|golf|tennis|f1)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.espn.com/espn/rss/$1/news",
+        "isFullText": false
+      }
+    }
+  ]
+}

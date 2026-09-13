@@ -1,0 +1,13 @@
+{
+  "notes": "Eater.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?eater\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.eater.com/rss/index.xml",
+        "isFullText": true
+      }
+    }
+  ]
+}

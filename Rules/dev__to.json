@@ -1,0 +1,29 @@
+{
+  "notes": "dev.to: site, tag and user feeds (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://dev\\.to/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://dev.to/feed",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://dev\\.to/t/([\\w-]+)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://dev.to/feed/tag/$1",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://dev\\.to/([\\w-]+)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://dev.to/feed/$1",
+        "isFullText": true
+      }
+    }
+  ]
+}

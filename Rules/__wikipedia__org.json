@@ -1,0 +1,19 @@
+{
+  "notes": "Wikipedia: featured/current feeds; article pages use a dedicated extractor that drops infoboxes, references and navboxes.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(\\w+)\\.wikipedia\\.org/?(?:wiki/Main_Page)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://$1.wikipedia.org/w/api.php?action=featuredfeed&feed=featured&feedformat=atom",
+        "isFullText": true
+      }
+    },
+    {
+      "urlRegex": "^https?://\\w+\\.wikipedia\\.org/wiki/(?!Main_Page)([^#?]+)",
+      "target": "article",
+      "extractMode": "static_html",
+      "staticExtractorFile": "__wikipedia__org.article.js"
+    }
+  ]
+}

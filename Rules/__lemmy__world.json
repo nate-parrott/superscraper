@@ -1,0 +1,21 @@
+{
+  "notes": "Lemmy (lemmy.world): community feeds.",
+  "rules": [
+    {
+      "urlRegex": "^https?://lemmy\\.world/c/([\\w]+)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://lemmy.world/feeds/c/$1.xml?sort=Active",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://lemmy\\.world/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://lemmy.world/feeds/all.xml?sort=Active",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "The Intercept.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?theintercept\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://theintercept.com/feed/?rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

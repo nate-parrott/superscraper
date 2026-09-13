@@ -1,0 +1,13 @@
+{
+  "notes": "BuzzFeed.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?buzzfeed\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.buzzfeed.com/index.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

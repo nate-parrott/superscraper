@@ -1,0 +1,13 @@
+{
+  "notes": "Boing Boing (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://boingboing\\.net/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://boingboing.net/feed",
+        "isFullText": true
+      }
+    }
+  ]
+}

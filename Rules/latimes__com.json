@@ -1,0 +1,13 @@
+{
+  "notes": "Los Angeles Times.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?latimes\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.latimes.com/local/rss2.0.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

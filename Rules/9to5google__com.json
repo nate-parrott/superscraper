@@ -1,0 +1,13 @@
+{
+  "notes": "9to5Google.",
+  "rules": [
+    {
+      "urlRegex": "^https?://9to5google\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://9to5google.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

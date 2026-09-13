@@ -1,0 +1,13 @@
+{
+  "notes": "Rolling Stone.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?rollingstone\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.rollingstone.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

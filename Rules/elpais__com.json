@@ -1,0 +1,13 @@
+{
+  "notes": "El País.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.|english\\.)?elpais\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+        "isFullText": false
+      }
+    }
+  ]
+}

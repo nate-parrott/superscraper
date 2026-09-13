@@ -1,0 +1,13 @@
+{
+  "notes": "Kotaku.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?kotaku\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://kotaku.com/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

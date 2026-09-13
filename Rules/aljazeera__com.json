@@ -1,0 +1,13 @@
+{
+  "notes": "Al Jazeera.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?aljazeera\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.aljazeera.com/xml/rss/all.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

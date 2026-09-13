@@ -1,0 +1,13 @@
+{
+  "notes": "Tom's Hardware.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?tomshardware\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.tomshardware.com/feeds/all",
+        "isFullText": false
+      }
+    }
+  ]
+}

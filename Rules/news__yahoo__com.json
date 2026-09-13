@@ -1,0 +1,13 @@
+{
+  "notes": "Yahoo News.",
+  "rules": [
+    {
+      "urlRegex": "^https?://news\\.yahoo\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://news.yahoo.com/rss/",
+        "isFullText": false
+      }
+    }
+  ]
+}

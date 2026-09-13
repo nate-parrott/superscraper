@@ -1,0 +1,13 @@
+{
+  "notes": "Stack Overflow blog.",
+  "rules": [
+    {
+      "urlRegex": "^https?://stackoverflow\\.blog/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://stackoverflow.blog/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

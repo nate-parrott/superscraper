@@ -1,0 +1,13 @@
+{
+  "notes": "Dezeen.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?dezeen\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.dezeen.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

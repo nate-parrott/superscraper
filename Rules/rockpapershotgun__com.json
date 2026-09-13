@@ -1,0 +1,13 @@
+{
+  "notes": "Rock Paper Shotgun.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?rockpapershotgun\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.rockpapershotgun.com/feed",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -90,11 +90,19 @@ the `SS` runtime helpers (`SS.toMarkdown`, `SS.parseFeed`, `SS.docMeta`, `SS.img
 `SS.success([...])`, `SS.failure(msg)`, `SS.needsSignIn()` or `SS.follow(url)`. See `CLAUDE.md` for the
 full contract and `Rules/*.js` for examples.
 
-Covered today: Hacker News, Lobsters, Reddit, Bluesky, X/Twitter (sign-in), Instagram, YouTube, Mastodon,
-Substack, Medium, Tumblr, WordPress.com, Blogger, GitHub, NYTimes, The Guardian, BBC, NPR, The Verge,
-Ars Technica, TechCrunch, Wired, The Atlantic, The New Yorker, Vox, Economist, WSJ, Washington Post, CNN,
-Politico, Axios, Semafor, and a few dozen more feed-backed sites — plus any site with an article page
-(`anyarticle`) or a discoverable feed (`anyfeed`).
+Covered today (~160 sources): Hacker News, Lobsters, Reddit, Bluesky, X/Twitter (sign-in), Instagram,
+YouTube, Mastodon, Lemmy, Pinterest, Apple Podcasts, Wikipedia, Substack, Medium, Tumblr, WordPress.com,
+Blogger, Beehiiv, Buttondown, GitHub, dev.to, arXiv; NYTimes, Guardian, BBC, NPR, Bloomberg, FT, WSJ,
+Washington Post, CNN, Fox, NBC, ABC, CBS, LA Times, The Hill, Al Jazeera, Sky, Telegraph, Independent,
+Daily Mail, CBC, ABC Australia, DW, Le Monde, Spiegel, El País, Times of India, Google News, Yahoo News;
+The Verge, Ars Technica, TechCrunch, Wired, Engadget, Mashable, Gizmodo, CNET, ZDNet, The Register,
+Slashdot, MacRumors, 9to5Mac/Google, MacStories, Six Colors, Hackaday; The Atlantic, New Yorker, Vox,
+Economist, Time, Fortune, Forbes, Newsweek, Slate, Vice, Intercept, ProPublica, The Onion; IGN, Kotaku,
+GameSpot, Eurogamer, Polygon, Pitchfork, Rolling Stone, Variety, Hollywood Reporter, Deadline, A.V. Club,
+Vulture, Eater, Bon Appétit, ESPN, Bleacher Report, Sky Sports; Scientific American, New Scientist,
+Science, Nature-adjacent Phys.org, Space.com, Quanta, Smithsonian, Atlas Obscura, Aeon, LRB, and more —
+plus any site with an article page (`anyarticle`) or a discoverable feed (`anyfeed`). Rule files with an
+empty `rules` array document sources that were tried and currently can't be served (AP, Reuters, etc.).
 
 ## Evals
 

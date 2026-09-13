@@ -1,0 +1,13 @@
+{
+  "notes": "Variety.",
+  "rules": [
+    {
+      "urlRegex": "^https?://variety\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://variety.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

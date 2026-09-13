@@ -1,0 +1,13 @@
+{
+  "notes": "CBS News.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?cbsnews\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.cbsnews.com/latest/rss/main",
+        "isFullText": false
+      }
+    }
+  ]
+}

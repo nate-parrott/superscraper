@@ -1,0 +1,13 @@
+{
+  "notes": "Vice.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?vice\\.com/?(?:en/?)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.vice.com/en/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

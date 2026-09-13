@@ -1,0 +1,13 @@
+{
+  "notes": "CBC News.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?cbc\\.ca/?(?:news/?)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "Gizmodo.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?gizmodo\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://gizmodo.com/feed",
+        "isFullText": false
+      }
+    }
+  ]
+}

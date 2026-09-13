@@ -1,0 +1,13 @@
+{
+  "notes": "Android Police.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?androidpolice\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.androidpolice.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

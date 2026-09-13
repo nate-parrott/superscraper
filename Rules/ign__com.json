@@ -1,0 +1,13 @@
+{
+  "notes": "IGN.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?ign\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.feedburner.com/ign/all",
+        "isFullText": false
+      }
+    }
+  ]
+}

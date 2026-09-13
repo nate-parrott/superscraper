@@ -1,0 +1,13 @@
+{
+  "notes": "Apple Developer news.",
+  "rules": [
+    {
+      "urlRegex": "^https?://developer\\.apple\\.com/news/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://developer.apple.com/news/rss/news.rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "notes": "Forbes.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?forbes\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.forbes.com/business/feed/",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?forbes\\.com/(business|innovation|money|leadership|lifestyle|technology)/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.forbes.com/$1/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

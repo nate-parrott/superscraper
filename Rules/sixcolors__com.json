@@ -1,0 +1,13 @@
+{
+  "notes": "Six Colors (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?sixcolors\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://sixcolors.com/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

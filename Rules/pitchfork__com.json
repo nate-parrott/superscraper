@@ -1,0 +1,13 @@
+{
+  "notes": "Pitchfork.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?pitchfork\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://pitchfork.com/feed/feed-news/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "Mashable.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?mashable\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://mashable.com/feeds/rss/all",
+        "isFullText": false
+      }
+    }
+  ]
+}

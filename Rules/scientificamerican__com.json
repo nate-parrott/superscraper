@@ -1,0 +1,13 @@
+{
+  "notes": "Scientific American.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?scientificamerican\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "http://rss.sciam.com/ScientificAmerican-Global",
+        "isFullText": false
+      }
+    }
+  ]
+}

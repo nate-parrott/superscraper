@@ -1,0 +1,13 @@
+{
+  "notes": "Daily Mail.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?dailymail\\.co\\.uk/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.dailymail.co.uk/articles.rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

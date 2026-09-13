@@ -1,0 +1,13 @@
+{
+  "notes": "The Independent.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?independent\\.co\\.uk/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.independent.co.uk/rss",
+        "isFullText": false
+      }
+    }
+  ]
+}

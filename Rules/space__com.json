@@ -1,0 +1,13 @@
+{
+  "notes": "Space.com.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?space\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.space.com/feeds/all",
+        "isFullText": false
+      }
+    }
+  ]
+}

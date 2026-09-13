@@ -1,0 +1,13 @@
+{
+  "notes": "Buttondown newsletters (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://buttondown\\.(?:com|email)/([\\w-]+)/?(?:archive/?)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://buttondown.com/$1/rss",
+        "isFullText": true
+      }
+    }
+  ]
+}

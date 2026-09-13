@@ -1,0 +1,13 @@
+{
+  "notes": "NBC News.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?nbcnews\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.nbcnews.com/nbcnews/public/news",
+        "isFullText": false
+      }
+    }
+  ]
+}

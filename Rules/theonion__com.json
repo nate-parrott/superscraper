@@ -1,0 +1,13 @@
+{
+  "notes": "The Onion.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?theonion\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://theonion.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "ABC News.",
+  "rules": [
+    {
+      "urlRegex": "^https?://abcnews\\.go\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://abcnews.go.com/abcnews/topstories",
+        "isFullText": false
+      }
+    }
+  ]
+}

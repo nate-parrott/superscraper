@@ -1,0 +1,13 @@
+{
+  "notes": "Deutsche Welle (English).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?dw\\.com/?(?:en/?)?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://rss.dw.com/rdf/rss-en-all",
+        "isFullText": false
+      }
+    }
+  ]
+}

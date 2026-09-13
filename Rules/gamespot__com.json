@@ -1,0 +1,13 @@
+{
+  "notes": "GameSpot.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?gamespot\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.gamespot.com/feeds/mashup/",
+        "isFullText": false
+      }
+    }
+  ]
+}

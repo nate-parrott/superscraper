@@ -1,0 +1,13 @@
+{
+  "notes": "Vulture.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?vulture\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://feeds.feedburner.com/nymag/vulture",
+        "isFullText": false
+      }
+    }
+  ]
+}

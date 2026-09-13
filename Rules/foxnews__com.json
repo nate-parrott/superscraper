@@ -1,0 +1,21 @@
+{
+  "notes": "Fox News.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?foxnews\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://moxie.foxnews.com/google-publisher/latest.xml",
+        "isFullText": false
+      }
+    },
+    {
+      "urlRegex": "^https?://(?:www\\.)?foxnews\\.com/(politics|us|world|opinion|science|health|tech|entertainment|sports)/?",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://moxie.foxnews.com/google-publisher/$1.xml",
+        "isFullText": false
+      }
+    }
+  ]
+}

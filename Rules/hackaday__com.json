@@ -1,0 +1,13 @@
+{
+  "notes": "Hackaday (full text).",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?hackaday\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://hackaday.com/feed/",
+        "isFullText": true
+      }
+    }
+  ]
+}

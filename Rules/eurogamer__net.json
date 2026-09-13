@@ -1,0 +1,13 @@
+{
+  "notes": "Eurogamer.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?eurogamer\\.net/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://www.eurogamer.net/feed",
+        "isFullText": false
+      }
+    }
+  ]
+}

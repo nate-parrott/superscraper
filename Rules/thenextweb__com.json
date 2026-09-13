@@ -1,0 +1,13 @@
+{
+  "notes": "The Next Web.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?thenextweb\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://thenextweb.com/feed",
+        "isFullText": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "notes": "VentureBeat.",
+  "rules": [
+    {
+      "urlRegex": "^https?://(?:www\\.)?venturebeat\\.com/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://venturebeat.com/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}

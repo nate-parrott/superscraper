@@ -1,0 +1,13 @@
+{
+  "notes": "Nautilus.",
+  "rules": [
+    {
+      "urlRegex": "^https?://nautil\\.us/?(?:\\?.*)?$",
+      "target": "stories_list",
+      "rssUrlScheme": {
+        "urlTemplate": "https://nautil.us/feed/",
+        "isFullText": false
+      }
+    }
+  ]
+}
