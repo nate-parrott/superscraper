@@ -1,0 +1,210 @@
+{
+  "date" : "2026-09-13T04-26-20Z",
+  "durationMs" : 217,
+  "items" : [
+    {
+      "items" : [
+        {
+          "author" : "Terrence O’Brien",
+          "fullArticleContent" : {
+            "author" : "Terrence O’Brien",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2025\/08\/STK149_AI_01.jpg?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "In May, hundreds of malicious and spam packages were uploaded to RubyGems, causing a serious disruption for the host. Now [independent researchers](https:\/\/www.rubyhack.ai\/) have said that a swarm of OpenAI agents were responsible for the attack. Not only that, but the AI tried to steal users' API keys.\n\nAt the time, RubyGems described it as a \"[major malicious attack](https:\/\/x.com\/maciejmensfeld\/status\/2054164602577940619)\" and shut down signups for four days as it tried to mitigate the damage and collect data. Researchers said that the contents of the packages that brought RubyGems to its knees were clearly authored by an LLM, and that the agents submitting those packages self-identified as being from OpenAI. They said the …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/ai-artificial-intelligence\/994383\/openais-rogue-ai-rubygems-hack)",
+            "publishedAt" : "2026-09-12T17:41:36-04:00",
+            "title" : "OpenAI’s rogue AI tried to hack another company in May"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994383",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2025\/08\/STK149_AI_01.jpg?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "OpenAI’s rogue AI tried to hack another company in May",
+          "publishedAt" : "2026-09-12T17:41:36-04:00",
+          "url" : "https:\/\/www.theverge.com\/ai-artificial-intelligence\/994383\/openais-rogue-ai-rubygems-hack"
+        },
+        {
+          "author" : "Terrence O’Brien",
+          "fullArticleContent" : {
+            "author" : "Terrence O’Brien",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/STK201_SAM_ALTMAN_CVIRGINIA2D-1.jpg?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "OpenAI CEO Sam Altman confirmed that there would be no OpenAI IPO in 2026 during an [interview](https:\/\/fortune.com\/2026\/09\/12\/sam-altman-openai-ipo-delay-ill-advised-moment-safety-concerns\/) with *[Fortune](https:\/\/youtu.be\/2my-NU6LuCM)*. Over the course of 45 minutes, Altman discussed a variety of subjects including the Hugging Face hacking incident, recursive self-improvement, and the possibility of building an AI that was beyond human control. On the latter, he said it was \"absolutely\" possible, but vowed to take actions to prevent that from happening, even if it meant pausing training, adding that \"there are risks we should not be able to incur on behalf of humanity.\"\n\n> \"We're not rushing into an IPO. I actually think that, given everything happening with safety, th …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/ai-artificial-intelligence\/994384\/sam-altman-no-openai-ipo-ill-advised)",
+            "publishedAt" : "2026-09-12T17:16:28-04:00",
+            "title" : "Sam Altman says OpenAI going public in 2026 would be ‘ill-advised’"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994384",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/STK201_SAM_ALTMAN_CVIRGINIA2D-1.jpg?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "Sam Altman says OpenAI going public in 2026 would be ‘ill-advised’",
+          "publishedAt" : "2026-09-12T17:16:28-04:00",
+          "url" : "https:\/\/www.theverge.com\/ai-artificial-intelligence\/994384\/sam-altman-no-openai-ipo-ill-advised"
+        },
+        {
+          "author" : "Terrence O’Brien",
+          "fullArticleContent" : {
+            "author" : "Terrence O’Brien",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/STC2026_GalleryIMG_0008_PT6120_rgba.webp?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "Blizzard originally tried to bring the *[StarCraft](https:\/\/www.theverge.com\/2011\/11\/18\/2571255\/starcraft-changed-my-life)* universe to the world of 3D shooters way back in 2002 with *[StarCraft: Ghost](https:\/\/www.theverge.com\/2020\/2\/17\/21141203\/starcraft-ghost-playable-build-leaked-xbox-blizzard)*. It sat in development hell for years until Blizzard president Mike Morhaime confirmed that it had been canceled in 2014. Now Blizzard is giving it another go with the simply titled *[StarCraft](https:\/\/starcraft.blizzard.com\/en-us)*. Dan Hay, a VP at Blizzard, [took the stage](https:\/\/www.youtube.com\/live\/Bzc95VpIv1Q?si=CO1a76x4FoMLYIHY) at BlizzCon today to reveal that after more than a decade of lying dormant, StarCraft would be returning in 2030. But, rather than another top-down real-time strategy installment, the new title would be an open-world shooter.\n\nHe then showed off a cinematic trailer for the title that fo …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/games\/994371\/starcraft-returns-in-2030-as-an-open-world-shooter)",
+            "publishedAt" : "2026-09-12T16:08:09-04:00",
+            "title" : "StarCraft returns in 2030 as an open-world shooter"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994371",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/STC2026_GalleryIMG_0008_PT6120_rgba.webp?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "StarCraft returns in 2030 as an open-world shooter",
+          "publishedAt" : "2026-09-12T16:08:09-04:00",
+          "url" : "https:\/\/www.theverge.com\/games\/994371\/starcraft-returns-in-2030-as-an-open-world-shooter"
+        },
+        {
+          "author" : "Terrence O’Brien",
+          "fullArticleContent" : {
+            "author" : "Terrence O’Brien",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/Sylvan_Esso_-_Ow__-_Photo_By_Tonje_Thilesen.jpg?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "*Sylvan Esso preparing to attend a frutiger aero renfaire.*\n\nAmelia Meath and Nick Sanborn, better known as Sylvan Esso, have been bringing their low-key electro-pop to the masses since 2014, bursting onto the scene with their [self-titled debut](https:\/\/sylvanesso.bandcamp.com\/album\/sylvan-esso-10-year-anniversary-edition) album and the single \"[Hey Mami](https:\/\/sylvanesso.bandcamp.com\/album\/hey-mami-play-it-right).\" Over the years, they've put out a number of excellent records, dabbling in dustier, more fragile textures on *[Free Love](https:\/\/sylvanesso.bandcamp.com\/album\/free-love)*, going dancier and glitchier on *[No Rules Sandy](https:\/\/sylvanesso.bandcamp.com\/album\/no-rules-sandy)*. The two are constantly pushing at the edges of their sound while retaining the core of what makes a Sylvan Esso record sound like a Sylvan Esso record.\n\nTheir new album *[Ow ∞](https:\/\/sylvanesso.bandcamp.com\/album\/ow)*, released this past Friday, represents perhaps the boldest reinvention of their sound, how …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/entertainment\/994340\/sylvan-esso-ow-infinity-interview-music)",
+            "publishedAt" : "2026-09-12T12:35:00-04:00",
+            "title" : "Sylvan Esso think you should splurge on good-quality yogurt"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994340",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/Sylvan_Esso_-_Ow__-_Photo_By_Tonje_Thilesen.jpg?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "Sylvan Esso think you should splurge on good-quality yogurt",
+          "publishedAt" : "2026-09-12T12:35:00-04:00",
+          "url" : "https:\/\/www.theverge.com\/entertainment\/994340\/sylvan-esso-ow-infinity-interview-music"
+        },
+        {
+          "author" : "Terrence O’Brien",
+          "fullArticleContent" : {
+            "author" : "Terrence O’Brien",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/08\/STK485_STK414_AI_SAFETY_C.jpg?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "Anthropic CEO Dario Amodei says the time has come to slow down AI development and will give third-party evaluators like [METR](https:\/\/metr.org\/) access to its models to help ensure its \"adherence to safety practices and commitments.\" In a [winding essay](https:\/\/darioamodei.com\/post\/we-must-pace-the-frontier#pacing-within-democracies), Amodei proposed a three-step plan to \"pace the frontier\" - jargon that simply means to slow the pace of training and development to give companies time to build safeguards and regulators to evaluate models.\n\nAmodei says that giving external evaluators wide-ranging access is just the first step, and one it is [taking now unilaterally](https:\/\/www.theverge.com\/ai-artificial-intelligence\/994064\/anthropic-spent-this-week-in-hot-water-over-cybersecurity). Step two would involve the industry coming together as a whole, likely with gove …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/ai-artificial-intelligence\/994337\/anthropic-ceo-slow-down-ai-development)",
+            "publishedAt" : "2026-09-12T12:23:40-04:00",
+            "title" : "Anthropic CEO says it’s time to pump the brakes on AI"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994337",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/08\/STK485_STK414_AI_SAFETY_C.jpg?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "Anthropic CEO says it’s time to pump the brakes on AI",
+          "publishedAt" : "2026-09-12T12:23:40-04:00",
+          "url" : "https:\/\/www.theverge.com\/ai-artificial-intelligence\/994337\/anthropic-ceo-slow-down-ai-development"
+        },
+        {
+          "author" : "Terrence O’Brien",
+          "fullArticleContent" : {
+            "author" : "Terrence O’Brien",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2025\/01\/LG-B4-Press-Image-3.jpg?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "Earlier this week, Gamers Nexus, Level1Techs, and independent security researchers detailed some [alarming findings](https:\/\/www.theverge.com\/tech\/991190\/lg-tv-spying-standby-recording-wi-fi-scanning-gamers-nexus) about how LG's TVs are logging and uploading data on its users. Now the company is pushing back against those allegations, saying that \"Some recent media coverage may have contributed to misconceptions about how LG smart TVs work.\"\n\nLG [released a statement](https:\/\/www.lg.com\/global\/newsroom\/news\/statements\/statement-understanding-privacy-on-lg-smart-tvs\/) in which it claims that its \"TVs do not continuously record or transmit users' conversations,\" and that wake-word detection is all processed locally. However, the word \"continuously\" is doing a lot of heavy lifting here as Gamers Nexus demonstrated an LG TV keeping extensive l …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/tech\/994333\/lg-responds-to-tv-spying-allegations)",
+            "publishedAt" : "2026-09-12T11:19:44-04:00",
+            "title" : "LG responds to TV spying allegations"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994333",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2025\/01\/LG-B4-Press-Image-3.jpg?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "LG responds to TV spying allegations",
+          "publishedAt" : "2026-09-12T11:19:44-04:00",
+          "url" : "https:\/\/www.theverge.com\/tech\/994333\/lg-responds-to-tv-spying-allegations"
+        },
+        {
+          "author" : "Justine Calma",
+          "fullArticleContent" : {
+            "author" : "Justine Calma",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/04\/STKS528_DATA_CENTERS_D.jpg?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "President Donald Trump is weakening environmental regulations in the name of speeding up the construction of AI data centers, raising health risks for Americans, a cadre of former EPA officials said this week in a briefing and new [report](https:\/\/www.environmentalprotectionnetwork.org\/new-report-ai-data-center-boom-poses-growing-health-risks-as-epa-other-federal-agencies-weaken-protections-against-harmful-pollution\/). They are urging - perhaps futilely - the president to adopt a \"Data Center Health Protection Pledge\" to signal that the administration is taking the environmental threat seriously.\n\nAt the start of his term, Trump's EPA administrator, Lee Zeldin, [proclaimed his goal of making America](https:\/\/www.theverge.com\/2024\/11\/12\/24294483\/donald-trump-ai-data-center-epa-lee-zeldin) \"[the AI capital of the world](https:\/\/www.epa.gov\/newsreleases\/icymi-administrator-zeldin-fox-news-trumps-epa-clearing-regulatory-path-america)\" through deregulation. Since then, Zeldin and the White House have rolled back dozens of rules …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/ai-artificial-intelligence\/994112\/ai-data-center-pollution-health-epa)",
+            "publishedAt" : "2026-09-12T10:41:27-04:00",
+            "title" : "Trump is giving data centers a pass to pollute"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994112",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/04\/STKS528_DATA_CENTERS_D.jpg?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "Trump is giving data centers a pass to pollute",
+          "publishedAt" : "2026-09-12T10:41:27-04:00",
+          "url" : "https:\/\/www.theverge.com\/ai-artificial-intelligence\/994112\/ai-data-center-pollution-health-epa"
+        },
+        {
+          "author" : "Andrew Webster",
+          "fullArticleContent" : {
+            "author" : "Andrew Webster",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/img-260ce3af-8e70-4401-9a35-9eb971697f7b.png?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "Due to a scheduling mishap, I was only able to check out two movies on my second day at the Toronto International Film Festival - but I did manage to get an early look at and some fascinating details on one of my most anticipated films this year.\n\nEven if you don't know the name Laika, you probably know the studio's work; it's the animation house behind stop-motion hits like *ParaNorman*, *The Boxtrolls*, and *Kubo and the Two Strings*. Over the years Laika's films have steadily gotten more impressive on both a technical and artistic level. Which brings us to the incredible-looking *Wildwood*, hitting theaters next month. If you're unfamiliar, here' …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/entertainment\/994314\/tiff-2026-wildwood-stuffed-julian)",
+            "publishedAt" : "2026-09-12T09:00:00-04:00",
+            "title" : "Laika’s stop-motion fantasy Wildwood looks so smooth"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994314",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/img-260ce3af-8e70-4401-9a35-9eb971697f7b.png?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "Laika’s stop-motion fantasy Wildwood looks so smooth",
+          "publishedAt" : "2026-09-12T09:00:00-04:00",
+          "url" : "https:\/\/www.theverge.com\/entertainment\/994314\/tiff-2026-wildwood-stuffed-julian"
+        },
+        {
+          "author" : "Brad Bourque",
+          "fullArticleContent" : {
+            "author" : "Brad Bourque",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/268735_iPhone_18_Pro_NPatel_0012.jpg?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "*Which color suits you best? | Photo: Nilay Patel \/ The Verge*\n\nThe [iPhone 18 Pro and 18 Pro Max](https:\/\/www.theverge.com\/tech\/986400\/apple-iphone-18-pro-max-hands-on-impressions-september-2026-event) are almost here. Announced at Apple's September 2026 \"Sunrise and shine\" event alongside the [iPhone Duo](https:\/\/www.theverge.com\/tech\/991236\/iphone-foldable-hands-on-first-impressions) and other new gear, the two upgraded phones feature the faster A20 Pro processor with more GPU power as well as more neural cores for AI-related tasks, plus some [welcome improvements to the camera](https:\/\/www.theverge.com\/tech\/993155\/variable-aperture-iphone-18-pro-photography).\n\nThe phones will arrive on Friday, September 18th, and preordering one is never a bad idea if you want to ensure you get the color and storage capacity configuration you're seeking. Speaking of, preorders are officially open.\n\nThe 6.3-inch iPhone 18 Pro starts at $1,199 for the 256GB model, and goes all the way u …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/gadgets\/988337\/iphone-18-pro-max-preorder-buy)",
+            "publishedAt" : "2026-09-12T08:00:00-04:00",
+            "title" : "Where to preorder the iPhone 18 Pro and Pro Max"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=988337",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/268735_iPhone_18_Pro_NPatel_0012.jpg?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "Where to preorder the iPhone 18 Pro and Pro Max",
+          "publishedAt" : "2026-09-12T08:00:00-04:00",
+          "url" : "https:\/\/www.theverge.com\/gadgets\/988337\/iphone-18-pro-max-preorder-buy"
+        },
+        {
+          "author" : "Robert Hart",
+          "fullArticleContent" : {
+            "author" : "Robert Hart",
+            "heroImage" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/268745_OpenAI_just_wants_to_win-_CVirginia.jpg?quality=90&strip=all&crop=0,0,100,100",
+            "markdown" : "OpenAI has spent the last few years planting flags across the increasingly difficult terrain in mathematics. This week, it claimed one of its biggest prizes yet: a solution to a legendary Millennium Prize problem. In normal circumstances, this would have been celebrated as a historic achievement.\n\nInstead, many mathematicians have watched OpenAI's relentless advance with growing unease. To them, the company appears less like an enthusiastic newcomer than an impossibly well-resourced interloper, charging into problems they have dedicated their lives to studying with little apparent regard for long-standing norms or the consequences for those …\n\n[Read the full story at The Verge.](https:\/\/www.theverge.com\/ai-artificial-intelligence\/994255\/openai-millennium-prize-problem-tristan-buckmaster-competition)",
+            "publishedAt" : "2026-09-12T07:00:00-04:00",
+            "title" : "OpenAI just wants to win"
+          },
+          "id" : "https:\/\/www.theverge.com\/?p=994255",
+          "images" : [
+            {
+              "url" : "https:\/\/platform.theverge.com\/wp-content\/uploads\/sites\/2\/2026\/09\/268745_OpenAI_just_wants_to_win-_CVirginia.jpg?quality=90&strip=all&crop=0,0,100,100"
+            }
+          ],
+          "mainText" : "OpenAI just wants to win",
+          "publishedAt" : "2026-09-12T07:00:00-04:00",
+          "url" : "https:\/\/www.theverge.com\/ai-artificial-intelligence\/994255\/openai-millennium-prize-problem-tristan-buckmaster-competition"
+        }
+      ],
+      "kind" : "listing",
+      "title" : "The Verge"
+    }
+  ],
+  "logs" : [
+    "fetching feed https:\/\/www.theverge.com\/rss\/index.xml"
+  ],
+  "note" : "the verge’s feed is not full text; use the real article scraper",
+  "outcome" : "success",
+  "rule" : "theverge__com.json",
+  "target" : "auto",
+  "url" : "https:\/\/www.theverge.com\/"
+}

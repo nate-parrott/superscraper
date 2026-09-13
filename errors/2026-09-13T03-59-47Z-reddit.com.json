@@ -1,0 +1,603 @@
+{
+  "date" : "2026-09-13T03-59-47Z",
+  "durationMs" : 2092,
+  "items" : [
+    {
+      "items" : [
+        {
+          "author" : "alternativesaucee",
+          "commentsCount" : 72,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vro9k9\/what_is_the_browser_company_even_doing\/",
+          "fullArticleContent" : {
+            "author" : "alternativesaucee",
+            "markdown" : "[I am genuinely confused, like, it’s not just “I think this a weird decision they made” anymore it’s genuinely what is wrong with this company bro\n\nI like Dia, not for the AI features but because it looks nice on macOS.\n\nBut how does this company keep making these decisions dude, like, seriously I’m baffled.\n\nCan someone please just tell me one successful thing they did since killing Arc? Ever since Dia was launched it’s been “OK we’re trying to fix things” \\*ruins things more\\* “OK we’re trying to fix things” \\*ruins things more\\* and it’s a cycle\n\nAnd now cherry on top is they are paywalling the AI features, of the AI browser that was supposed to take Arc to the next level with AI… (after introducing paywalls already then removing them)\n\nI am genuinely asking, has TBC literally done anything successful after Dia launch that wasn’t either trying to make it on par with Arc or a little thing that literally weighs nothing compared to the damage they’ve done to themselves? I literally can’t think of one time they did something successful after Arc it just seems like damage control since then](https:\/\/reddit.com\/r\/diabrowser\/comments\/1vro9k9\/what_is_the_browser_company_even_doing\/)",
+            "publishedAt" : "2026-08-18T12:50:15.989Z",
+            "title" : "What is The Browser Company even doing?"
+          },
+          "id" : "t3_1vro9k9",
+          "images" : [
+
+          ],
+          "mainText" : "What is The Browser Company even doing?",
+          "publishedAt" : "2026-08-18T12:50:15.989Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 99,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vro9k9\/what_is_the_browser_company_even_doing\/"
+        },
+        {
+          "author" : "JamexCEO",
+          "commentsCount" : 2,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wesnfj\/dia_not_letting_me_log_in_windows\/",
+          "id" : "t3_1wesnfj",
+          "images" : [
+            {
+              "estSize" : "large",
+              "size" : {
+                "h" : 382,
+                "w" : 640
+              },
+              "url" : "https:\/\/preview.redd.it\/dia-not-letting-me-log-in-windows-v0-pstwvpx9k6ph1.png?width=640&crop=smart&auto=webp&s=b5e0a6312ff30c96046237aeff739e72ccd908df"
+            },
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/i.redd.it\/pstwvpx9k6ph1.png"
+            }
+          ],
+          "mainText" : "Dia not letting me log in? (Windows)",
+          "publishedAt" : "2026-09-13T00:16:25.583Z",
+          "secondaryText" : "r\/diabrowser",
+          "upvotesCount" : 4,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wesnfj\/dia_not_letting_me_log_in_windows\/"
+        },
+        {
+          "author" : "Key_Duty_1567",
+          "commentsCount" : 11,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1we2qjq\/finally_sidebar_on_windows\/",
+          "id" : "t3_1we2qjq",
+          "images" : [
+            {
+              "estSize" : "large",
+              "size" : {
+                "h" : 1137,
+                "w" : 640
+              },
+              "url" : "https:\/\/preview.redd.it\/finally-sidebar-on-windows-v0-y2fu9donp0ph1.jpeg?width=640&crop=smart&auto=webp&s=acb0c58fbbfb79e0cc3abf530eb75beef6dc9072"
+            },
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/i.redd.it\/y2fu9donp0ph1.jpeg"
+            }
+          ],
+          "mainText" : "Finally Sidebar on windows!",
+          "publishedAt" : "2026-09-12T04:35:13.323Z",
+          "secondaryText" : "r\/diabrowser",
+          "upvotesCount" : 43,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1we2qjq\/finally_sidebar_on_windows\/"
+        },
+        {
+          "author" : "Chaturbate23",
+          "commentsCount" : 1,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wekxg8\/electric_green_theme_my_favourite\/",
+          "id" : "t3_1wekxg8",
+          "images" : [
+
+          ],
+          "mainText" : "Electric green theme – my favourite",
+          "publishedAt" : "2026-09-12T18:56:31.175Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser",
+          "upvotesCount" : 1,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wekxg8\/electric_green_theme_my_favourite\/"
+        },
+        {
+          "author" : "ExplorerTechnical808",
+          "commentsCount" : 21,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wda1sd\/whats_the_deal_with_dias_release_notes\/",
+          "fullArticleContent" : {
+            "author" : "ExplorerTechnical808",
+            "markdown" : "[I really don't get the release notes from dia. The postcards are nice but the text is completely useless. Am I supposed to click on something? I just see the animation of turning the postcard.\n\nI just want to know what changed, not read that pointless text. With Arc they used to do it well (before they stopped shipping meaningful updates) - what is this instead?](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wda1sd\/whats_the_deal_with_dias_release_notes\/)",
+            "publishedAt" : "2026-09-11T08:15:58.413Z",
+            "title" : "What's the deal with Dia's release notes?!"
+          },
+          "id" : "t3_1wda1sd",
+          "images" : [
+
+          ],
+          "mainText" : "What's the deal with Dia's release notes?!",
+          "publishedAt" : "2026-09-11T08:15:58.413Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 64,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wda1sd\/whats_the_deal_with_dias_release_notes\/"
+        },
+        {
+          "author" : "NumerousTemporary",
+          "commentsCount" : 5,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdt8nr\/how_to_turn_off_dia_release_notes\/",
+          "fullArticleContent" : {
+            "author" : "NumerousTemporary",
+            "markdown" : "[Dia once a week publishes release notes. They are annoying to read, and the postcard type of update is not my type of content.\n\nFeels like it is force on me that I must read an update of the company that is irrelevant to me.\n\nHow to turn off release notes (that pop up in browser)?](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdt8nr\/how_to_turn_off_dia_release_notes\/)",
+            "publishedAt" : "2026-09-11T21:23:39.721Z",
+            "title" : "How to turn off Dia release notes?"
+          },
+          "id" : "t3_1wdt8nr",
+          "images" : [
+
+          ],
+          "mainText" : "How to turn off Dia release notes?",
+          "publishedAt" : "2026-09-11T21:23:39.721Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 9,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdt8nr\/how_to_turn_off_dia_release_notes\/"
+        },
+        {
+          "author" : "PablanoPato",
+          "commentsCount" : 12,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vuqdcp\/i_recreated_the_daily_briefing_in_claude_cowork\/",
+          "id" : "t3_1vuqdcp",
+          "images" : [
+            {
+              "estSize" : "large",
+              "size" : {
+                "h" : 383,
+                "w" : 640
+              },
+              "url" : "https:\/\/preview.redd.it\/i-recreated-the-daily-briefing-in-claude-cowork-so-i-could-v0-gfljbxzk6skh1.png?width=640&crop=smart&auto=webp&s=fa5934ecbe9d5d7770d1bbeb5a79ba48c890be3f"
+            },
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/i.redd.it\/gfljbxzk6skh1.png"
+            }
+          ],
+          "mainText" : "I recreated the Daily Briefing in Claude Cowork so I could plug in my own tools",
+          "publishedAt" : "2026-08-21T19:38:04.113Z",
+          "secondaryText" : "r\/diabrowser",
+          "upvotesCount" : 97,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vuqdcp\/i_recreated_the_daily_briefing_in_claude_cowork\/"
+        },
+        {
+          "author" : "AdditionalFunction64",
+          "commentsCount" : 4,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdihkc\/20_for_the_better_days_plan\/",
+          "fullArticleContent" : {
+            "author" : "AdditionalFunction64",
+            "markdown" : "[I would pay $20 a month for the better days plan. There's no way in hell I'll pay for just chat. $100 a month is outrageous. Why isn't the better days plan cheaper? No one is buying the $100 plan.](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdihkc\/20_for_the_better_days_plan\/)",
+            "publishedAt" : "2026-09-11T14:52:21.928Z",
+            "title" : "$20 for the better days plan"
+          },
+          "id" : "t3_1wdihkc",
+          "images" : [
+
+          ],
+          "mainText" : "$20 for the better days plan",
+          "publishedAt" : "2026-09-11T14:52:21.928Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 5,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdihkc\/20_for_the_better_days_plan\/"
+        },
+        {
+          "author" : "JaceThings",
+          "commentsCount" : 14,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wbrnbo\/this_week_our_designer_marco_walks_us_through_the\/",
+          "embed" : {
+            "image" : {
+              "estSize" : "large",
+              "url" : "https:\/\/external-preview.redd.it\/aGZwc293NW4xam9oMdtZCJu9MCIZ9FbQdz32XHY6s9dIqyVpLTpQ3FBVupx-.png?width=140&height=93&format=jpg&auto=webp&s=69ea08798eb668b9b8729f70943ab63057809586"
+            },
+            "text" : "Video",
+            "url" : "https:\/\/v.redd.it\/k3ueaq5n1joh1"
+          },
+          "id" : "t3_1wbrnbo",
+          "images" : [
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/external-preview.redd.it\/aGZwc293NW4xam9oMdtZCJu9MCIZ9FbQdz32XHY6s9dIqyVpLTpQ3FBVupx-.png?width=140&height=93&format=jpg&auto=webp&s=69ea08798eb668b9b8729f70943ab63057809586"
+            }
+          ],
+          "mainText" : "\"This week, our designer Marco walks us through the design challenge of making Dia on Windows feel familiar to Mac users and at-home on a Windows machine. Speaking of familiar... vertical sidebar for your tabs landed in the Beta this week! Get on the waitlist for first looks.\"",
+          "publishedAt" : "2026-09-09T17:10:30.226Z",
+          "secondaryText" : "r\/diabrowser",
+          "upvotesCount" : 41,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wbrnbo\/this_week_our_designer_marco_walks_us_through_the\/"
+        },
+        {
+          "author" : "tomdegnan",
+          "commentsCount" : 5,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wd87vw\/vertical_tabs_on_windows\/",
+          "id" : "t3_1wd87vw",
+          "images" : [
+
+          ],
+          "mainText" : "Vertical tabs on Windows",
+          "publishedAt" : "2026-09-11T06:28:14.748Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser",
+          "upvotesCount" : 3,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wd87vw\/vertical_tabs_on_windows\/"
+        },
+        {
+          "author" : "sackboy0131",
+          "commentsCount" : 2,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wee9ro\/bookmarks_per_workspace_and_workspace_switching\/",
+          "fullArticleContent" : {
+            "author" : "sackboy0131",
+            "markdown" : "[Long time dia user, mostly for its in windows workspace switching and bookmarks per workspaces feature\n\nCant seem to find the same or similar implementation on Windows version, am I missing something or it’s just not there yet?](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wee9ro\/bookmarks_per_workspace_and_workspace_switching\/)",
+            "publishedAt" : "2026-09-12T14:36:19.109Z",
+            "title" : "Bookmarks per workspace and workspace switching on Windows"
+          },
+          "id" : "t3_1wee9ro",
+          "images" : [
+
+          ],
+          "mainText" : "Bookmarks per workspace and workspace switching on Windows",
+          "publishedAt" : "2026-09-12T14:36:19.109Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 1,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wee9ro\/bookmarks_per_workspace_and_workspace_switching\/"
+        },
+        {
+          "author" : "panagiotuandrew",
+          "commentsCount" : 197,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vrn9fz\/new_dia_pricing_plans\/",
+          "id" : "t3_1vrn9fz",
+          "images" : [
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/external-preview.redd.it\/WKN6UKci0sAMc_QcUaMlDLP4uQT0knjwMdKq_E7Pk6M.png?width=140&height=73&auto=webp&s=0866f92304334f5d87093fea25a74a07d7a12413"
+            }
+          ],
+          "mainText" : "New Dia pricing plans",
+          "publishedAt" : "2026-08-18T12:05:49.226Z",
+          "secondaryText" : "r\/diabrowser · diabrowser.com",
+          "upvotesCount" : 86,
+          "url" : "https:\/\/www.diabrowser.com\/plans"
+        },
+        {
+          "author" : "MagazineDazzling",
+          "commentsCount" : 5,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wckff4\/dia_for_windows_morning_briefing\/",
+          "fullArticleContent" : {
+            "author" : "MagazineDazzling",
+            "markdown" : "[Just temp-checking, has anyone using the Windows Early Birds version ever actually get the Morning Brief?\n\nI have forced it by asking Dia to give me a Morning Brief (which triggers it to give me a listed out version, which I then have to ask it to make it look like the typical morning brief). I'm just not sure if its just a me thing? I have the Morning Brief turned on within the profile settings. Very confused.](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wckff4\/dia_for_windows_morning_briefing\/)",
+            "publishedAt" : "2026-09-10T14:14:21.907Z",
+            "title" : "Dia for Windows - Morning Briefing?"
+          },
+          "id" : "t3_1wckff4",
+          "images" : [
+
+          ],
+          "mainText" : "Dia for Windows - Morning Briefing?",
+          "publishedAt" : "2026-09-10T14:14:21.907Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 1,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wckff4\/dia_for_windows_morning_briefing\/"
+        },
+        {
+          "author" : "deadpixelstudio26",
+          "commentsCount" : 17,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wbbz6a\/dia_receipt\/",
+          "id" : "t3_1wbbz6a",
+          "images" : [
+            {
+              "estSize" : "large",
+              "size" : {
+                "h" : 419,
+                "w" : 640
+              },
+              "url" : "https:\/\/preview.redd.it\/dia-receipt-v0-xic3wp4xefoh1.png?width=640&crop=smart&auto=webp&s=76e21f6bd58dc5af0d3f157bc83a4047191b524c"
+            },
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/i.redd.it\/xic3wp4xefoh1.png"
+            }
+          ],
+          "mainText" : "Dia receipt!",
+          "publishedAt" : "2026-09-09T04:59:25.198Z",
+          "secondaryText" : "r\/diabrowser",
+          "upvotesCount" : 38,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wbbz6a\/dia_receipt\/"
+        },
+        {
+          "author" : "bigassbank",
+          "commentsCount" : 27,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w7s87s\/dia_users_what_browser_do_you_use_on_mobile\/",
+          "fullArticleContent" : {
+            "author" : "bigassbank",
+            "markdown" : "[I use Dia on my MacBook and Safari on iOS, but I've been wondering if it makes sense to switch browsers entirely so that my tabs on mobile can sync with my tabs on desktop. How are people here handling this?](https:\/\/reddit.com\/r\/diabrowser\/comments\/1w7s87s\/dia_users_what_browser_do_you_use_on_mobile\/)",
+            "publishedAt" : "2026-09-05T05:55:04.643Z",
+            "title" : "Dia users, what browser do you use on mobile?"
+          },
+          "id" : "t3_1w7s87s",
+          "images" : [
+
+          ],
+          "mainText" : "Dia users, what browser do you use on mobile?",
+          "publishedAt" : "2026-09-05T05:55:04.643Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 13,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w7s87s\/dia_users_what_browser_do_you_use_on_mobile\/"
+        },
+        {
+          "author" : "miguellatouche",
+          "commentsCount" : 19,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wb08h5\/does_anyone_else_feel_like_dia_uses_too_many\/",
+          "fullArticleContent" : {
+            "author" : "miguellatouche",
+            "markdown" : "[I’m using Dia on a MacBook with an M4 Pro, and I’ve noticed my battery doesn’t last as long. Honestly, I still don’t quite understand what it brings to the table as a browser.\n\nI feel like ChatGPT has a better model and already lets you connect email and Slack. So what’s the real advantage of using Dia? At this point, I’d rather use a browser without AI and open ChatGPT when I need it.\n\nFor me, Arc\/zen is still better, especially because of its customization options. If I’m still using Dia, it’s mainly for the design and Spaces, but it’s hard to justify the resource usage for those alone.\n\nI appreciate the engineers’ work; my criticism is aimed at TBC’s decisions. I feel like the company keeps making the same mistake: not listening to its users. I want a browsing experience that’s fast, customizable, and battery-efficient. The AI should offer enough value to justify its presence and resource usage\n\nDoes anyone else feel the same way?](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wb08h5\/does_anyone_else_feel_like_dia_uses_too_many\/)",
+            "publishedAt" : "2026-09-08T20:32:09.600Z",
+            "title" : "Does anyone else feel like Dia uses too many resources for what it offers?"
+          },
+          "id" : "t3_1wb08h5",
+          "images" : [
+
+          ],
+          "mainText" : "Does anyone else feel like Dia uses too many resources for what it offers?",
+          "publishedAt" : "2026-09-08T20:32:09.600Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 29,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wb08h5\/does_anyone_else_feel_like_dia_uses_too_many\/"
+        },
+        {
+          "author" : "bella_hooooope",
+          "commentsCount" : 22,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w7o19y\/dia_weekly_bcny_just_normalized_aiwritten\/",
+          "fullArticleContent" : {
+            "author" : "bella_hooooope",
+            "markdown" : "[Every week, I still *try* to read ~~Dia's Latest Updates~~, err, I mean the Dia Weekly. This week, though, it was baaaaad.\n\nEssentially, it's Dia & BCNY advertising their favorite web tool - Notion - and telling the world that one of their managers lets AI manage the work of performance reviews, a critical job function.\n\n**If I worked under this person at BCNY and read this, I would be horrified.**\n\nPerformance reviews are more than AI summaries of Slack DMs, email threads, and \"messy Google Docs\" that pull critical keywords and summaries based on artificial intelligence algorithms.\n\nAI-assisted reviews lose context and nuance while leaving plenty of margin for error — a person's critical mistakes could get left out, or important accomplishments that never made it into their digital footprint could go unmentioned.\n\nIt takes time and effort for a performance review to be written and given; everyone wants a good one, and it shouldn't be generated by AI.\n\n**This is a sloppy showcase of enterprise AI use.**\n\nI guarantee that if my boss found out I was using AI to generate my performance reviews or even used it in part to generate them...\n\nI'd love to know if this same person was given a performance review that involved the same AI generation method. And how they would feel about that.](https:\/\/reddit.com\/r\/diabrowser\/comments\/1w7o19y\/dia_weekly_bcny_just_normalized_aiwritten\/)",
+            "publishedAt" : "2026-09-05T02:18:53.665Z",
+            "title" : "Dia Weekly & BCNY just normalized AI-written performance reviews and I'm not okay"
+          },
+          "id" : "t3_1w7o19y",
+          "images" : [
+
+          ],
+          "mainText" : "Dia Weekly & BCNY just normalized AI-written performance reviews and I'm not okay",
+          "publishedAt" : "2026-09-05T02:18:53.665Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser",
+          "upvotesCount" : 25,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w7o19y\/dia_weekly_bcny_just_normalized_aiwritten\/"
+        },
+        {
+          "author" : "vojtiax",
+          "commentsCount" : 37,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vp3nky\/your_thoughts_on_dia_top_bar\/",
+          "id" : "t3_1vp3nky",
+          "images" : [
+            {
+              "estSize" : "large",
+              "size" : {
+                "h" : 416,
+                "w" : 640
+              },
+              "url" : "https:\/\/preview.redd.it\/your-thoughts-on-dia-top-bar-v0-xyqgrp52njjh1.png?width=640&crop=smart&auto=webp&s=a2790e476d4543a2122ee1ed5be8e12dcf334d00"
+            },
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/i.redd.it\/xyqgrp52njjh1.png"
+            }
+          ],
+          "mainText" : "your thoughts on Dia top bar",
+          "publishedAt" : "2026-08-15T14:01:16.001Z",
+          "secondaryText" : "r\/diabrowser",
+          "upvotesCount" : 83,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vp3nky\/your_thoughts_on_dia_top_bar\/"
+        },
+        {
+          "author" : "deadpixelstudio26",
+          "commentsCount" : 78,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w6sj1r\/is_it_really_better_than_chrome_at_this_point\/",
+          "id" : "t3_1w6sj1r",
+          "images" : [
+            {
+              "estSize" : "large",
+              "size" : {
+                "h" : 500,
+                "w" : 640
+              },
+              "url" : "https:\/\/preview.redd.it\/is-it-really-better-than-chrome-at-this-point-v0-5aq82kfr6fnh1.png?width=640&crop=smart&auto=webp&s=3dec34b10868d4e4d8a248f1a3bbb2dae73115c8"
+            },
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/i.redd.it\/5aq82kfr6fnh1.png"
+            }
+          ],
+          "mainText" : "Is it really better than Chrome at this point?",
+          "publishedAt" : "2026-09-04T03:07:53.801Z",
+          "secondaryText" : "r\/diabrowser",
+          "upvotesCount" : 81,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w6sj1r\/is_it_really_better_than_chrome_at_this_point\/"
+        },
+        {
+          "author" : "JaceThings",
+          "commentsCount" : 12,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w6e75b\/dia_browser_for_macos_update_1471_86475\/",
+          "fullArticleContent" : {
+            "author" : "JaceThings",
+            "markdown" : "[## 📆 Sep 02, 2026 at 10:56:02 PM\n\n> Dia 1.47.1 sees deeper integration with our tools and brings a few quality-of-life updates for everyday browsing.\n>\n> - Outlook Live Calendar. Dia now integrates pinned Outlook and Teams URLs with Live Calendar for real-time calendar visibility.\n> - Request a Tool. You can request any of the top 400 SaaS apps (or submit a custom suggestion) from a new button in Preferences → Apps → Request a tool.\n> - Background Tabs Visible in Peeked Tab Groups. Tabs opened via ⌘+click while peeking a Tab Group are now visible instead of hidden.\n> - Bookmark Bar Groups in Context Menu. Tab Groups in your Bookmark Bar now appear in the Bookmarks > Bookmarks Bar app context menu.\n> - Chat Attachment Suggestions Show Profile Context. Attachment suggestions now indicate when Groups or Tabs belong to linked Profiles for clearer context.\n> - Fix PIP Activation When Switching Profiles. Switching profiles on Meet or YouTube now correctly activates Picture-in-Picture.\n> - ⌃⌘N Shortcut for New Group with Selected Tabs. Create a new Tab Group from selected tabs with ⌃⌘N, matching Finder's \"New Folder with selected file(s)\" shortcut.\n\n–  –  (708.1 MiB)](https:\/\/reddit.com\/r\/diabrowser\/comments\/1w6e75b\/dia_browser_for_macos_update_1471_86475\/)",
+            "publishedAt" : "2026-09-03T17:35:32.543Z",
+            "title" : "Dia Browser for macOS Update - 1.47.1 (86475)"
+          },
+          "id" : "t3_1w6e75b",
+          "images" : [
+
+          ],
+          "mainText" : "Dia Browser for macOS Update - 1.47.1 (86475)",
+          "publishedAt" : "2026-09-03T17:35:32.543Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser",
+          "upvotesCount" : 24,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w6e75b\/dia_browser_for_macos_update_1471_86475\/"
+        },
+        {
+          "author" : "Jury-Subject",
+          "commentsCount" : 24,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vusdrp\/free_dia_is_basically_an_unfinished_arc\/",
+          "fullArticleContent" : {
+            "author" : "Jury-Subject",
+            "markdown" : "[**Hi BCNY team,**\nI’ll be honest: when I found out that you’re planning to introduce paid tiers for Dia, I was genuinely surprised. From a business perspective, I struggle to understand the strategy.\n\nIf the free version of Dia becomes heavily limited in order to push people toward a subscription, what exactly is the value proposition of the free browser?\nRight now, Arc is an incredibly distinctive product. It has its own identity, workflow, and features that make it feel genuinely different from other browsers. Dia, on the other hand, still feels much more minimal and unfinished by comparison.\nSo if the plan is to put the features that make Dia interesting behind a paywall, the free version risks becoming something that feels like a stripped-down imitation of your own previous product - essentially Arc, but with fewer features and less personality.\nAnd that’s what I don’t understand.\n\n**Why introduce a paid tier before the browser itself has established enough unique value to justify paying for it?**\n\nI’m not against paying for good software. I’d happily pay for a browser if it gave me something genuinely valuable and difficult to replace. But charging for the features that are supposed to make Dia special, while leaving the free version relatively generic, feels like a very difficult strategy to make work.](https:\/\/reddit.com\/r\/diabrowser\/comments\/1vusdrp\/free_dia_is_basically_an_unfinished_arc\/)",
+            "publishedAt" : "2026-08-21T20:55:10.652Z",
+            "title" : "Free Dia is basically an unfinished Arc"
+          },
+          "id" : "t3_1vusdrp",
+          "images" : [
+
+          ],
+          "mainText" : "Free Dia is basically an unfinished Arc",
+          "publishedAt" : "2026-08-21T20:55:10.652Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 74,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vusdrp\/free_dia_is_basically_an_unfinished_arc\/"
+        },
+        {
+          "author" : "deadpixelstudio26",
+          "commentsCount" : 11,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w5cn4p\/any_way_to_disablehide_the_chat_button\/",
+          "fullArticleContent" : {
+            "author" : "deadpixelstudio26",
+            "markdown" : "[I would like to stop using Dia AI entirely and just keep using the browser for its design...](https:\/\/reddit.com\/r\/diabrowser\/comments\/1w5cn4p\/any_way_to_disablehide_the_chat_button\/)",
+            "publishedAt" : "2026-09-02T14:54:12.232Z",
+            "title" : "Any way to disable\/hide the Chat button?"
+          },
+          "id" : "t3_1w5cn4p",
+          "images" : [
+
+          ],
+          "mainText" : "Any way to disable\/hide the Chat button?",
+          "publishedAt" : "2026-09-02T14:54:12.232Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 7,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w5cn4p\/any_way_to_disablehide_the_chat_button\/"
+        },
+        {
+          "author" : "JaceThings",
+          "commentsCount" : 2,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wcutft\/dia_browser_for_macos_update_1480_86796\/",
+          "fullArticleContent" : {
+            "author" : "JaceThings",
+            "markdown" : "[## 📆 Sep 09, 2026 at 09:31:21 PM\n\n> - Dia 1.48.0 expands tool connections to Microsoft Outlook, Sharepoint and Teams. It also includes improved reliability across key workflows and more capable connected-tools support.\n> - Microsoft Tools in Chat. Dia now connects to Outlook, SharePoint, and Teams, so the tools you live in now feed your Morning Brief. Start the day knowing which emails need a reply and ask any time what's moving across your threads.\n> - Slack Voice Note Transcripts in Chat. Dia can now read transcripts of Slack voice notes in chat, making it easier to catch up quickly without listening through audio.\n> - Mute Site: Domain-Wide Tab Muting. Mute a whole site at once so current and future tabs from that domain stay quiet.\n> - Faster Tab Closing. Improves tab-close responsiveness by prioritizing showing the next tab before running cleanup tasks.\n> - Improvements to Memory Use, Catching Leaks from Renderer. Resolves issues that could cause runaway memory usage over time.\n> - Fix Drag Tab to New Window Animation on Golden Gate. Restores the drag-to-new-window expansion animation that broke on macOS 27.\n> - Chromium M153 Upgrade. Updates Dia to the latest underlying Chromium version, which comes with improvements to reliability and security.\n\n–  –  (724.54 MiB)](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wcutft\/dia_browser_for_macos_update_1480_86796\/)",
+            "publishedAt" : "2026-09-10T20:27:09.218Z",
+            "title" : "Dia Browser for macOS Update - 1.48.0 (86796)"
+          },
+          "id" : "t3_1wcutft",
+          "images" : [
+
+          ],
+          "mainText" : "Dia Browser for macOS Update - 1.48.0 (86796)",
+          "publishedAt" : "2026-09-10T20:27:09.218Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser",
+          "upvotesCount" : 9,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wcutft\/dia_browser_for_macos_update_1480_86796\/"
+        },
+        {
+          "author" : "Specialist_Rice1654",
+          "commentsCount" : 3,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w4s7ns\/has_anyone_else_experienced_this_with_dia_browser\/",
+          "id" : "t3_1w4s7ns",
+          "images" : [
+            {
+              "estSize" : "large",
+              "size" : {
+                "h" : 201,
+                "w" : 640
+              },
+              "url" : "https:\/\/preview.redd.it\/has-anyone-else-experienced-this-with-dia-browser-i-v0-1k9umbfikzmh1.png?width=640&crop=smart&auto=webp&s=a58bb2476f0ddc0d8bffe17092f3623bd1d37f50"
+            },
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/i.redd.it\/1k9umbfikzmh1.png"
+            }
+          ],
+          "mainText" : "Has anyone else experienced this with Dia Browser?\n\nI suddenly got a message saying “You hit your usage limit for today”, but I can’t find anywhere showing how much usage\/tokens I’ve consumed or when the limit resets.\n\nThere doesn’t seem to be a usage meter or clear explanation of what exactly count",
+          "publishedAt" : "2026-09-01T22:36:45.251Z",
+          "secondaryText" : "r\/diabrowser",
+          "upvotesCount" : 8,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w4s7ns\/has_anyone_else_experienced_this_with_dia_browser\/"
+        },
+        {
+          "author" : "DermisCronJob",
+          "commentsCount" : 20,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1vnjk5r\/how_are_these_release_notes\/",
+          "id" : "t3_1vnjk5r",
+          "images" : [
+            {
+              "estSize" : "large",
+              "url" : "https:\/\/external-preview.redd.it\/yNS4rprbxlKvjrV5QY-McMa0Cz1V_aLNu9n44HTaxpM.png?width=140&height=73&auto=webp&s=8e280eade05f2149a01daa23e1aea772ab3b800b"
+            }
+          ],
+          "mainText" : "How are these release notes?",
+          "publishedAt" : "2026-08-13T18:47:29.711Z",
+          "secondaryText" : "r\/diabrowser · diabrowser.com",
+          "upvotesCount" : 68,
+          "url" : "https:\/\/www.diabrowser.com\/release-notes\/latest"
+        },
+        {
+          "author" : "noobittier",
+          "commentsCount" : 3,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w9oa0x\/2_agentserver_tasks_by_dia_overloads_my_mac\/",
+          "fullArticleContent" : {
+            "author" : "noobittier",
+            "markdown" : "[sometimes i notice that my mac starts making noise and heating. this behavior is pretty rare for my workflows. soon i discovered the cause - it were 2 agent-server tasks in background by dia using giant amount of my mac resources.\n\nthey still pop up once in a while overloading my mac and i have to go to system monitor to kill these tasks. do anyone have this problem? is there a way to fix it?](https:\/\/reddit.com\/r\/diabrowser\/comments\/1w9oa0x\/2_agentserver_tasks_by_dia_overloads_my_mac\/)",
+            "publishedAt" : "2026-09-07T10:19:21.970Z",
+            "title" : "2 agent-server tasks by dia overloads my mac"
+          },
+          "id" : "t3_1w9oa0x",
+          "images" : [
+
+          ],
+          "mainText" : "2 agent-server tasks by dia overloads my mac",
+          "publishedAt" : "2026-09-07T10:19:21.970Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 7,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1w9oa0x\/2_agentserver_tasks_by_dia_overloads_my_mac\/"
+        },
+        {
+          "author" : "duanfeng",
+          "commentsCount" : 3,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wcrpw7\/dia_keeps_disabling_bypass_paywalls_extension\/",
+          "fullArticleContent" : {
+            "author" : "duanfeng",
+            "markdown" : "[Hi everyone,\n\nI'm using the Bypass Paywalls extension in both Chrome and Dia. However, Dia keeps disabling this particular extension. I can re-enable it manually, but the next day Dia disables it again. This has been happening consistently for months.\n\nIs this something on my end, or is it a Dia-specific policy or limitation? If it's intentional, I'd also be curious to know why Dia treats this extension differently from Chrome.](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wcrpw7\/dia_keeps_disabling_bypass_paywalls_extension\/)",
+            "publishedAt" : "2026-09-10T18:36:40.940Z",
+            "title" : "Dia keeps disabling Bypass Paywalls extension"
+          },
+          "id" : "t3_1wcrpw7",
+          "images" : [
+
+          ],
+          "mainText" : "Dia keeps disabling Bypass Paywalls extension",
+          "publishedAt" : "2026-09-10T18:36:40.940Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 6,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wcrpw7\/dia_keeps_disabling_bypass_paywalls_extension\/"
+        },
+        {
+          "author" : "northead",
+          "commentsCount" : 2,
+          "commentsUrl" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdw0ty\/what_the_hell_happened_to_skills\/",
+          "fullArticleContent" : {
+            "author" : "northead",
+            "markdown" : "[I had the horrible idea to try the New Chat to see if Skills had been properly integrated, and not only did I discover they weren't, but I seem unable to revert to the Old Chat now.\n\nWhat the hell? Skills are literally just prompts now? Is the UI treatment so bad?](https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdw0ty\/what_the_hell_happened_to_skills\/)",
+            "publishedAt" : "2026-09-11T23:18:10.966Z",
+            "title" : "What the hell happened to Skills?"
+          },
+          "id" : "t3_1wdw0ty",
+          "images" : [
+
+          ],
+          "mainText" : "What the hell happened to Skills?",
+          "publishedAt" : "2026-09-11T23:18:10.966Z",
+          "secondaryText" : "r\/diabrowser · self.diabrowser · self",
+          "upvotesCount" : 2,
+          "url" : "https:\/\/reddit.com\/r\/diabrowser\/comments\/1wdw0ty\/what_the_hell_happened_to_skills\/"
+        }
+      ],
+      "kind" : "listing",
+      "title" : "Dia"
+    }
+  ],
+  "logs" : [
+    "loading https:\/\/reddit.com\/r\/diabrowser in webview (persistent cookies, timeout 25.0s)",
+    "settled after 1 attempt(s)"
+  ],
+  "note" : "sometimes we only get 3 articles; sometimes we get many more",
+  "outcome" : "success",
+  "rule" : "__reddit__com.json",
+  "target" : "auto",
+  "url" : "https:\/\/reddit.com\/r\/diabrowser"
+}

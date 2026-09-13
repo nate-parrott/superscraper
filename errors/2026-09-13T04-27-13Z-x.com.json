@@ -1,0 +1,20 @@
+{
+  "date" : "2026-09-13T04-27-13Z",
+  "durationMs" : 1119,
+  "items" : [
+
+  ],
+  "logs" : [
+    "fetching https:\/\/x.com",
+    "fetched 300579 bytes (text\/html; charset=utf-8) final=https:\/\/x.com\/",
+    "anyarticle: picked text=0 cleaned text=0 markdown=0",
+    "[anyarticle.json] failed: anyarticle: could not find article content",
+    "fetching https:\/\/x.com",
+    "fetched 300579 bytes (text\/html; charset=utf-8) final=https:\/\/x.com\/"
+  ],
+  "note" : "x.com homepage should support scraping when signed in. same with instagram.com",
+  "outcome" : "failure: no feed found on page",
+  "rule" : "anyfeed.json",
+  "target" : "auto",
+  "url" : "https:\/\/x.com"
+}

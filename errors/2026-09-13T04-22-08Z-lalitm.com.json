@@ -1,0 +1,23 @@
+{
+  "date" : "2026-09-13T04-22-08Z",
+  "durationMs" : 103,
+  "items" : [
+
+  ],
+  "logs" : [
+    "fetching https:\/\/lalitm.com\/post\/buildprof\/",
+    "fetched 45440 bytes (text\/html; charset=utf-8) final=https:\/\/lalitm.com\/post\/buildprof\/",
+    "prepare removed strong DIV post-footer-cta__related text=474\ncandidate 394 main.site-main.prose > div.article-wrapper.has-footnote-sidenotes > article > section.article-content text=17072\ncandidate 185 main.site-main.prose > div.article-wrapper.has-footnote-sidenotes > article text=20086\ncandidate 24 div.article-wrapper.has-footnote-sidenotes > article > div.footnotes > ol text=2729\ncandidate 11 div.article-wrapper.has-footnote-sidenotes > article > section.article-content > div.highlight text=146\ncandidate 10 div.article-wrapper.has-footnote-sidenotes > article > section.article-content > div.highlight text=46\npicked main.site-main.prose > div.article-wrapper.has-footnote-sidenotes > article > section.article-content text=17072",
+    "[anyarticle.json] failed: extractor threw: SS.sameImage is not a function. (In 'SS.sameImage(m.url, heroUrl)', 'SS.sameImage' is undefined) | dropHeroFromDom@ anonymous@ @",
+    "fetching https:\/\/lalitm.com\/post\/buildprof\/",
+    "fetched 45440 bytes (text\/html; charset=utf-8) final=https:\/\/lalitm.com\/post\/buildprof\/",
+    "[anyfeed.json] follow -> https:\/\/lalitm.com\/articles\/index.xml",
+    "fetching https:\/\/lalitm.com\/articles\/index.xml",
+    "fetched 507539 bytes (application\/xml) final=https:\/\/lalitm.com\/articles\/index.xml"
+  ],
+  "note" : "Failed: extractor threw: SS.sameImage is not a function. (In 'SS.sameImage(m.url, heroUrl)', 'SS.sameImage' is undefined) | dropHeroFromDom@ anonymous@ @",
+  "outcome" : "failure: no feed found on page",
+  "rule" : "anyfeed.json",
+  "target" : "auto",
+  "url" : "https:\/\/lalitm.com\/post\/buildprof\/"
+}

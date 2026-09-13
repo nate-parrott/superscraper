@@ -59,6 +59,27 @@ public final class SuperscraperEngine: @unchecked Sendable {
         return updated
     }
 
+    // MARK: - Resolution helpers for clients
+
+    /// How the rules would serve a stories list for `url`, without fetching anything. Clients use this to prefer
+    /// their native feed handling: `.feed(url)` means a site rule just points at an RSS/Atom feed.
+    public enum ListingResolution: Sendable, Equatable {
+        case feed(URL)          // a site rule maps this URL to a feed
+        case siteRule(String)   // a site-specific static/webview rule (file name) handles it
+        case fallbackOnly       // only the generic anyfeed fallback matches
+    }
+    public func resolveListing(for url: URL) -> ListingResolution {
+        for loaded in rules.rules(for: url, target: .storiesList) where loaded.source != "anyfeed.json" {
+            if let rss = loaded.rule.rssUrlScheme {
+                let groups = Regex.firstMatch(rss.captureRegex ?? loaded.rule.urlRegex, in: url.absoluteString) ?? [url.absoluteString]
+                if let feedURL = URL(string: Regex.splice(template: rss.urlTemplate, groups: groups)) { return .feed(feedURL) }
+                continue
+            }
+            return .siteRule(loaded.source)
+        }
+        return .fallbackOnly
+    }
+
     // MARK: - Scraping
 
     public func scrape(url: URL, target: Target? = nil) async -> ScrapeResult {

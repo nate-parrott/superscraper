@@ -87,8 +87,9 @@ Extractors are JavaScript. Static extractors get `{dom, url, html}` (a `DOMParse
 `<base>` set, the target URL, and the raw response text — JSON APIs work too); dynamic extractors run
 inside the live page with `{url, pageUrl}` and return `SS.loading()` until the page has settled. Both use
 the `SS` runtime helpers (`SS.toMarkdown`, `SS.parseFeed`, `SS.docMeta`, `SS.imgSrc`, …) and return
-`SS.success([...])`, `SS.failure(msg)`, `SS.needsSignIn()` or `SS.follow(url)`. See `CLAUDE.md` for the
-full contract and `Rules/*.js` for examples.
+`SS.success([...])`, `SS.failure(msg)`, `SS.needsSignIn()` or `SS.follow(url)`. Listing and comment `id`s
+must be stable across scrapes (the site's own id, or the canonical URL — never the title or position) so
+clients can track seen/read state. See `CLAUDE.md` for the full contract and `Rules/*.js` for examples.
 
 Covered today (~160 sources): Hacker News, Lobsters, Reddit, Bluesky, X/Twitter (sign-in), Instagram,
 YouTube, Mastodon, Lemmy, Pinterest, Apple Podcasts, Wikipedia, Substack, Medium, Tumblr, WordPress.com,
