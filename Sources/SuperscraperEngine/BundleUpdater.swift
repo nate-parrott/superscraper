@@ -8,6 +8,8 @@ public final class BundleUpdater: @unchecked Sendable {
     public let cacheDirectory: URL
     public var minInterval: TimeInterval = 24 * 3600
     private let stateURL: URL
+    /// Host transport for the bundle download (set by the engine when its options carry one).
+    public var transport: (any SuperscraperTransport)?
 
     public struct State: Codable { public var etag: String?; public var lastCheck: Date?; public var lastUpdate: Date? }
 
@@ -38,7 +40,8 @@ public final class BundleUpdater: @unchecked Sendable {
         req.setValue(superscraperUserAgent, forHTTPHeaderField: "User-Agent")
         if hasRules, let etag = s.etag { req.setValue(etag, forHTTPHeaderField: "If-None-Match") }
         req.cachePolicy = .reloadIgnoringLocalCacheData
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp): (Data, URLResponse)
+        if let transport { (data, resp) = try await transport.fetch(req, priority: .background) } else { (data, resp) = try await URLSession.shared.data(for: req) }
         let http = resp as? HTTPURLResponse
         s.lastCheck = Date()
         if http?.statusCode == 304 { save(s); return false }

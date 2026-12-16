@@ -1,5 +1,8 @@
 import Foundation
 import WebKit
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// The one user agent used everywhere (engine, CLI, iOS, macOS). Desktop Safari gets the most complete HTML
 /// from most sites while still being a first-class, non-suspicious browser.
@@ -15,6 +18,9 @@ public final class HeadlessWebView: NSObject, WKNavigationDelegate, WKUIDelegate
     private var lastError: Error?
     var runtimeInstalled = false
     var busy = false
+    /// Views beyond `maxSize` created for user-initiated work; discarded on release.
+    var isOverflow = false
+    private var mediaBlockerApplied = false
 
     #if os(macOS)
     private var window: NSWindow?
@@ -22,14 +28,22 @@ public final class HeadlessWebView: NSObject, WKNavigationDelegate, WKUIDelegate
 
     public init(cookiePolicy: CookiePolicy, runtimeJS: String) {
         self.cookiePolicy = cookiePolicy
+        Self.prepareMediaBlocker()
         let config = WKWebViewConfiguration()
         config.websiteDataStore = cookiePolicy == .persistent ? .default() : .nonPersistent()
         config.mediaTypesRequiringUserActionForPlayback = .all
+        config.allowsAirPlayForMediaPlayback = false
         config.suppressesIncrementalRendering = true
         config.applicationNameForUserAgent = nil
         if #available(macOS 11.3, iOS 14.5, *) { config.upgradeKnownHostsToHTTPS = true }
         #if os(iOS)
-        config.allowsInlineMediaPlayback = false
+        // Inline playback must stay *enabled*: with it off, any video a page manages to start is presented in the
+        // system fullscreen player on top of the host app. The guard script below refuses playback anyway.
+        config.allowsInlineMediaPlayback = true
+        config.allowsPictureInPictureMediaPlayback = false
+        // The iOS equivalent of "Request Desktop Website": without it WebKit stays in mobile content mode even
+        // though the UA string is overridden, and sites can still decide they're on a phone.
+        config.defaultWebpagePreferences.preferredContentMode = .desktop
         #endif
         // Runtime + guard scripts in our private content world, at document start.
         let guardScript = """
@@ -39,10 +53,17 @@ public final class HeadlessWebView: NSObject, WKNavigationDelegate, WKUIDelegate
           if (navigator.mediaDevices) { navigator.mediaDevices.getUserMedia = function(){ return Promise.reject(new Error('blocked')); }; }
           if (window.Notification) { try { Object.defineProperty(window, 'Notification', { value: undefined }); } catch(e){} }
           if (navigator.geolocation) { navigator.geolocation.getCurrentPosition = function(_, e){ e && e({code: 1}); }; navigator.geolocation.watchPosition = function(_, e){ e && e({code: 1}); return 0; }; }
-          document.addEventListener('DOMContentLoaded', function(){ document.querySelectorAll('video,audio').forEach(function(m){ m.muted = true; m.autoplay = false; }); });
+          // Never play media: reject like a blocked autoplay would, so pages take their normal "autoplay blocked" path.
+          if (window.HTMLMediaElement) {
+            var proto = HTMLMediaElement.prototype;
+            try { Object.defineProperty(proto, 'play', { configurable: true, writable: true, value: function(){ try { this.pause(); } catch(e){} return Promise.reject(new DOMException('Playback is not allowed in this context', 'NotAllowedError')); } }); } catch(e){}
+            try { Object.defineProperty(proto, 'autoplay', { configurable: true, get: function(){ return false; }, set: function(){} }); } catch(e){}
+          }
+          document.addEventListener('DOMContentLoaded', function(){ document.querySelectorAll('video,audio').forEach(function(m){ m.muted = true; m.autoplay = false; try { m.pause(); } catch(e){} }); });
         } catch(e){} })();
         """
-        config.userContentController.addUserScript(WKUserScript(source: guardScript, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page))
+        config.userContentController.addUserScript(WKUserScript(source: guardScript, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: .page))
+        if let blocker = Self.mediaBlocker { config.userContentController.add(blocker); mediaBlockerApplied = true }
         config.userContentController.addUserScript(WKUserScript(source: runtimeJS, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: world))
         webView = WKWebView(frame: CGRect(x: 0, y: 0, width: 1280, height: 900), configuration: config)
         webView.customUserAgent = superscraperUserAgent
@@ -56,12 +77,54 @@ public final class HeadlessWebView: NSObject, WKNavigationDelegate, WKUIDelegate
         w.contentView = webView
         w.setFrameOrigin(NSPoint(x: -10000, y: -10000))
         window = w
+        #else
+        attachToWindowIfNeeded()
         #endif
     }
+
+    /// Content rules that stop video/audio resources loading at all in headless views (nothing here ever plays them,
+    /// and they are the heaviest thing on a page). Compiled once per process, asynchronously.
+    static var mediaBlocker: WKContentRuleList?
+    private static var mediaBlockerRequested = false
+    static func prepareMediaBlocker() {
+        if mediaBlockerRequested { return }
+        mediaBlockerRequested = true
+        let rules = """
+        [{"trigger": {"url-filter": ".*", "resource-type": ["media"]}, "action": {"type": "block"}}]
+        """
+        WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "superscraper-media-block", encodedContentRuleList: rules) { list, _ in
+            Task { @MainActor in mediaBlocker = list }
+        }
+    }
+    func applyMediaBlockerIfNeeded() {
+        guard let blocker = Self.mediaBlocker, !mediaBlockerApplied else { return }
+        mediaBlockerApplied = true
+        webView.configuration.userContentController.add(blocker)
+    }
+    #if os(iOS)
+    /// WebKit treats a WKWebView that is not in any window as invisible: requestAnimationFrame stops and
+    /// IntersectionObserver never fires, which breaks lazy-loading feeds (Reddit, Instagram, X). Park the view
+    /// offscreen inside the app's window instead, mirroring the offscreen NSWindow trick on macOS.
+    private func attachToWindowIfNeeded() {
+        if webView.window != nil { return }
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let windows = scenes.flatMap(\.windows)
+        guard let host = windows.first(where: { $0.isKeyWindow }) ?? windows.first else { return }
+        webView.frame = CGRect(x: -10000, y: -10000, width: 1280, height: 900)
+        webView.isUserInteractionEnabled = false
+        webView.isAccessibilityElement = false
+        webView.accessibilityElementsHidden = true
+        host.insertSubview(webView, at: 0)
+    }
+    #endif
 
     // MARK: Loading
 
     public func load(_ url: URL, timeout: TimeInterval) async throws {
+        applyMediaBlockerIfNeeded()
+        #if os(iOS)
+        attachToWindowIfNeeded() // the window may not have existed when the pool was created at launch
+        #endif
         try await withTimeout(timeout, label: "load \(url)") { @MainActor [self] in
             try await withTaskCancellationHandler {
                 try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
@@ -185,24 +248,47 @@ public final class HeadlessWebView: NSObject, WKNavigationDelegate, WKUIDelegate
 }
 
 /// A small pool of headless webviews. On-device one is usually enough; the CLI uses a few for parallel work.
+///
+/// Three lanes: background page-loading views (`lease(policy:)`, bounded by `maxSize`, resizable at runtime), a
+/// reserved page-loading view for `.userInitiated` work (something the user is looking at right now; never used by
+/// background leases, and a temporary overflow view is created if it is already busy), and a reusable blank view
+/// for static extraction (`leaseStatic()`), so parsing HTML you already fetched never waits behind a live page load.
+/// Waiters are served by priority.
 @MainActor
 public final class WebViewPool {
     private var views: [HeadlessWebView] = []
-    private var waiters: [CheckedContinuation<Void, Never>] = []
-    public let maxSize: Int
+    private struct Waiter { let priority: FetchPriority; let seq: Int; let continuation: CheckedContinuation<Void, Never> }
+    private var waiters: [Waiter] = []
+    private var waiterSeq = 0
+    private var staticViews: [HeadlessWebView] = []
+    private var staticWaiters: [Waiter] = []
+    /// Background/normal page-loading views. Can be changed at runtime; extra views drain as they are released.
+    public var maxSize: Int { didSet { maxSize = max(1, maxSize); resumeNext(lane: .page) } }
+    public let maxStatic: Int
+    /// The reserved user-initiated view (persistent cookies), created on first use.
+    private var userView: HeadlessWebView?
     let runtimeJS: String
 
-    public init(maxSize: Int = 1, runtimeJS: String) {
+    public init(maxSize: Int = 1, maxStatic: Int = 1, runtimeJS: String) {
         self.maxSize = max(1, maxSize)
+        self.maxStatic = max(1, maxStatic)
         self.runtimeJS = runtimeJS
     }
 
-    /// Lease a webview with the given cookie policy. Ephemeral views are created fresh and discarded on release.
-    public func lease(policy: CookiePolicy) async -> HeadlessWebView {
+    /// Lease a page-loading webview with the given cookie policy. Ephemeral views are created fresh and discarded on release.
+    public func lease(policy: CookiePolicy, priority: FetchPriority = .normal) async -> HeadlessWebView {
+        if priority == .userInitiated {
+            // Dedicated lane: the reserved view if it's free (persistent cookies only), else a temporary view.
+            if policy == .persistent {
+                if let v = userView, !v.busy { v.busy = true; return v }
+                if userView == nil { let v = HeadlessWebView(cookiePolicy: .persistent, runtimeJS: runtimeJS); v.busy = true; userView = v; return v }
+            }
+            let v = HeadlessWebView(cookiePolicy: policy, runtimeJS: runtimeJS); v.busy = true; v.isOverflow = true; views.append(v); return v
+        }
         while true {
-            if policy == .persistent, let v = views.first(where: { !$0.busy && $0.cookiePolicy == .persistent }) { v.busy = true; return v }
-            let persistentCount = views.filter { $0.cookiePolicy == .persistent }.count
-            let busyCount = views.filter { $0.busy }.count
+            if policy == .persistent, let v = views.first(where: { !$0.busy && $0.cookiePolicy == .persistent && !$0.isOverflow }) { v.busy = true; return v }
+            let persistentCount = views.filter { $0.cookiePolicy == .persistent && !$0.isOverflow }.count
+            let busyCount = views.filter { $0.busy && !$0.isOverflow }.count
             if busyCount < maxSize {
                 if policy == .ephemeral {
                     let v = HeadlessWebView(cookiePolicy: .ephemeral, runtimeJS: runtimeJS); v.busy = true; views.append(v); return v
@@ -210,7 +296,7 @@ public final class WebViewPool {
                     let v = HeadlessWebView(cookiePolicy: .persistent, runtimeJS: runtimeJS); v.busy = true; views.append(v); return v
                 }
             }
-            await withCheckedContinuation { waiters.append($0) }
+            await wait(lane: .page, priority: priority)
         }
     }
 
@@ -218,10 +304,43 @@ public final class WebViewPool {
         view.stop()
         view.failPending(SuperscraperError.cancelled)
         view.busy = false
-        if view.cookiePolicy == .ephemeral { views.removeAll { $0 === view } }
+        if staticViews.contains(where: { $0 === view }) { resumeNext(lane: .static); return }
+        if view === userView { view.webView.loadHTMLString("", baseURL: nil); view.runtimeInstalled = false; return }
+        let persistentCount = views.filter { $0.cookiePolicy == .persistent && !$0.isOverflow }.count
+        if view.cookiePolicy == .ephemeral || view.isOverflow || persistentCount > maxSize { views.removeAll { $0 === view } }
         else { view.webView.loadHTMLString("", baseURL: nil); view.runtimeInstalled = false }
-        let w = waiters; waiters = []
-        w.forEach { $0.resume() }
+        resumeNext(lane: .page)
+    }
+
+    /// Lease a blank view for static extraction (DOMParser + runtime, never navigates to the target). Reused across
+    /// calls, so there is no web-process spin-up or blank-page load per extraction after the first.
+    public func leaseStatic(priority: FetchPriority = .normal) async -> HeadlessWebView {
+        while true {
+            if let v = staticViews.first(where: { !$0.busy }) { v.busy = true; return v }
+            if staticViews.count < maxStatic {
+                let v = HeadlessWebView(cookiePolicy: .ephemeral, runtimeJS: runtimeJS); v.busy = true; staticViews.append(v); return v
+            }
+            await wait(lane: .static, priority: priority)
+        }
+    }
+
+    private enum Lane { case page, `static` }
+
+    private func wait(lane: Lane, priority: FetchPriority) async {
+        waiterSeq += 1
+        let seq = waiterSeq
+        await withCheckedContinuation { c in
+            let w = Waiter(priority: priority, seq: seq, continuation: c)
+            switch lane { case .page: waiters.append(w); case .static: staticWaiters.append(w) }
+        }
+    }
+
+    /// Wake the highest-priority (then oldest) waiter; it re-checks availability in its lease loop.
+    private func resumeNext(lane: Lane) {
+        let queue = lane == .page ? waiters : staticWaiters
+        guard let best = queue.max(by: { ($0.priority, -$0.seq) < ($1.priority, -$1.seq) }) else { return }
+        switch lane { case .page: waiters.removeAll { $0.seq == best.seq }; case .static: staticWaiters.removeAll { $0.seq == best.seq } }
+        best.continuation.resume()
     }
 }
 

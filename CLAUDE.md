@@ -6,8 +6,8 @@
 - `Sources/SuperscraperEngine/`
   - `Models.swift` — `Rule`, `ScraperConfig`, item types (`ArticleContent`, `ArticleListing`/`ListingItem`, `Comments`/`Comment`, `ImageModel`, `Embed`, `InFeedHtml`), `ExtractOutput`, `ScrapeResult`.
   - `RuleStore.swift` — loads rule JSON from a directory using the domain naming scheme; resolves `*File` references; appends the `anyarticle.json` / `anyfeed.json` fallbacks.
-  - `WebViewPool.swift` — `HeadlessWebView` (WKWebView: muted, no dialogs/permissions/popups, non-http schemes blocked, our runtime injected into a private `WKContentWorld`) and `WebViewPool` (persistent vs ephemeral cookie stores). The user agent constant lives here.
-  - `Fetcher.swift` — URLSession fetch with the same UA, shared cookie jar, charset sniffing.
+  - `WebViewPool.swift` — `HeadlessWebView` (WKWebView: muted, media playback refused + media resources blocked, no dialogs/permissions/popups, non-http schemes blocked, our runtime injected into a private `WKContentWorld`) and `WebViewPool`: a background page-loading lane (`lease(policy:priority:)`, persistent vs ephemeral cookie stores, bounded by `poolSize`, resizable at runtime via `pool.maxSize`), a reserved page-loading view for `.userInitiated` work (never used by background leases; a temporary overflow view is created if it's busy), and a reusable blank-view lane for static extraction (`leaseStatic`), so parsing fetched HTML never waits behind a live page load. Background waiters are served by `FetchPriority`. The user agent constant lives here.
+  - `Fetcher.swift` — URLSession fetch with the same UA, shared cookie jar, charset sniffing. `FetchPriority` and the `SuperscraperTransport` protocol live here: a host can set `EngineOptions.transport` to route every fetch (and the bundle download) through its own request queue.
   - `Engine.swift` — `SuperscraperEngine.scrape(url:target:)`: picks matching rules (site rules first, fallbacks last), runs them in order until one succeeds, handles `needs_sign_in` and `follow`. Also `checkSignInState`, `runStaticJS`/`runLiveJS` for the CLI.
   - `BundleUpdater.swift` — daily ETag-checked download of the rules zip from GitHub Releases, atomic extract into `<cache>/rules`.
   - `Resources/runtime.js` — the `SS` helper library injected into every extraction context. Ships with the engine (not the bundle), so keep it backward compatible.
@@ -68,5 +68,6 @@ Extractor source is compiled at runtime and may be: an async **function body** (
 
 - User agent: desktop Safari (`superscraperUserAgent`), identical for fetches and webviews on every platform.
 - Timeouts: fetch 20s, static extract 10s, webview 25s default (`timeoutMs` per rule), poll every 0.7s.
+- `engine.scrape(url:target:priority:)` — pass `.userInitiated` for something the user is waiting on (jumps the webview queue), `.background` for prefetch/feed refresh.
 - Bundle: `superscraper bundle` zips `Rules/` (JSON + JS). Clients extract to `<cache>/rules` and load only the files for the host they need. `BundleUpdater` checks at most once a day with `If-None-Match`.
 - Search schemes / `subscribable_search_results_page` are intentionally unimplemented (reserved in `Target`).

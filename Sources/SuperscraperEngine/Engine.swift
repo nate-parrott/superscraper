@@ -10,6 +10,10 @@ public struct EngineOptions: Sendable {
     public var webviewTimeout: TimeInterval = 25
     public var pollInterval: TimeInterval = 0.7
     public var verbose: Bool = false
+    /// Blank views for static extraction (separate from the page-loading pool).
+    public var staticPoolSize: Int = 1
+    /// Host HTTP transport for fetches and bundle downloads (nil → the engine's own URLSession).
+    public var transport: (any SuperscraperTransport)? = nil
     public init() {}
 }
 
@@ -32,10 +36,10 @@ public final class SuperscraperEngine: @unchecked Sendable {
     @MainActor
     public init(rulesDirectory: URL, options: EngineOptions = EngineOptions()) {
         self.rules = RuleStore(directory: rulesDirectory)
-        self.fetcher = Fetcher(timeout: options.fetchTimeout)
+        self.fetcher = Fetcher(timeout: options.fetchTimeout, transport: options.transport)
         self.options = options
         self.updater = nil
-        self.pool = WebViewPool(maxSize: options.poolSize, runtimeJS: Self.runtimeJS)
+        self.pool = WebViewPool(maxSize: options.poolSize, maxStatic: options.staticPoolSize, runtimeJS: Self.runtimeJS)
     }
 
     /// Rules fetched from the released bundle into `cacheDirectory` (refreshed daily with ETags).
@@ -43,11 +47,12 @@ public final class SuperscraperEngine: @unchecked Sendable {
     @MainActor
     public init(cacheDirectory: URL, bundleURL: URL = BundleUpdater.defaultBundleURL, seedRulesDirectory: URL? = nil, options: EngineOptions = EngineOptions()) {
         let u = BundleUpdater(bundleURL: bundleURL, cacheDirectory: cacheDirectory)
+        u.transport = options.transport
         self.updater = u
         self.rules = RuleStore(directory: u.hasRules ? u.rulesDirectory : (seedRulesDirectory ?? u.rulesDirectory))
-        self.fetcher = Fetcher(timeout: options.fetchTimeout)
+        self.fetcher = Fetcher(timeout: options.fetchTimeout, transport: options.transport)
         self.options = options
-        self.pool = WebViewPool(maxSize: options.poolSize, runtimeJS: Self.runtimeJS)
+        self.pool = WebViewPool(maxSize: options.poolSize, maxStatic: options.staticPoolSize, runtimeJS: Self.runtimeJS)
     }
 
     /// Check for a new rules bundle (no-op unless a day has passed, or `force`).
@@ -82,11 +87,13 @@ public final class SuperscraperEngine: @unchecked Sendable {
 
     // MARK: - Scraping
 
-    public func scrape(url: URL, target: Target? = nil) async -> ScrapeResult {
-        await scrape(url: url, target: target, hops: 0)
+    /// `priority`: user-initiated scrapes jump the webview queue (and get a temporary webview if the pool is busy);
+    /// background ones wait their turn. It is also passed to the host transport.
+    public func scrape(url: URL, target: Target? = nil, priority: FetchPriority = .normal) async -> ScrapeResult {
+        await scrape(url: url, target: target, priority: priority, hops: 0)
     }
 
-    func scrape(url: URL, target: Target?, hops: Int) async -> ScrapeResult {
+    func scrape(url: URL, target: Target?, priority: FetchPriority, hops: Int) async -> ScrapeResult {
         let start = Date()
         let candidates = rules.rules(for: url, target: target)
         if candidates.isEmpty {
@@ -95,7 +102,7 @@ public final class SuperscraperEngine: @unchecked Sendable {
         var last: ScrapeResult?
         var logs: [String] = []
         for c in candidates {
-            var r = await scrape(url: url, using: c)
+            var r = await scrape(url: url, using: c, priority: priority)
             logs += r.logs
             r.logs = logs
             switch r.outcome {
@@ -103,7 +110,7 @@ public final class SuperscraperEngine: @unchecked Sendable {
             case .follow(let next):
                 if hops >= 2 { logs.append("too many follow hops"); last = r; continue }
                 logs.append("[\(c.source)] follow -> \(next)")
-                var f = await scrape(url: next, target: target ?? c.rule.target, hops: hops + 1)
+                var f = await scrape(url: next, target: target ?? c.rule.target, priority: priority, hops: hops + 1)
                 f.logs = logs + f.logs
                 return f
             case .failure(let why):
@@ -115,7 +122,7 @@ public final class SuperscraperEngine: @unchecked Sendable {
         return last ?? ScrapeResult(outcome: .noMatchingRule, rule: nil, ruleSource: nil, fetchedUrl: url, durationMs: ms(since: start), logs: logs)
     }
 
-    public func scrape(url: URL, using loaded: LoadedRule) async -> ScrapeResult {
+    public func scrape(url: URL, using loaded: LoadedRule, priority: FetchPriority = .normal) async -> ScrapeResult {
         let start = Date()
         let rule = loaded.rule
         var logs: [String] = []
@@ -130,14 +137,14 @@ public final class SuperscraperEngine: @unchecked Sendable {
                 guard let feedURL = URL(string: Regex.splice(template: rss.urlTemplate, groups: groups)) else { throw SuperscraperError.invalidRule("bad rss url template") }
                 fetched = feedURL
                 logs.append("fetching feed \(feedURL)")
-                let resp = try await fetcher.fetch(feedURL, headers: rule.fetch?.headers ?? [:], accept: "application/rss+xml, application/atom+xml, application/feed+json, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8")
+                let resp = try await fetcher.fetch(feedURL, headers: rule.fetch?.headers ?? [:], accept: "application/rss+xml, application/atom+xml, application/feed+json, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8", priority: priority)
                 let siteNames = url.host.map { [$0.replacingOccurrences(of: "www.", with: "")] } ?? []
                 let body = """
                 const feed = SS.parseFeed(text, url);
                 const listing = SS.feedToListing(feed, {isFullText: isFullText, siteNames: siteNames});
                 return SS.success([listing]);
                 """
-                out = try await runStatic(body: body, extra: ["text": resp.text, "isFullText": rss.isFullText, "siteNames": siteNames], url: url, html: "", timeout: options.staticExtractTimeout)
+                out = try await runStatic(body: body, extra: ["text": resp.text, "isFullText": rss.isFullText, "siteNames": siteNames], url: url, html: "", timeout: options.staticExtractTimeout, priority: priority)
             } else {
                 switch rule.effectiveMode {
                 case .staticHTML:
@@ -148,9 +155,10 @@ public final class SuperscraperEngine: @unchecked Sendable {
                         fetched = u
                     }
                     logs.append("fetching \(fetched)")
-                    let resp = try await fetcher.fetch(fetched, headers: rule.fetch?.headers ?? [:])
-                    logs.append("fetched \(resp.data.count) bytes (\(resp.contentType ?? "?")) final=\(resp.finalURL)")
-                    out = try await runStatic(body: Self.compileExtractorJS(argNames: "{dom, url, html}") + "\nlet __v = await __fn(__ctx); if (typeof __v === 'function') __v = await __v(__ctx); return __v;", extra: ["__src": src], url: url.absoluteString, html: resp.text, timeout: options.staticExtractTimeout, finalUrl: resp.finalURL.absoluteString)
+                    let resp = try await fetcher.fetch(fetched, headers: rule.fetch?.headers ?? [:], priority: priority)
+                    logs.append("fetched \(resp.data.count) bytes (\(resp.contentType ?? "?")) final=\(resp.finalURL) in \(ms(since: start))ms")
+                    out = try await runStatic(body: Self.compileExtractorJS(argNames: "{dom, url, html}") + "\nlet __v = await __fn(__ctx); if (typeof __v === 'function') __v = await __v(__ctx); return __v;", extra: ["__src": src], url: url.absoluteString, html: resp.text, timeout: options.staticExtractTimeout, finalUrl: resp.finalURL.absoluteString, priority: priority)
+                    logs.append("static extraction done in \(ms(since: start))ms total")
                 case .webview:
                     guard let src = rule.dynamicExtractor else { throw SuperscraperError.invalidRule("webview rule without dynamicExtractor") }
                     if let t = rule.fetch?.urlTemplate {
@@ -158,7 +166,7 @@ public final class SuperscraperEngine: @unchecked Sendable {
                         guard let u = URL(string: Regex.splice(template: t, groups: groups)) else { throw SuperscraperError.invalidRule("bad fetch url template") }
                         fetched = u
                     }
-                    out = try await runDynamic(url: url, pageUrl: fetched, rule: rule, src: src, logs: &logs)
+                    out = try await runDynamic(url: url, pageUrl: fetched, rule: rule, src: src, priority: priority, logs: &logs)
                 }
             }
             logs += out.debug.map { [$0] } ?? []
@@ -243,7 +251,7 @@ public final class SuperscraperEngine: @unchecked Sendable {
 
     /// Run arbitrary JS (async function body; `dom`, `url`, `html`, `SS` in scope) against fetched HTML in a blank webview.
     public func runStaticJS(url: URL, html: String, body: String, timeout: TimeInterval? = nil) async throws -> Any? {
-        let view = await pool.lease(policy: .ephemeral)
+        let view = await pool.leaseStatic()
         defer { Task { @MainActor in self.pool.release(view) } }
         try await view.loadBlank()
         let js = """
@@ -292,8 +300,8 @@ public final class SuperscraperEngine: @unchecked Sendable {
         return "const __src = \(srcJSON);\n" + compileExtractorJS(argNames: argNames) + "\nlet __v = await __fn(__ctx); if (typeof __v === 'function') __v = await __v(__ctx); return __v;"
     }
 
-    func runStatic(body: String, extra: [String: Any], url: Any, html: String, timeout: TimeInterval, finalUrl: String? = nil) async throws -> ExtractOutput {
-        let view = await pool.lease(policy: .ephemeral)
+    func runStatic(body: String, extra: [String: Any], url: Any, html: String, timeout: TimeInterval, finalUrl: String? = nil, priority: FetchPriority = .normal) async throws -> ExtractOutput {
+        let view = await pool.leaseStatic(priority: priority)
         defer { Task { @MainActor in self.pool.release(view) } }
         try await view.loadBlank()
         let urlString = (url as? URL)?.absoluteString ?? (url as? String) ?? ""
@@ -312,13 +320,15 @@ public final class SuperscraperEngine: @unchecked Sendable {
         return try Self.decodeOutput(v)
     }
 
-    func runDynamic(url: URL, pageUrl: URL, rule: Rule, src: String, logs: inout [String]) async throws -> ExtractOutput {
+    func runDynamic(url: URL, pageUrl: URL, rule: Rule, src: String, priority: FetchPriority, logs: inout [String]) async throws -> ExtractOutput {
         let policy = rule.cookiePolicy ?? .persistent
-        let view = await pool.lease(policy: policy)
+        let leaseStart = Date()
+        let view = await pool.lease(policy: policy, priority: priority)
         defer { Task { @MainActor in self.pool.release(view) } }
+        let isOverflow = await MainActor.run { view.isOverflow }
         let total = TimeInterval(rule.timeoutMs ?? Int(options.webviewTimeout * 1000)) / 1000
         var deadline = Date().addingTimeInterval(total)
-        logs.append("loading \(pageUrl) in webview (\(policy.rawValue) cookies, timeout \(total)s)")
+        logs.append("loading \(pageUrl) in webview (\(policy.rawValue) cookies, timeout \(total)s\(isOverflow ? ", temporary view" : ""); waited \(ms(since: leaseStart))ms for a webview)")
         do { try await view.load(pageUrl, timeout: total) } catch SuperscraperError.timeout {
             // Heavy pages sometimes never fire didFinish; the DOM is usually usable anyway. Give extraction a short window.
             logs.append("page load timed out; trying extraction anyway")
