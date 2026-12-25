@@ -28,6 +28,20 @@ const items = posts.map((p) => {
     const md = SS.toMarkdown(body, { baseUrl: url });
     if (md.trim()) item.fullArticleContent = { title: item.mainText || '', markdown: md, author: item.author, publishedAt: item.publishedAt };
   }
+  // A video that Reddit's own player shows: the player has its address (an HLS playlist with sound that works for about 30 days),
+  // and usually its size. The embed's URL is that address, and its image has the video's size.
+  const player = p.querySelector('shreddit-player[src*="v.redd.it/"], shreddit-player-2[src*="v.redd.it/"]');
+  const src = player && player.getAttribute('src');
+  if (/^https:\/\/v\.redd\.it\/[^?]+\.m3u8/.test(src || '') && (type === 'video' || /v\.redd\.it/.test(href || ''))) {
+    const poster = player.getAttribute('poster');
+    if (!item.images.length && poster) item.images.push({ url: poster, estSize: 'large' });
+    let size;
+    try {
+      const sizes = JSON.parse(player.getAttribute('packaged-media-json')).playbackMp4s.permutations.map((m) => m.source.dimensions).sort((x, y) => y.width - x.width);
+      if (sizes[0].width && sizes[0].height) size = { w: sizes[0].width, h: sizes[0].height };
+    } catch (e) { /* some players don't have it */ }
+    item.embed = { text: 'Video', url: src, image: item.images[0] && { ...item.images[0], size } };
+  }
   if (href && /v\.redd\.it|youtube\.com|youtu\.be|streamable/.test(href) && !item.embed) item.embed = { text: 'Video', url: href, image: item.images[0] };
   return item;
 });
